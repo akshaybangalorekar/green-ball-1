@@ -1,36 +1,10 @@
 {
- "generated": "2026-11-29T01:26:36Z",
- "count": 106,
+ "generated": "2026-11-29T13:16:20Z",
+ "count": 105,
  "dropped": 22,
- "utr": 4,
+ "utr": 3,
  "ta": 102,
  "events": [
-  {
-   "name": "Aintree Junior Matchplay: 2 Matches in 1.5 Hours",
-   "info": {
-    "matches": "TWO Verified Singles Matches",
-    "format": "One Set first to 6 games. Tie break at 5 all. Deuce two sudden death.",
-    "age": "18 AND UNDER Juniors",
-    "time": "3:30pm - 5:00pm",
-    "standard": "It is suitable for juniors playing in local competitions. Green and yellow Balls are okay. It would not be suitable for orange or red ball players. We will sort",
-    "verified": true
-   },
-   "date": "2026-11-29",
-   "url": "https://app.utrsports.net/events/405980",
-   "src": "utr",
-   "km": 39,
-   "where": "Aintree",
-   "utrMin": null,
-   "utrMax": null,
-   "regEnd": "2026-11-29",
-   "saw_divisions": true,
-   "tabs_read": [
-    "Players",
-    "Events"
-   ],
-   "ages": [],
-   "ball": "?"
-  },
   {
    "name": "2026 CBC Vida Essendon Orange Hot Shots Match Play #10",
    "date": "2026-11-29",
