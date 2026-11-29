@@ -1,33 +1,10 @@
 {
- "generated": "2026-11-28T13:05:26Z",
+ "generated": "2026-11-29T01:26:36Z",
  "count": 106,
  "dropped": 22,
  "utr": 4,
  "ta": 102,
  "events": [
-  {
-   "name": "2026 OC JC East Coburg Club Champs (Members Only)",
-   "date": "2026-11-28",
-   "url": "https://tournaments.tennis.com.au/sport/tournament?id=6C3E2822-5135-46D3-93A9-930E1F0DD2DC",
-   "src": "ta",
-   "km": 14,
-   "where": "Coburg",
-   "saw_divisions": true,
-   "tabs_read": [
-    "Overview",
-    "Matches",
-    "Players"
-   ],
-   "regEnd": "2026-10-28",
-   "opens": "2026-10-07",
-   "divisionCount": 18,
-   "ages": [
-    12,
-    18
-   ],
-   "ball": "?",
-   "note": "members only — check before entering"
-  },
   {
    "name": "Aintree Junior Matchplay: 2 Matches in 1.5 Hours",
    "info": {
@@ -93,6 +70,30 @@
     14
    ],
    "ball": "green"
+  },
+  {
+   "name": "2026 OC JC Hume Tennis UTR Junior & Open - Play with the PRO'S #7",
+   "date": "2026-11-29",
+   "url": "https://tournaments.tennis.com.au/sport/tournament?id=3335A02B-F35C-44F3-9C57-2D1047136DD7",
+   "src": "ta",
+   "km": 29,
+   "where": "Craigieburn",
+   "saw_divisions": true,
+   "tabs_read": [
+    "Overview",
+    "Matches",
+    "Players"
+   ],
+   "regEnd": "2026-11-27",
+   "opens": "2026-08-01",
+   "divisionCount": 10,
+   "ages": [
+    10,
+    12,
+    14,
+    16
+   ],
+   "ball": "?"
   },
   {
    "name": "Chelsea Heights Tennis Academy AO 1 Point Slam Community Event",
