@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-30T02:12:36Z",
+ "generated": "2026-11-30T15:14:32Z",
  "count": 104,
  "dropped": 21,
  "utr": 5,
@@ -767,7 +767,21 @@
    "src": "ta",
    "km": 21,
    "where": "Altona",
-   "unverified": true
+   "saw_divisions": true,
+   "tabs_read": [
+    "Overview",
+    "Matches",
+    "Players"
+   ],
+   "regEnd": "2027-01-04",
+   "opens": "2026-12-07",
+   "divisionCount": 6,
+   "ages": [
+    12,
+    14,
+    16
+   ],
+   "ball": "green"
   },
   {
    "name": "2027 JDS Vida Junior Development Series #2 Essendon",
@@ -776,7 +790,22 @@
    "src": "ta",
    "km": 17,
    "where": "Essendon",
-   "unverified": true
+   "saw_divisions": true,
+   "tabs_read": [
+    "Overview",
+    "Matches",
+    "Players"
+   ],
+   "regEnd": "2027-01-07",
+   "opens": "2026-12-07",
+   "divisionCount": 8,
+   "ages": [
+    10,
+    12,
+    14,
+    16
+   ],
+   "ball": "green"
   },
   {
    "name": "2027 J125 GBS250 PRTC Summer Classic",
@@ -1210,8 +1239,13 @@
    "where": "EYNESBURY",
    "saw_divisions": false,
    "tabs_read": [
+    "Overview",
+    "Matches",
     "Players"
    ],
+   "regEnd": "2027-02-19",
+   "opens": "2026-12-01",
+   "divisionCount": 2,
    "ages": [],
    "ball": "?",
    "note": "divisions not shown on the event pages — check before entering"
