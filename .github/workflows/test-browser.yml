@@ -11,6 +11,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install playwright && python -m playwright install --with-deps chromium
-      - run: python test_div.py
+      - run: python tests/age_rule.py
+      - run: python tests/harvest_check.py
       - run: node tests/tag_rules.js index.html
       - run: node tests/presentation.js index.html
