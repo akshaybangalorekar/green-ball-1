@@ -79,9 +79,12 @@ def utr_events():
         m = re.search(r"\bstandard\s*:?\s*([^\n]{3,160})", details, re.I)
         if m: info["standard"] = m.group(1).strip()[:160]
         if re.search(r"verified", details, re.I): info["verified"] = True
+        # a stated minimum age rules him out; "under" means a maximum, not a minimum
+        min_age = min_age_from(info.get("age", ""))
         out.append({
             "name": (src.get("name") or "Event")[:110],
             **({"info": info} if info else {}),
+            **({"dropped": f"minimum age {min_age} — he is {AGE}"} if (min_age and min_age > AGE) else {}),
             "date": start,
             "url": f"https://app.utrsports.net/events/{src.get('id')}",
             "src": "utr",
@@ -230,6 +233,17 @@ AGE = 11          # his age now
 # anything from here down is other tournaments, not this one
 CUT = re.compile(r"\n\s*(other events|other tournaments|related events|you may also like|"
                  r"nearby events|more events|other competitions|similar events)\s*\n", re.I)
+
+def min_age_from(text):
+    """Smallest age the event accepts, or None when it states a maximum instead."""
+    if not text or re.search(r"under|\bu\s?\d", text, re.I):
+        return None
+    m = (re.search(r"(\d{1,2})\s*(?:yo|y/o|yrs?|years?)?\s*(?:minimum|min\b)", text, re.I)
+         or re.search(r"(\d{1,2})\s*\+", text)
+         or re.search(r"(?:minimum age|aged?)\s*(\d{1,2})", text, re.I)
+         or re.search(r"(\d{1,2})\s*(?:and over|or over|\+)", text, re.I))
+    return int(next(g for g in m.groups() if g)) if m else None
+
 
 def this_event_only(text):
     return CUT.split(text)[0]

@@ -1,7 +1,7 @@
 name: Test browser harvest
 on:
   push:
-    paths: ["tests/harvest_check.py", "events.py", "index.html", "test_div.py"]
+    paths: ["tests/harvest_check.py", "tests/age_rule.py", "events.py", "index.html"]
 jobs:
   test:
     runs-on: ubuntu-latest
