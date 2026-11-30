@@ -1,74 +1,10 @@
 {
- "generated": "2026-11-29T13:16:20Z",
- "count": 105,
- "dropped": 22,
- "utr": 3,
- "ta": 102,
+ "generated": "2026-11-30T02:12:36Z",
+ "count": 104,
+ "dropped": 21,
+ "utr": 5,
+ "ta": 99,
  "events": [
-  {
-   "name": "2026 CBC Vida Essendon Orange Hot Shots Match Play #10",
-   "date": "2026-11-29",
-   "url": "https://tournaments.tennis.com.au/sport/tournament?id=04F830E8-4387-49E1-892A-369AD0D6B46B",
-   "src": "ta",
-   "km": 17,
-   "where": "Essendon",
-   "saw_divisions": false,
-   "tabs_read": [
-    "Overview",
-    "Matches",
-    "Players"
-   ],
-   "regEnd": "2026-11-25",
-   "opens": "2026-08-01",
-   "divisionCount": 2,
-   "ages": [],
-   "ball": "green"
-  },
-  {
-   "name": "2026 JC CBC Green Vida Truganina Tournament",
-   "date": "2026-11-29",
-   "url": "https://tournaments.tennis.com.au/sport/tournament?id=80D88400-117C-4276-85B8-E462478D1858",
-   "src": "ta",
-   "km": 31,
-   "where": "Truganina",
-   "saw_divisions": true,
-   "tabs_read": [
-    "Overview",
-    "Matches",
-    "Players"
-   ],
-   "regEnd": "2026-11-25",
-   "opens": "2026-08-26",
-   "divisionCount": 3,
-   "ages": [
-    14
-   ],
-   "ball": "green"
-  },
-  {
-   "name": "2026 OC JC Hume Tennis UTR Junior & Open - Play with the PRO'S #7",
-   "date": "2026-11-29",
-   "url": "https://tournaments.tennis.com.au/sport/tournament?id=3335A02B-F35C-44F3-9C57-2D1047136DD7",
-   "src": "ta",
-   "km": 29,
-   "where": "Craigieburn",
-   "saw_divisions": true,
-   "tabs_read": [
-    "Overview",
-    "Matches",
-    "Players"
-   ],
-   "regEnd": "2026-11-27",
-   "opens": "2026-08-01",
-   "divisionCount": 10,
-   "ages": [
-    10,
-    12,
-    14,
-    16
-   ],
-   "ball": "?"
-  },
   {
    "name": "Chelsea Heights Tennis Academy AO 1 Point Slam Community Event",
    "date": "2026-12-02",
@@ -119,7 +55,7 @@
    "where": "Wonga Park",
    "utrMin": null,
    "utrMax": null,
-   "regEnd": "2026-11-30",
+   "regEnd": "2026-12-02",
    "saw_divisions": true,
    "tabs_read": [
     "Players",
@@ -128,6 +64,52 @@
    "ages": [],
    "ball": "?",
    "dropped": "no 12U, 14U or 16U division — nothing he can enter"
+  },
+  {
+   "name": "GO PRO Verified Matchplay - Dendy Park Tennis Club",
+   "info": {
+    "format": "1 Match (or 2)",
+    "age": "limit : No age limit",
+    "verified": true
+   },
+   "date": "2026-12-04",
+   "url": "https://app.utrsports.net/events/411633",
+   "src": "utr",
+   "km": 10,
+   "where": "Brighton East",
+   "utrMin": null,
+   "utrMax": null,
+   "regEnd": "2026-12-03",
+   "saw_divisions": true,
+   "tabs_read": [
+    "Players",
+    "Events"
+   ],
+   "ages": [],
+   "ball": "?"
+  },
+  {
+   "name": "RSYLTC - Verified Matchplay",
+   "info": {
+    "format": "1 Match (or 2)",
+    "age": "limit : 18 yo minimum",
+    "verified": true
+   },
+   "date": "2026-12-04",
+   "url": "https://app.utrsports.net/events/411632",
+   "src": "utr",
+   "km": 6,
+   "where": "Toorak",
+   "utrMin": null,
+   "utrMax": null,
+   "regEnd": "2026-12-03",
+   "saw_divisions": true,
+   "tabs_read": [
+    "Players",
+    "Events"
+   ],
+   "ages": [],
+   "ball": "?"
   },
   {
    "name": "2026 JC Hume Tennis HEAD Discovery Final",
@@ -142,7 +124,7 @@
     "Matches",
     "Players"
    ],
-   "regEnd": "2026-11-29",
+   "regEnd": "2026-11-30",
    "opens": "2026-01-01",
    "divisionCount": 6,
    "ages": [
@@ -744,7 +726,7 @@
     "Matches",
     "Players"
    ],
-   "regEnd": "2027-01-01",
+   "regEnd": "2027-01-03",
    "opens": "2026-11-01",
    "divisionCount": 14,
    "ages": [
@@ -785,21 +767,7 @@
    "src": "ta",
    "km": 21,
    "where": "Altona",
-   "saw_divisions": true,
-   "tabs_read": [
-    "Overview",
-    "Matches",
-    "Players"
-   ],
-   "regEnd": "2027-01-04",
-   "opens": "2026-12-07",
-   "divisionCount": 6,
-   "ages": [
-    12,
-    14,
-    16
-   ],
-   "ball": "green"
+   "unverified": true
   },
   {
    "name": "2027 JDS Vida Junior Development Series #2 Essendon",
@@ -808,22 +776,7 @@
    "src": "ta",
    "km": 17,
    "where": "Essendon",
-   "saw_divisions": true,
-   "tabs_read": [
-    "Overview",
-    "Matches",
-    "Players"
-   ],
-   "regEnd": "2027-01-07",
-   "opens": "2026-12-07",
-   "divisionCount": 8,
-   "ages": [
-    10,
-    12,
-    14,
-    16
-   ],
-   "ball": "green"
+   "unverified": true
   },
   {
    "name": "2027 J125 GBS250 PRTC Summer Classic",
@@ -1257,16 +1210,11 @@
    "where": "EYNESBURY",
    "saw_divisions": false,
    "tabs_read": [
-    "Overview",
-    "Matches",
     "Players"
    ],
-   "regEnd": "2027-02-17",
-   "opens": "2026-12-01",
-   "divisionCount": 1,
    "ages": [],
-   "ball": "green",
-   "dropped": "page says: Invitational"
+   "ball": "?",
+   "note": "divisions not shown on the event pages — check before entering"
   },
   {
    "name": "2027 JC Gisborne Junior Club Championships #1",
