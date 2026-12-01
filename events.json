@@ -1,9 +1,9 @@
 {
- "generated": "2026-11-30T19:19:02Z",
- "count": 104,
+ "generated": "2026-12-01T09:40:31Z",
+ "count": 109,
  "dropped": 22,
  "utr": 5,
- "ta": 99,
+ "ta": 104,
  "events": [
   {
    "name": "Chelsea Heights Tennis Academy AO 1 Point Slam Community Event",
@@ -125,7 +125,7 @@
     "Matches",
     "Players"
    ],
-   "regEnd": "2026-11-30",
+   "regEnd": "2026-12-01",
    "opens": "2026-01-01",
    "divisionCount": 6,
    "ages": [
@@ -218,13 +218,14 @@
     "Matches",
     "Players"
    ],
-   "regEnd": "2026-12-02",
+   "regEnd": "2026-12-01",
    "opens": "2026-11-10",
-   "divisionCount": 6,
+   "divisionCount": 8,
    "ages": [
     10,
     12,
-    14
+    14,
+    16
    ],
    "ball": "green"
   },
@@ -322,8 +323,7 @@
    "saw_divisions": false,
    "tabs_read": [
     "Overview",
-    "Matches",
-    "Players"
+    "Matches"
    ],
    "regEnd": "2026-12-09",
    "opens": "2026-09-01",
@@ -343,9 +343,7 @@
    "where": "Fawkner",
    "saw_divisions": false,
    "tabs_read": [
-    "Overview",
-    "Matches",
-    "Players"
+    "Overview"
    ],
    "regEnd": "2026-12-09",
    "opens": "2026-07-01",
@@ -2324,6 +2322,116 @@
     18
    ],
    "ball": "?"
+  },
+  {
+   "name": "2027 JC Vida Truganina Green Ball Tournament #3",
+   "date": "2027-08-01",
+   "url": "https://tournaments.tennis.com.au/sport/tournament?id=A7C52E1F-F6F3-4669-B690-AEFCE407716D",
+   "src": "ta",
+   "km": 21,
+   "where": "Altona",
+   "saw_divisions": true,
+   "tabs_read": [
+    "Overview",
+    "Matches",
+    "Players"
+   ],
+   "regEnd": "2027-07-28",
+   "opens": "2027-06-21",
+   "divisionCount": 2,
+   "ages": [
+    12
+   ],
+   "ball": "green"
+  },
+  {
+   "name": "2027 JC Tennis World #5",
+   "date": "2027-08-07",
+   "url": "https://tournaments.tennis.com.au/sport/tournament?id=C961E84B-689D-4AB1-AA1B-2F998458CCB5",
+   "src": "ta",
+   "km": 10,
+   "where": "Melbourne",
+   "saw_divisions": true,
+   "tabs_read": [
+    "Overview",
+    "Matches",
+    "Players"
+   ],
+   "regEnd": "2027-07-28",
+   "opens": "2027-06-21",
+   "divisionCount": 20,
+   "ages": [
+    10,
+    12,
+    14,
+    16,
+    18
+   ],
+   "ball": "green"
+  },
+  {
+   "name": "2027 JC Bendigo Bank Future Aces Junior Cup Taylors Lakes #5",
+   "date": "2027-08-21",
+   "url": "https://tournaments.tennis.com.au/sport/tournament?id=C5A0F35C-F01C-44F0-91E0-13671090AF06",
+   "src": "ta",
+   "km": 30,
+   "where": "Taylors Lakes",
+   "saw_divisions": true,
+   "tabs_read": [
+    "Overview",
+    "Matches",
+    "Players"
+   ],
+   "regEnd": "2027-08-18",
+   "opens": "2027-01-01",
+   "divisionCount": 6,
+   "ages": [
+    10,
+    12
+   ],
+   "ball": "green"
+  },
+  {
+   "name": "2027 CBC Vida Essendon Green Ball Tournament #3",
+   "date": "2027-08-22",
+   "url": "https://tournaments.tennis.com.au/sport/tournament?id=DC09256E-F458-4EA6-8EA4-97B0BD5BA0C2",
+   "src": "ta",
+   "km": 17,
+   "where": "Essendon",
+   "saw_divisions": true,
+   "tabs_read": [
+    "Overview",
+    "Matches",
+    "Players"
+   ],
+   "regEnd": "2027-08-18",
+   "opens": "2027-06-14",
+   "divisionCount": 2,
+   "ages": [
+    12
+   ],
+   "ball": "green"
+  },
+  {
+   "name": "2027 JC Vida Truganina Yellow Ball Tournament #3",
+   "date": "2027-08-29",
+   "url": "https://tournaments.tennis.com.au/sport/tournament?id=B34BC782-B7FD-4254-812D-0723413FE604",
+   "src": "ta",
+   "km": 31,
+   "where": "Truganina",
+   "saw_divisions": true,
+   "tabs_read": [
+    "Overview",
+    "Matches",
+    "Players"
+   ],
+   "regEnd": "2027-08-25",
+   "opens": "2027-06-21",
+   "divisionCount": 2,
+   "ages": [
+    18
+   ],
+   "ball": "green"
   }
  ]
 }
