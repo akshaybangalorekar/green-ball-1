@@ -8,17 +8,17 @@
     "section_code": "UA037",
     "ladder_loaded": "29 Oct 2026, 3:01 pm",
     "results_loaded": "29 Oct 2026, 3:01 pm",
-    "synced": "2026-11-30",
+    "synced": "2026-12-01",
     "source_ladder": "https://trols.org.au/wdta/ladders.php?daytime=UA&section=UA037&style=",
     "source_results": "https://trols.org.au/wdta/results.php?daytime=UA&section=UA037&style=",
     "source_fixture": "https://trols.org.au/wdta/fixture.php?daytime=UA&section=UA037&style=",
     "team_code": "UA284",
-    "checked_utc": "2026-11-30T22:46:32Z"
+    "checked_utc": "2026-12-01T05:17:11Z"
   },
   "ladder": [
     {
       "team": "East Malvern",
-      "pts": 41.0,
+      "pts": 45.0,
       "pct": 211.25,
       "pos": 1,
       "played": 5,
@@ -33,21 +33,21 @@
     },
     {
       "team": "Glen Waverley",
-      "pts": 37.0,
-      "pct": 174.19,
+      "pts": 45.0,
+      "pct": 200.0,
       "pos": 2,
-      "played": 5,
-      "won": 4,
+      "played": 6,
+      "won": 5,
       "lost": 1,
-      "sets_for": 24,
+      "sets_for": 30,
       "sets_against": 6,
-      "games_for": 162,
-      "games_against": 93,
+      "games_for": 198,
+      "games_against": 99,
       "drawn": 0
     },
     {
       "team": "MCC Glen Iris",
-      "pts": 31.0,
+      "pts": 35.0,
       "pct": 161.86,
       "pos": 3,
       "played": 5,
@@ -61,7 +61,7 @@
     },
     {
       "team": "Mountain Gate",
-      "pts": 29.0,
+      "pts": 33.0,
       "pct": 133.64,
       "pos": 4,
       "played": 5,
@@ -75,7 +75,7 @@
     },
     {
       "team": "Rosswood",
-      "pts": 22.0,
+      "pts": 26.0,
       "pct": 92.31,
       "pos": 5,
       "played": 5,
@@ -89,7 +89,7 @@
     },
     {
       "team": "Mayfield Park",
-      "pts": 13.0,
+      "pts": 17.0,
       "pct": 52.8,
       "pos": 6,
       "played": 5,
@@ -103,7 +103,7 @@
     },
     {
       "team": "Dingley",
-      "pts": 13.0,
+      "pts": 17.0,
       "pct": 41.43,
       "pos": 7,
       "played": 4,
@@ -118,19 +118,52 @@
     {
       "team": "Fountain Gate",
       "pts": 6.0,
-      "pct": 35.07,
+      "pct": 31.18,
       "pos": 8,
-      "played": 4,
+      "played": 5,
       "won": 0,
-      "lost": 4,
+      "lost": 5,
       "sets_for": 2,
-      "sets_against": 22,
-      "games_for": 47,
-      "games_against": 134,
+      "sets_against": 28,
+      "games_for": 53,
+      "games_against": 170,
       "drawn": 0
     }
   ],
   "results": [
+    {
+      "round": 7,
+      "date": "2026-11-29",
+      "washout": true,
+      "matches": [
+        {
+          "matchid": "UA037071",
+          "home": "Glen Waverley",
+          "homePts": 8.0,
+          "homeSets": 6,
+          "homeGames": 36,
+          "away": "Fountain Gate",
+          "awayPts": 0.0,
+          "awaySets": 0,
+          "awayGames": 6
+        },
+        {
+          "home": "East Malvern",
+          "away": "Mountain Gate",
+          "washout": true
+        },
+        {
+          "home": "Rosswood",
+          "away": "Mayfield Park",
+          "washout": true
+        },
+        {
+          "home": "MCC Glen Iris",
+          "away": "Dingley",
+          "washout": true
+        }
+      ]
+    },
     {
       "round": 6,
       "date": "2026-11-22",
@@ -885,15 +918,15 @@
     "Ashley Zhou": {
       "name": "Ashley Zhou",
       "team": "Glen Waverley",
-      "rubbers": 12,
-      "sets_won": 10,
+      "rubbers": 15,
+      "sets_won": 13,
       "sets_lost": 2,
-      "games_won": 67,
-      "games_lost": 42,
-      "singles_won": 3,
-      "singles_played": 4,
-      "doubles_won": 7,
-      "doubles_played": 8,
+      "games_won": 85,
+      "games_lost": 46,
+      "singles_won": 4,
+      "singles_played": 5,
+      "doubles_won": 9,
+      "doubles_played": 10,
       "detail": [
         {
           "round": 1,
@@ -1050,23 +1083,62 @@
               ]
             }
           ]
+        },
+        {
+          "round": 7,
+          "date": "2026-11-29",
+          "opponent_team": "Fountain Gate",
+          "rubbers": [
+            {
+              "type": "singles",
+              "ours": 6,
+              "theirs": 4,
+              "won": true,
+              "partner": null,
+              "opponents": [
+                "No Player 1"
+              ]
+            },
+            {
+              "type": "doubles",
+              "ours": 6,
+              "theirs": 0,
+              "won": true,
+              "partner": "Hriyaan Vaid",
+              "opponents": [
+                "No Player 1",
+                "Hashane Jayalath"
+              ]
+            },
+            {
+              "type": "doubles",
+              "ours": 6,
+              "theirs": 0,
+              "won": true,
+              "partner": "Austin Zhang",
+              "opponents": [
+                "No Player 1",
+                "Adhvi Aswath"
+              ]
+            }
+          ]
         }
       ],
-      "set_pct": 83.3,
-      "game_pct": 61.5
+      "set_pct": 86.7,
+      "game_pct": 64.9
     },
     "Hriyaan Vaid": {
       "name": "Hriyaan Vaid",
       "team": "Glen Waverley",
-      "rubbers": 15,
-      "sets_won": 12,
+      "rubbers": 18,
+      "sets_won": 15,
       "sets_lost": 3,
-      "games_won": 79,
+      "games_won": 97,
       "games_lost": 43,
-      "singles_won": 3,
-      "singles_played": 5,
-      "doubles_won": 9,
-      "doubles_played": 10,
+      "singles_won": 4,
+      "singles_played": 6,
+      "doubles_won": 11,
+      "doubles_played": 12,
       "detail": [
         {
           "round": 1,
@@ -1262,10 +1334,49 @@
               ]
             }
           ]
+        },
+        {
+          "round": 7,
+          "date": "2026-11-29",
+          "opponent_team": "Fountain Gate",
+          "rubbers": [
+            {
+              "type": "doubles",
+              "ours": 6,
+              "theirs": 0,
+              "won": true,
+              "partner": "Austin Zhang",
+              "opponents": [
+                "Adhvi Aswath",
+                "Hashane Jayalath"
+              ]
+            },
+            {
+              "type": "doubles",
+              "ours": 6,
+              "theirs": 0,
+              "won": true,
+              "partner": "Ashley Zhou",
+              "opponents": [
+                "No Player 1",
+                "Hashane Jayalath"
+              ]
+            },
+            {
+              "type": "singles",
+              "ours": 6,
+              "theirs": 0,
+              "won": true,
+              "partner": null,
+              "opponents": [
+                "Hashane Jayalath"
+              ]
+            }
+          ]
         }
       ],
-      "set_pct": 80.0,
-      "game_pct": 64.8
+      "set_pct": 83.3,
+      "game_pct": 69.3
     },
     "Logan Tran": {
       "name": "Logan Tran",
@@ -4228,15 +4339,15 @@
     "Adhvi Aswath": {
       "name": "Adhvi Aswath",
       "team": "Fountain Gate",
-      "rubbers": 12,
+      "rubbers": 15,
       "sets_won": 2,
-      "sets_lost": 10,
-      "games_won": 32,
-      "games_lost": 62,
+      "sets_lost": 13,
+      "games_won": 34,
+      "games_lost": 80,
       "singles_won": 1,
-      "singles_played": 4,
+      "singles_played": 5,
       "doubles_won": 1,
-      "doubles_played": 8,
+      "doubles_played": 10,
       "detail": [
         {
           "round": 1,
@@ -4393,10 +4504,49 @@
               ]
             }
           ]
+        },
+        {
+          "round": 7,
+          "date": "2026-11-29",
+          "opponent_team": "Glen Waverley",
+          "rubbers": [
+            {
+              "type": "doubles",
+              "ours": 0,
+              "theirs": 6,
+              "won": false,
+              "partner": "Hashane Jayalath",
+              "opponents": [
+                "Austin Zhang",
+                "Hriyaan Vaid"
+              ]
+            },
+            {
+              "type": "singles",
+              "ours": 2,
+              "theirs": 6,
+              "won": false,
+              "partner": null,
+              "opponents": [
+                "Austin Zhang"
+              ]
+            },
+            {
+              "type": "doubles",
+              "ours": 0,
+              "theirs": 6,
+              "won": false,
+              "partner": "No Player 1",
+              "opponents": [
+                "Ashley Zhou",
+                "Austin Zhang"
+              ]
+            }
+          ]
         }
       ],
-      "set_pct": 16.7,
-      "game_pct": 34.0
+      "set_pct": 13.3,
+      "game_pct": 29.8
     },
     "Xavier Borg": {
       "name": "Xavier Borg",
@@ -4630,15 +4780,15 @@
     "Hashane Jayalath": {
       "name": "Hashane Jayalath",
       "team": "Fountain Gate",
-      "rubbers": 9,
+      "rubbers": 12,
       "sets_won": 0,
-      "sets_lost": 9,
+      "sets_lost": 12,
       "games_won": 11,
-      "games_lost": 54,
+      "games_lost": 72,
       "singles_won": 0,
-      "singles_played": 3,
+      "singles_played": 4,
       "doubles_won": 0,
-      "doubles_played": 6,
+      "doubles_played": 8,
       "detail": [
         {
           "round": 2,
@@ -4756,23 +4906,62 @@
               ]
             }
           ]
+        },
+        {
+          "round": 7,
+          "date": "2026-11-29",
+          "opponent_team": "Glen Waverley",
+          "rubbers": [
+            {
+              "type": "doubles",
+              "ours": 0,
+              "theirs": 6,
+              "won": false,
+              "partner": "Adhvi Aswath",
+              "opponents": [
+                "Austin Zhang",
+                "Hriyaan Vaid"
+              ]
+            },
+            {
+              "type": "doubles",
+              "ours": 0,
+              "theirs": 6,
+              "won": false,
+              "partner": "No Player 1",
+              "opponents": [
+                "Ashley Zhou",
+                "Hriyaan Vaid"
+              ]
+            },
+            {
+              "type": "singles",
+              "ours": 0,
+              "theirs": 6,
+              "won": false,
+              "partner": null,
+              "opponents": [
+                "Hriyaan Vaid"
+              ]
+            }
+          ]
         }
       ],
       "set_pct": 0.0,
-      "game_pct": 16.9
+      "game_pct": 13.3
     },
     "Austin Zhang": {
       "name": "Austin Zhang",
       "team": "Glen Waverley",
-      "rubbers": 12,
-      "sets_won": 9,
+      "rubbers": 15,
+      "sets_won": 12,
       "sets_lost": 3,
-      "games_won": 68,
-      "games_lost": 47,
-      "singles_won": 3,
-      "singles_played": 4,
-      "doubles_won": 6,
-      "doubles_played": 8,
+      "games_won": 86,
+      "games_lost": 49,
+      "singles_won": 4,
+      "singles_played": 5,
+      "doubles_won": 8,
+      "doubles_played": 10,
       "detail": [
         {
           "round": 2,
@@ -4929,10 +5118,49 @@
               ]
             }
           ]
+        },
+        {
+          "round": 7,
+          "date": "2026-11-29",
+          "opponent_team": "Fountain Gate",
+          "rubbers": [
+            {
+              "type": "doubles",
+              "ours": 6,
+              "theirs": 0,
+              "won": true,
+              "partner": "Hriyaan Vaid",
+              "opponents": [
+                "Adhvi Aswath",
+                "Hashane Jayalath"
+              ]
+            },
+            {
+              "type": "singles",
+              "ours": 6,
+              "theirs": 2,
+              "won": true,
+              "partner": null,
+              "opponents": [
+                "Adhvi Aswath"
+              ]
+            },
+            {
+              "type": "doubles",
+              "ours": 6,
+              "theirs": 0,
+              "won": true,
+              "partner": "Ashley Zhou",
+              "opponents": [
+                "No Player 1",
+                "Adhvi Aswath"
+              ]
+            }
+          ]
         }
       ],
-      "set_pct": 75.0,
-      "game_pct": 59.1
+      "set_pct": 80.0,
+      "game_pct": 63.7
     },
     "Lucas You": {
       "name": "Lucas You",
@@ -6372,7 +6600,7 @@
       "game_pct": 72.2
     }
   },
-  "match_count": 19,
+  "match_count": 20,
   "match_details": [
     {
       "home_players": [
@@ -6666,38 +6894,38 @@
     }
   ],
   "ratings": {
-    "Ashley Zhou": 5.65,
-    "Hriyaan Vaid": 4.95,
-    "Zoeyy Kwek": 4.42,
-    "Milo Tran": 3.78,
-    "Maya Wijenayake": 6.76,
-    "Logan Tran": 5.39,
-    "Liam Kari": 5.4,
+    "Ashley Zhou": 5.83,
+    "Hriyaan Vaid": 4.99,
+    "Zoeyy Kwek": 4.53,
+    "Milo Tran": 3.81,
+    "Maya Wijenayake": 6.6,
+    "Logan Tran": 5.4,
+    "Liam Kari": 5.44,
     "Alana Philpott": 5.58,
-    "Oliver Herath": 4.43,
+    "Oliver Herath": 4.44,
     "Atharv Bangalopekar": 6.38,
-    "Anya Chawla": 4.72,
-    "Yashvi Patel": 4.18,
-    "Austin McCallum": 4.14,
-    "Matthew Hawkins": 5.29,
-    "Reyansh Misra": 5.96,
-    "Tyler Shamgar": 5.51,
-    "Ryan Ganji": 5.23,
-    "Lucas Yu": 6.07,
-    "Oscar Tari": 5.17,
-    "Adhvi Aswath": 5.29,
-    "Xavier Borg": 2.93,
-    "Darren Librea": 5.06,
-    "Wenye He": 4.13,
-    "Bodhi Senadipathy": 6.67,
-    "Hashane Jayalath": 2.19,
-    "Austin Zhang": 5.71,
-    "Lucas You": 5.01,
-    "Ethan Ren": 5.58,
-    "Tiffany Soh": 3.75,
-    "Justin Zhou": 3.33,
-    "Filippe Muscatello": 5.07,
-    "Lucas Mescher": 5.57,
-    "Evan Wu-Liu": 5.68
+    "Anya Chawla": 4.78,
+    "Yashvi Patel": 4.15,
+    "Austin McCallum": 4.08,
+    "Matthew Hawkins": 5.37,
+    "Reyansh Misra": 5.95,
+    "Tyler Shamgar": 5.5,
+    "Ryan Ganji": 5.28,
+    "Lucas Yu": 6.06,
+    "Oscar Tari": 5.09,
+    "Adhvi Aswath": 4.9,
+    "Xavier Borg": 2.99,
+    "Darren Librea": 5.14,
+    "Wenye He": 4.25,
+    "Bodhi Senadipathy": 6.72,
+    "Hashane Jayalath": 1.96,
+    "Austin Zhang": 5.9,
+    "Lucas You": 5.02,
+    "Ethan Ren": 5.61,
+    "Tiffany Soh": 3.62,
+    "Justin Zhou": 3.2,
+    "Filippe Muscatello": 5.13,
+    "Lucas Mescher": 5.49,
+    "Evan Wu-Liu": 5.81
   }
 }
