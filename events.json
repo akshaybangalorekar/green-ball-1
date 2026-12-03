@@ -1,90 +1,28 @@
 {
- "generated": "2026-12-02T16:23:41Z",
- "count": 97,
+ "generated": "2026-12-03T20:57:54Z",
+ "count": 105,
  "dropped": 18,
- "utr": 4,
- "ta": 93,
+ "utr": 1,
+ "ta": 104,
  "events": [
   {
-   "name": "Crib Point Tennis Club AO 1 Point Slam Community Event",
-   "date": "2026-12-03",
-   "url": "https://app.utrsports.net/events/410962",
-   "src": "utr",
-   "km": 59,
-   "where": "Crib Point",
-   "utrMin": null,
-   "utrMax": null,
-   "regEnd": "2026-12-03",
-   "saw_divisions": true,
-   "tabs_read": [
-    "Players",
-    "Events"
-   ],
-   "ages": [],
-   "ball": "?",
-   "dropped": "no 12U, 14U or 16U division — nothing he can enter"
-  },
-  {
-   "name": "A Grand Ol‘ Slam at Wonga Park TC",
+   "name": "Aintree Junior Matchplay: 2 Matches in 1.5 Hours",
    "info": {
-    "format": "s and schedules may be adjusted if required due to weather or unforeseen circumstances."
-   },
-   "date": "2026-12-04",
-   "url": "https://app.utrsports.net/events/410193",
-   "src": "utr",
-   "km": 21,
-   "where": "Wonga Park",
-   "utrMin": null,
-   "utrMax": null,
-   "regEnd": "2026-12-03",
-   "saw_divisions": true,
-   "tabs_read": [
-    "Players",
-    "Events"
-   ],
-   "ages": [],
-   "ball": "?",
-   "dropped": "no 12U, 14U or 16U division — nothing he can enter"
-  },
-  {
-   "name": "GO PRO Verified Matchplay - Dendy Park Tennis Club",
-   "info": {
-    "format": "1 Match (or 2)",
-    "age": "limit : No age limit",
+    "matches": "TWO Verified Singles Matches",
+    "format": "One Set first to 6 games. Tie break at 5 all. Deuce two sudden death.",
+    "age": "18 AND UNDER Juniors",
+    "time": "3:30pm - 5:00pm",
+    "standard": "It is suitable for juniors playing in local competitions. Green and yellow Balls are okay. It would not be suitable for orange or red ball players. We will sort",
     "verified": true
    },
-   "date": "2026-12-04",
-   "url": "https://app.utrsports.net/events/411633",
+   "date": "2026-12-05",
+   "url": "https://app.utrsports.net/events/411658",
    "src": "utr",
-   "km": 10,
-   "where": "Brighton East",
+   "km": 39,
+   "where": "Aintree",
    "utrMin": null,
    "utrMax": null,
-   "regEnd": "2026-12-03",
-   "saw_divisions": true,
-   "tabs_read": [
-    "Players",
-    "Events"
-   ],
-   "ages": [],
-   "ball": "?"
-  },
-  {
-   "name": "RSYLTC - Verified Matchplay",
-   "info": {
-    "format": "1 Match (or 2)",
-    "age": "limit : 18 yo minimum",
-    "verified": true
-   },
-   "dropped": "minimum age 18 — he is 11",
-   "date": "2026-12-04",
-   "url": "https://app.utrsports.net/events/411632",
-   "src": "utr",
-   "km": 6,
-   "where": "Toorak",
-   "utrMin": null,
-   "utrMax": null,
-   "regEnd": "2026-12-03",
+   "regEnd": "2026-12-05",
    "saw_divisions": true,
    "tabs_read": [
     "Players",
@@ -106,7 +44,7 @@
     "Matches",
     "Players"
    ],
-   "regEnd": "2026-12-02",
+   "regEnd": "2026-12-03",
    "opens": "2026-01-01",
    "divisionCount": 6,
    "ages": [
@@ -209,26 +147,6 @@
     16
    ],
    "ball": "green"
-  },
-  {
-   "name": "2026 OC Eynesbury Tennis Club Mixed Doubles Tournament",
-   "date": "2026-12-06",
-   "url": "https://tournaments.tennis.com.au/sport/tournament?id=C7275943-EA6F-4AEE-B462-3D6E916F4DAF",
-   "src": "ta",
-   "km": 45,
-   "where": "Eynesbury",
-   "saw_divisions": false,
-   "tabs_read": [
-    "Overview",
-    "Matches",
-    "Players"
-   ],
-   "regEnd": "2026-12-04",
-   "opens": "2026-11-05",
-   "divisionCount": 2,
-   "ages": [],
-   "ball": "?",
-   "note": "divisions not shown on the event pages — check before entering"
   },
   {
    "name": "2026 Kooyong Lawn TC December Junior Member Tournament",
@@ -463,6 +381,27 @@
     12,
     14,
     16
+   ],
+   "ball": "green"
+  },
+  {
+   "name": "2026 JC East Coburg AATC Junior Community Round Robin #5",
+   "date": "2026-12-21",
+   "url": "https://tournaments.tennis.com.au/sport/tournament?id=68F9E9C9-5591-4126-80EE-B4B892745E2A",
+   "src": "ta",
+   "km": 14,
+   "where": "Coburg",
+   "saw_divisions": true,
+   "tabs_read": [
+    "Overview",
+    "Matches",
+    "Players"
+   ],
+   "regEnd": "2026-12-17",
+   "opens": "2025-11-01",
+   "divisionCount": 1,
+   "ages": [
+    18
    ],
    "ball": "green"
   },
@@ -767,6 +706,30 @@
    "ball": "green"
   },
   {
+   "name": "2027 JDS Vida Junior Development Series #2 Essendon",
+   "date": "2027-01-14",
+   "url": "https://tournaments.tennis.com.au/sport/tournament?id=A7816180-9956-4259-A515-9B885091D21A",
+   "src": "ta",
+   "km": 17,
+   "where": "Essendon",
+   "saw_divisions": true,
+   "tabs_read": [
+    "Overview",
+    "Matches",
+    "Players"
+   ],
+   "regEnd": "2027-01-07",
+   "opens": "2026-12-07",
+   "divisionCount": 8,
+   "ages": [
+    10,
+    12,
+    14,
+    16
+   ],
+   "ball": "green"
+  },
+  {
    "name": "2027 J125 GBS250 PRTC Summer Classic",
    "date": "2027-01-15",
    "url": "https://tournaments.tennis.com.au/sport/tournament?id=3BA8F53B-96E8-4586-8EB9-BFB6D78FD64A",
@@ -879,6 +842,50 @@
     16
    ],
    "ball": "green"
+  },
+  {
+   "name": "2027 GBS125 VIDA Essendon",
+   "date": "2027-01-21",
+   "url": "https://tournaments.tennis.com.au/sport/tournament?id=ABFE0DBE-8021-4F1F-BCE9-5D80555D0A89",
+   "src": "ta",
+   "km": 17,
+   "where": "Essendon",
+   "saw_divisions": true,
+   "tabs_read": [
+    "Overview",
+    "Matches",
+    "Players"
+   ],
+   "regEnd": "2027-01-09",
+   "opens": "2026-12-01",
+   "divisionCount": 2,
+   "ages": [
+    10
+   ],
+   "ball": "green",
+   "dropped": "only 10U divisions — nothing he can enter"
+  },
+  {
+   "name": "2027 GBS125 Vida Essendon Tournament",
+   "date": "2027-01-21",
+   "url": "https://tournaments.tennis.com.au/sport/tournament?id=15753D59-3463-4D12-84D2-4DAB97CC4ECF",
+   "src": "ta",
+   "km": 17,
+   "where": "Essendon",
+   "saw_divisions": true,
+   "tabs_read": [
+    "Overview",
+    "Matches",
+    "Players"
+   ],
+   "regEnd": "2027-01-11",
+   "opens": "2026-12-07",
+   "divisionCount": 2,
+   "ages": [
+    10
+   ],
+   "ball": "green",
+   "dropped": "only 10U divisions — nothing he can enter"
   },
   {
    "name": "2027 JDS Vida Junior Development Series #3 Epping",
@@ -1166,6 +1173,29 @@
    "note": "divisions not shown on the event pages — check before entering"
   },
   {
+   "name": "2027 JC Gisborne Junior Club Championships #1",
+   "date": "2027-02-28",
+   "url": "https://tournaments.tennis.com.au/sport/tournament?id=416E72E0-E115-4CC7-8A00-D4FC278CDCF5",
+   "src": "ta",
+   "km": 58,
+   "where": "Gisborne",
+   "saw_divisions": true,
+   "tabs_read": [
+    "Overview",
+    "Matches",
+    "Players"
+   ],
+   "regEnd": "2027-02-24",
+   "opens": "2027-02-10",
+   "divisionCount": 12,
+   "ages": [
+    12,
+    14,
+    18
+   ],
+   "ball": "green"
+  },
+  {
    "name": "2027 JC Vida Truganina Green Ball Tournament #1",
    "date": "2027-02-28",
    "url": "https://tournaments.tennis.com.au/sport/tournament?id=BED1D1ED-A67C-4D89-BFCB-BDA256CBEF43",
@@ -1232,6 +1262,27 @@
     16
    ],
    "ball": "?"
+  },
+  {
+   "name": "2027 CBC Vida Essendon Green Ball Tournament #1",
+   "date": "2027-03-14",
+   "url": "https://tournaments.tennis.com.au/sport/tournament?id=CD76830D-C1F2-4A89-9B57-B97C60B34400",
+   "src": "ta",
+   "km": 17,
+   "where": "Essendon",
+   "saw_divisions": true,
+   "tabs_read": [
+    "Overview",
+    "Matches",
+    "Players"
+   ],
+   "regEnd": "2027-03-10",
+   "opens": "2027-01-11",
+   "divisionCount": 2,
+   "ages": [
+    12
+   ],
+   "ball": "green"
   },
   {
    "name": "2027 JC Vida Altona Yellow Ball Tournament #1",
@@ -1340,6 +1391,26 @@
     12
    ],
    "ball": "green"
+  },
+  {
+   "name": "2027 OC Gisborne Open Club Championships",
+   "date": "2027-03-21",
+   "url": "https://tournaments.tennis.com.au/sport/tournament?id=953DF6B4-CA24-4343-9BF7-67A3005ED0A1",
+   "src": "ta",
+   "km": 58,
+   "where": "Gisborne",
+   "saw_divisions": false,
+   "tabs_read": [
+    "Overview",
+    "Matches",
+    "Players"
+   ],
+   "regEnd": "2027-03-17",
+   "opens": "2027-03-03",
+   "divisionCount": 4,
+   "ages": [],
+   "ball": "green",
+   "dropped": "page says: Invitational"
   },
   {
    "name": "2027 OC Kooyong Lawn TC Parent/Child Doubles Tournament",
@@ -1571,6 +1642,29 @@
    "ball": "green"
   },
   {
+   "name": "2027 JC Junior Development Tournament 1",
+   "date": "2027-04-07",
+   "url": "https://tournaments.tennis.com.au/sport/tournament?id=59C9E2BE-BC42-4F39-B9A0-0836AA70993F",
+   "src": "ta",
+   "km": 58,
+   "where": "Gisborne",
+   "saw_divisions": true,
+   "tabs_read": [
+    "Overview",
+    "Matches",
+    "Players"
+   ],
+   "regEnd": "2027-04-03",
+   "opens": "2027-03-17",
+   "divisionCount": 6,
+   "ages": [
+    12,
+    14,
+    18
+   ],
+   "ball": "green"
+  },
+  {
    "name": "2027 GBS250 GWSH Easter Tournament",
    "date": "2027-04-08",
    "url": "https://tournaments.tennis.com.au/sport/tournament?id=CBCAFF2C-CE1F-4A57-B297-431F87EDB792",
@@ -1684,6 +1778,27 @@
    "ball": "green"
   },
   {
+   "name": "2027 CBC Vida Essendon Green Ball Tournament #2",
+   "date": "2027-05-02",
+   "url": "https://tournaments.tennis.com.au/sport/tournament?id=C2E25239-E3B3-4170-A492-7385CA633E83",
+   "src": "ta",
+   "km": 17,
+   "where": "Essendon",
+   "saw_divisions": true,
+   "tabs_read": [
+    "Overview",
+    "Matches",
+    "Players"
+   ],
+   "regEnd": "2027-04-28",
+   "opens": "2027-03-08",
+   "divisionCount": 2,
+   "ages": [
+    12
+   ],
+   "ball": "green"
+  },
+  {
    "name": "2027 JC Vida Truganina Green Ball Tournament #2",
    "date": "2027-05-02",
    "url": "https://tournaments.tennis.com.au/sport/tournament?id=214F1E76-C398-4197-B04E-1B4B0ACF5CB1",
@@ -1769,6 +1884,27 @@
    "divisionCount": 2,
    "ages": [
     12
+   ],
+   "ball": "green"
+  },
+  {
+   "name": "2027 JC Vida Essendon Yellow Ball Tournament #1",
+   "date": "2027-06-06",
+   "url": "https://tournaments.tennis.com.au/sport/tournament?id=7BB3F565-02FE-4E6E-8116-FFBA74A06351",
+   "src": "ta",
+   "km": 17,
+   "where": "Essendon",
+   "saw_divisions": true,
+   "tabs_read": [
+    "Overview",
+    "Matches",
+    "Players"
+   ],
+   "regEnd": "2027-06-02",
+   "opens": "2027-04-19",
+   "divisionCount": 2,
+   "ages": [
+    18
    ],
    "ball": "green"
   },
@@ -2020,6 +2156,30 @@
    "ball": "green"
   },
   {
+   "name": "2027 JDS Vida Junior Development Series #9 Essendon",
+   "date": "2027-07-08",
+   "url": "https://tournaments.tennis.com.au/sport/tournament?id=59E3CB1F-3A45-4DD4-8477-79F6E0C180BF",
+   "src": "ta",
+   "km": 17,
+   "where": "Essendon",
+   "saw_divisions": true,
+   "tabs_read": [
+    "Overview",
+    "Matches",
+    "Players"
+   ],
+   "regEnd": "2027-07-01",
+   "opens": "2027-05-24",
+   "divisionCount": 8,
+   "ages": [
+    10,
+    12,
+    14,
+    16
+   ],
+   "ball": "green"
+  },
+  {
    "name": "2027 O3k Tennis World Melbourne Park & Albert Reserve Tournament #3",
    "date": "2027-07-08",
    "url": "https://tournaments.tennis.com.au/sport/tournament?id=89ECEA0F-DCE1-4DA6-B7C9-611FB290828F",
@@ -2150,6 +2310,27 @@
    "divisionCount": 6,
    "ages": [
     10,
+    12
+   ],
+   "ball": "green"
+  },
+  {
+   "name": "2027 CBC Vida Essendon Green Ball Tournament #3",
+   "date": "2027-08-22",
+   "url": "https://tournaments.tennis.com.au/sport/tournament?id=DC09256E-F458-4EA6-8EA4-97B0BD5BA0C2",
+   "src": "ta",
+   "km": 17,
+   "where": "Essendon",
+   "saw_divisions": true,
+   "tabs_read": [
+    "Overview",
+    "Matches",
+    "Players"
+   ],
+   "regEnd": "2027-08-18",
+   "opens": "2027-06-14",
+   "divisionCount": 2,
+   "ages": [
     12
    ],
    "ball": "green"
