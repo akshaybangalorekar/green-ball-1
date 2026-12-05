@@ -1,36 +1,10 @@
 {
- "generated": "2026-12-05T02:38:44Z",
- "count": 109,
+ "generated": "2026-12-05T13:17:00Z",
+ "count": 108,
  "dropped": 21,
- "utr": 5,
+ "utr": 4,
  "ta": 104,
  "events": [
-  {
-   "name": "Aintree Junior Matchplay: 2 Matches in 1.5 Hours",
-   "info": {
-    "matches": "TWO Verified Singles Matches",
-    "format": "One Set first to 6 games. Tie break at 5 all. Deuce two sudden death.",
-    "age": "18 AND UNDER Juniors",
-    "time": "3:30pm - 5:00pm",
-    "standard": "It is suitable for juniors playing in local competitions. Green and yellow Balls are okay. It would not be suitable for orange or red ball players. We will sort",
-    "verified": true
-   },
-   "date": "2026-12-05",
-   "url": "https://app.utrsports.net/events/411658",
-   "src": "utr",
-   "km": 39,
-   "where": "Aintree",
-   "utrMin": null,
-   "utrMax": null,
-   "regEnd": "2026-12-05",
-   "saw_divisions": true,
-   "tabs_read": [
-    "Players",
-    "Events"
-   ],
-   "ages": [],
-   "ball": "?"
-  },
   {
    "name": "The Patch Tennis Club AO 1 Point Slam Community Event",
    "date": "2026-12-05",
