@@ -1,8 +1,8 @@
 {
- "generated": "2026-12-04T12:37:58Z",
- "count": 107,
- "dropped": 19,
- "utr": 3,
+ "generated": "2026-12-05T02:38:44Z",
+ "count": 109,
+ "dropped": 21,
+ "utr": 5,
  "ta": 104,
  "events": [
   {
@@ -194,23 +194,69 @@
    "ball": "?"
   },
   {
-   "name": "2026 Kooyong Lawn TC December Junior Member Tournament",
-   "date": "2026-12-10",
-   "url": "https://tournaments.tennis.com.au/sport/tournament?id=75E47481-0AE0-453D-8C19-55AB96508129",
+   "name": "2026 OC Eynesbury Tennis Club Mixed Doubles Tournament",
+   "date": "2026-12-06",
+   "url": "https://tournaments.tennis.com.au/sport/tournament?id=C7275943-EA6F-4AEE-B462-3D6E916F4DAF",
    "src": "ta",
-   "km": 3,
-   "where": "Kooyong",
+   "km": 45,
+   "where": "Eynesbury",
    "saw_divisions": false,
    "tabs_read": [
     "Overview",
     "Matches",
     "Players"
    ],
-   "regEnd": "2026-12-03",
-   "opens": "2026-09-15",
-   "divisionCount": 5,
+   "regEnd": "2026-12-04",
+   "opens": "2026-11-05",
+   "divisionCount": 2,
    "ages": [],
-   "ball": "?"
+   "ball": "?",
+   "note": "divisions not shown on the event pages — check before entering"
+  },
+  {
+   "name": "Beaumaris Community Centre Tennis Club AO 1 Point Slam Community Event",
+   "date": "2026-12-09",
+   "url": "https://app.utrsports.net/events/409525",
+   "src": "utr",
+   "km": 16,
+   "where": "Beaumaris",
+   "utrMin": null,
+   "utrMax": null,
+   "regEnd": "2026-12-07",
+   "saw_divisions": true,
+   "tabs_read": [
+    "Players",
+    "Events"
+   ],
+   "ages": [],
+   "ball": "?",
+   "dropped": "no 12U, 14U or 16U division — nothing he can enter"
+  },
+  {
+   "name": "Melbourne: Singles Flex Leagues Dec 9th - Jan 12th",
+   "info": {
+    "format": "All matches follow a standard competitive structure designed to test your skills.",
+    "age": "d 16 to 18 may be placed in either Junio",
+    "time": "and location that works best for both of",
+    "standard": "competitive structure designed to test your skills.",
+    "verified": true
+   },
+   "date": "2026-12-09",
+   "url": "https://app.utrsports.net/events/372323",
+   "src": "utr",
+   "km": 10,
+   "where": "Melbourne",
+   "utrMin": null,
+   "utrMax": null,
+   "regEnd": "2026-12-08",
+   "saw_divisions": true,
+   "tabs_read": [
+    "Players",
+    "Events"
+   ],
+   "ages": [],
+   "ball": "?",
+   "dropped": "no 12U, 14U or 16U division — nothing he can enter"
   },
   {
    "name": "2026 JC Hume Tennis My First Tournament #19",
