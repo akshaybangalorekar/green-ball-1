@@ -1503,8 +1503,97 @@ const PASS_KEY = "em-gb1-passed";
 const FAV_KEY = "em-gb1-favs";
 let FAVS = (() => { try { return new Set(JSON.parse(localStorage.getItem(FAV_KEY) || "[]")); } catch (e) { return new Set(); } })();
 const saveFavs = () => { try { localStorage.setItem(FAV_KEY, JSON.stringify([...FAVS])); } catch (e) {} };
-const HIDE_KEY = "em-gb1-hide";
+
+/* ---- cross-device sync via the repo ---- */
+const TOKEN_KEY = "em-gb1-token";
 const TYPE_KEY = "em-gb1-type";
+const SYNC_REPO = "akshaybangalorekar/green-ball-1";
+const SYNC_PATH = "state.json";
+const syncToken = () => { try { return localStorage.getItem(TOKEN_KEY) || ""; } catch (e) { return ""; } };
+let syncTimer = null, syncState = "idle";
+
+const b64enc = (str) => btoa(unescape(encodeURIComponent(str)));
+const b64dec = (str) => decodeURIComponent(escape(atob(str.replace(/\n/g, ""))));
+
+function localSnapshot() {
+  return {
+    updated: new Date().toISOString(),
+    entered: ENTERED,
+    passed: PASSED,
+    favs: [...FAVS],
+    hide: HIDE,
+    type: (() => { try { return localStorage.getItem(TYPE_KEY) || "all"; } catch (e) { return "all"; } })(),
+  };
+}
+
+function applySnapshot(s) {
+  ENTERED = s.entered || {};
+  PASSED = s.passed || [];
+  FAVS = new Set(s.favs || []);
+  HIDE = s.hide || {};
+  try {
+    localStorage.setItem(ENROL_KEY, JSON.stringify(ENTERED));
+    localStorage.setItem(PASS_KEY, JSON.stringify(PASSED));
+    localStorage.setItem(FAV_KEY, JSON.stringify([...FAVS]));
+    localStorage.setItem(HIDE_KEY, JSON.stringify(HIDE));
+    localStorage.setItem(TYPE_KEY, s.type || "all");
+    localStorage.setItem("em-gb1-updated", s.updated || "");
+  } catch (e) {}
+}
+
+async function pullState() {
+  const tk = syncToken();
+  if (!tk) return;
+  try {
+    const r = await fetch(`https://api.github.com/repos/${SYNC_REPO}/contents/${SYNC_PATH}`, {
+      headers: { Authorization: `Bearer ${tk}`, Accept: "application/vnd.github+json" }, cache: "no-store",
+    });
+    if (!r.ok) { syncState = r.status === 401 ? "token rejected" : "no state yet"; return; }
+    const j = await r.json();
+    const remote = JSON.parse(b64dec(j.content));
+    const localUpdated = localStorage.getItem("em-gb1-updated") || "";
+    if ((remote.updated || "") > localUpdated) {
+      applySnapshot(remote);
+      syncState = "pulled " + new Date().toISOString().slice(11, 16) + "Z";
+      renderAll();
+    } else {
+      syncState = "up to date";
+    }
+  } catch (e) { syncState = "offline"; }
+}
+
+async function pushState() {
+  const tk = syncToken();
+  if (!tk) return;
+  try {
+    let sha = null;
+    const head = await fetch(`https://api.github.com/repos/${SYNC_REPO}/contents/${SYNC_PATH}`, {
+      headers: { Authorization: `Bearer ${tk}`, Accept: "application/vnd.github+json" }, cache: "no-store",
+    });
+    if (head.ok) sha = (await head.json()).sha;
+    const snap = localSnapshot();
+    const body = { message: "app state", content: b64enc(JSON.stringify(snap, null, 1)) };
+    if (sha) body.sha = sha;
+    const put = await fetch(`https://api.github.com/repos/${SYNC_REPO}/contents/${SYNC_PATH}`, {
+      method: "PUT",
+      headers: { Authorization: `Bearer ${tk}`, Accept: "application/vnd.github+json",
+                 "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+    localStorage.setItem("em-gb1-updated", snap.updated);
+    syncState = put.ok ? "saved " + snap.updated.slice(11, 16) + "Z" : "save failed (" + put.status + ")";
+  } catch (e) { syncState = "offline"; }
+  const el2 = document.getElementById("syncStatus");
+  if (el2) el2.textContent = syncState;
+}
+
+function schedulePush() {
+  if (!syncToken()) return;
+  clearTimeout(syncTimer);
+  syncTimer = setTimeout(pushState, 1200);
+}
+
+const HIDE_KEY = "em-gb1-hide";
 let PICKED_DAY = null;
 let HIDE = (() => { try { return JSON.parse(localStorage.getItem(HIDE_KEY) || "{}"); } catch (e) { return {}; } })();
 const setHide = (k, v) => { HIDE[k] = v; try { localStorage.setItem(HIDE_KEY, JSON.stringify(HIDE)); } catch (e) {} };
@@ -2911,6 +3000,7 @@ function bind() {
       if (FAVS.has(n)) { FAVS.delete(n); b.classList.remove("on"); b.textContent = "\u2661"; }
       else { FAVS.add(n); b.classList.add("on"); b.textContent = "\u2665"; }
       saveFavs();
+      schedulePush();
     };
   });
   const dj = $("#dateJump");
@@ -2924,14 +3014,25 @@ function bind() {
   };
   const cc = $("#calClear");
   if (cc) cc.onclick = () => { PICKED_DAY = null; renderAll(); };
+  const st = $("#syncSave");
+  if (st) st.onclick = async () => {
+    const v = ($("#syncToken") || {}).value || "";
+    if (v && !v.startsWith("•")) { try { localStorage.setItem(TOKEN_KEY, v.trim()); } catch (e) {} }
+    await pushState();
+    const el3 = document.getElementById("syncStatus");
+    if (el3) el3.textContent = syncState;
+  };
+  const sn = $("#syncNow");
+  if (sn) sn.onclick = async () => { await pullState(); await pushState(); renderAll(); };
   document.querySelectorAll("[data-type]").forEach((b) => {
     b.onclick = () => {
       try { localStorage.setItem(TYPE_KEY, b.dataset.type); } catch (e) {}
+      schedulePush();
       renderAll();
     };
   });
   document.querySelectorAll("[data-hide]").forEach((cb) => {
-    cb.onchange = () => { setHide(cb.dataset.hide, cb.checked); renderAll(); };
+    cb.onchange = () => { setHide(cb.dataset.hide, cb.checked); schedulePush(); renderAll(); };
   });
   document.querySelectorAll("[data-mile]").forEach((n) => {
     n.onclick = () => milestoneSheet(n.dataset.mile);
@@ -3146,6 +3247,17 @@ function settingsSheet() {
             so the tag says "Level not published" rather than guessing.</p>
         </div>
       </details>
+      <div class="ios-row col"><b>Sync across devices</b>
+        <small>Paste a fine-grained GitHub token with Contents read and write on this repository.
+          It is stored on this device only. Settings then follow you between phone and laptop.</small>
+        <input id="syncToken" class="pin-input" type="password" placeholder="github_pat_…"
+          value="${syncToken() ? "••••••••••••" : ""}" style="margin-top:10px;width:100%">
+        <div style="display:flex;gap:10px;margin-top:8px;align-items:center">
+          <button class="btn ghost small" id="syncSave">Save token</button>
+          <button class="btn ghost small" id="syncNow">Sync now</button>
+          <span id="syncStatus" class="dimtext">${esc(syncState)}</span>
+        </div>
+      </div>
       <div class="ios-row"><span class="ios-label">Last sync</span>
         <span class="ios-value">${window.__eventsStamp ? melTime(window.__eventsStamp) : "—"}</span></div>
       <div class="ios-row"><span class="ios-label">Next sync</span>
@@ -3350,6 +3462,7 @@ applyTheme(localStorage.getItem(THEME_KEY) || "hardcourt");
 renderAll();
 loadLive();
 checkHarvest();
+pullState();
 if (location.hash) {
   showTab(location.hash.slice(1));
 }
