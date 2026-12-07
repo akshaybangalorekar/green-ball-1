@@ -1529,6 +1529,8 @@ function localSnapshot() {
     favs: [...FAVS],
     hide: HIDE,
     type: (() => { try { return localStorage.getItem(TYPE_KEY) || "all"; } catch (e) { return "all"; } })(),
+    utr: (() => { try { return localStorage.getItem(UTR_KEY) || null; } catch (e) { return null; } })(),
+    target: (() => { try { return localStorage.getItem(TARGET_KEY) || null; } catch (e) { return null; } })(),
   };
 }
 
@@ -1543,6 +1545,8 @@ function applySnapshot(s) {
     localStorage.setItem(FAV_KEY, JSON.stringify([...FAVS]));
     localStorage.setItem(HIDE_KEY, JSON.stringify(HIDE));
     localStorage.setItem(TYPE_KEY, s.type || "all");
+    if (s.utr) localStorage.setItem(UTR_KEY, s.utr);
+    if (s.target) localStorage.setItem(TARGET_KEY, s.target);
     localStorage.setItem("em-gb1-updated", s.updated || "");
   } catch (e) {}
 }
@@ -1629,6 +1633,7 @@ const passEvent = (n) => {
   if (!PASSED.includes(n)) PASSED.push(n);
   try { localStorage.setItem(PASS_KEY, JSON.stringify(PASSED)); } catch (e) {}
 };
+const ENROL_KEY = "em-gb1-entered";
 let ENTERED = (() => { try { return JSON.parse(localStorage.getItem(ENROL_KEY) || "{}"); } catch (e) { return {}; } })();
 const isEntered = (n) => !!ENTERED[n];
 const toggleEntered = (n) => {
@@ -3342,6 +3347,7 @@ function bindSheet() {
   if (rp) rp.onclick = () => {
     PASSED = [];
     try { localStorage.setItem(PASS_KEY, "[]"); } catch (e) {}
+    schedulePush();
     showToast("Passed events cleared");
     openSettings();
     renderAll();
@@ -3360,6 +3366,7 @@ function bindSheet() {
     if (!isNaN(v) && v > 0 && v <= 16) {
       TARGET_UTR = Math.round(v * 10) / 10;
       localStorage.setItem(TARGET_KEY, String(TARGET_UTR));
+      schedulePush();
       closeSheet(); renderAll(); showToast(`Target ${TARGET_UTR.toFixed(1)} saved`);
     } else showToast("Enter a target between 0 and 16");
   };
@@ -3377,6 +3384,7 @@ function bindSheet() {
     if (!isNaN(v) && v >= 0 && v <= 16) {
       MY_UTR = Math.round(v * 10) / 10;
       localStorage.setItem(UTR_KEY, String(MY_UTR));
+      schedulePush();
       closeSheet(); renderAll(); showToast(`UTR ${MY_UTR.toFixed(1)} saved`);
     } else {
       showToast("Enter a number between 0 and 16");
