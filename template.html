@@ -185,6 +185,10 @@
   .fav { appearance: none; border: 0; background: none; cursor: pointer; font-size: 17px;
     line-height: 1; color: var(--ink-dim); padding: 0 2px; margin-left: 2px; }
   .fav.on { color: #d1476b; }
+  .evpri.reg { background: #d9722f; color: #fff; }
+  .regline { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 10px 0 0;
+    font-size: 13px; color: var(--ink-dim); line-height: 1.5; }
+  .regline i { font-style: normal; font-family: var(--mono); font-size: 11px; color: var(--ink); }
   .dow { font-style: normal; font-family: var(--mono); font-size: 9px; letter-spacing: .05em;
     text-transform: uppercase; color: var(--ink-dim); margin-left: 4px; }
   .typefilter { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0 2px; }
@@ -2119,6 +2123,10 @@ function viewPathway() {
   const up = SOURCE.filter((e) => e.d >= today).sort((a, b) => (a.d < b.d ? -1 : a.d > b.d ? 1 : 0));
   const ok = up.filter((e) => !e.dropped && !PASSED.includes(e.n));   // eligible and not passed over
   const enteredUp = ok.filter((e) => isEntered(e.n));
+  const registeredLine = enteredUp.length
+    ? `<div class="regline"><span class="evpri reg">Registered</span> ${enteredUp.map((e) =>
+        `${esc(e.n.split("—")[0].trim())} <i>${fmtShort(e.d)}</i>`).join(" · ")}</div>`
+    : "";
   const candidates = ok.filter((e) => !isEntered(e.n) && e.p === "Start here");
   const firsts = [...enteredUp, ...candidates].slice(0, 3);
   const nextEvent = up[0];
@@ -2127,7 +2135,8 @@ function viewPathway() {
   const evRow = (e) => `<div class="vev">
       <div class="vevtop"><span class="evdate">${fmtShort(e.d)}<i class="dow">${fmtDay(e.d)}</i></span><span class="evtier">${esc(e.t)}</span>
         ${srcChip(e)}
-        <button class="passbtn" data-pass="${esc(e.n)}">Pass</button>
+        ${isEntered(e.n) ? `<span class="evpri reg">Registered</span>`
+          : `<button class="passbtn" data-pass="${esc(e.n)}">Pass</button>`}
         <span class="pickdue">${e.regEnd ? "Register by " + fmtShort(e.regEnd) : (e.c ? closeLabel(e.c) : "")}</span></div>
       <div class="evname tappable" data-goto="${esc(e.n)}">${esc(e.n)}${e.s ? ` — <span class="vwhere">${esc(e.s)}${e.dr ? " · " + esc(e.dr) : ""}</span>` : ""}</div>
       ${clubClash(e) ? `<p class="clash">Also club round ${clubClash(e)} that day</p>` : ""}
@@ -2140,6 +2149,7 @@ function viewPathway() {
         <div class="vnode now"><span class="vdot"></span>
           <b>You are here <span class="vutr">${MY_UTR != null ? MY_UTR.toFixed(1) : "—"} UTR</span></b>
           <small><b>${t.n}</b> matches · <b>${t.w}</b> won · <b>${t.l}</b> lost · <b>${t.gw}</b> games won</small>
+          ${registeredLine}
         </div>
         <div class="vnode goal"><span class="vdot"></span>
           <b>${TARGET_UTR.toFixed(1)} · next goal</b>
@@ -2232,7 +2242,8 @@ function viewPathway() {
       </div>`;
 
   const evBody = calBar + runChip + (freshness.text && !running ? `<p class="fresh ${freshness.cls}">${esc(freshness.text)}</p>` : "") + evKey + hiddenNote + shown.map((e) => {
-    const pr = e.closed ? { label: "Entries closed", cls: "no" }
+    const pr = isEntered(e.n) ? { label: "Registered", cls: "reg" }
+      : e.closed ? { label: "Entries closed", cls: "no" }
       : e.dropped ? { label: "Not eligible", cls: "no" }
       : e.note ? { label: "Members only", cls: "no" }
       : (PRIORITY[e.p] || { label: e.p, cls: "" });
