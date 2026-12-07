@@ -3336,8 +3336,7 @@ function bindSheet() {
     await checkSync();
   };
   const sn = $("#syncNow");
-  if (sn) sn.onclick = async () => { await checkSync(); await pullState();
-if (syncToken()) checkSync(); renderAll(); };
+  if (sn) sn.onclick = async () => { await checkSync(); await pullState(); renderAll(); };
 
   const rp = $("#resetPass");
   if (rp) rp.onclick = () => {
