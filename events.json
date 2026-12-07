@@ -1,30 +1,10 @@
 {
- "generated": "2026-12-06T13:13:00Z",
- "count": 98,
+ "generated": "2026-12-07T02:06:34Z",
+ "count": 100,
  "dropped": 19,
  "utr": 2,
- "ta": 96,
+ "ta": 98,
  "events": [
-  {
-   "name": "2026 OC Eynesbury Tennis Club Mixed Doubles Tournament",
-   "date": "2026-12-06",
-   "url": "https://tournaments.tennis.com.au/sport/tournament?id=C7275943-EA6F-4AEE-B462-3D6E916F4DAF",
-   "src": "ta",
-   "km": 45,
-   "where": "Eynesbury",
-   "saw_divisions": false,
-   "tabs_read": [
-    "Overview",
-    "Matches",
-    "Players"
-   ],
-   "regEnd": "2026-12-04",
-   "opens": "2026-11-05",
-   "divisionCount": 2,
-   "ages": [],
-   "ball": "?",
-   "note": "divisions not shown on the event pages — check before entering"
-  },
   {
    "name": "Beaumaris Community Centre Tennis Club AO 1 Point Slam Community Event",
    "date": "2026-12-09",
@@ -69,6 +49,48 @@
    "ages": [],
    "ball": "?",
    "dropped": "no 12U, 14U or 16U division — nothing he can enter"
+  },
+  {
+   "name": "2026 Kooyong Lawn TC December Junior Member Tournament",
+   "date": "2026-12-10",
+   "url": "https://tournaments.tennis.com.au/sport/tournament?id=75E47481-0AE0-453D-8C19-55AB96508129",
+   "src": "ta",
+   "km": 3,
+   "where": "Kooyong",
+   "saw_divisions": false,
+   "tabs_read": [
+    "Overview",
+    "Matches",
+    "Players"
+   ],
+   "regEnd": "2026-12-03",
+   "opens": "2026-09-15",
+   "divisionCount": 5,
+   "ages": [],
+   "ball": "?"
+  },
+  {
+   "name": "2026 JC Hume Tennis My First Tournament #19",
+   "date": "2026-12-12",
+   "url": "https://tournaments.tennis.com.au/sport/tournament?id=CF778867-EE18-453C-AB76-D4BD672D80EE",
+   "src": "ta",
+   "km": 29,
+   "where": "Craigieburn",
+   "saw_divisions": true,
+   "tabs_read": [
+    "Overview",
+    "Matches",
+    "Players"
+   ],
+   "regEnd": "2026-12-09",
+   "opens": "2026-09-01",
+   "divisionCount": 8,
+   "ages": [
+    10,
+    12,
+    15
+   ],
+   "ball": "green"
   },
   {
    "name": "2026 JC Maribyrnong Park Tennis Club Junior Club Champs (members only)",
@@ -151,7 +173,7 @@
    ],
    "regEnd": "2026-12-06",
    "opens": "2026-10-01",
-   "divisionCount": 12,
+   "divisionCount": 14,
    "ages": [],
    "ball": "?"
   },
@@ -199,12 +221,12 @@
    "ball": "green"
   },
   {
-   "name": "2026 JC Fawkner Tennis Club Classic",
-   "date": "2026-12-20",
-   "url": "https://tournaments.tennis.com.au/sport/tournament?id=8872CB21-D135-49F1-87CA-09228E2663BF",
+   "name": "2026 JC Vida Altona Yellow Ball Tournament #4",
+   "date": "2026-12-19",
+   "url": "https://tournaments.tennis.com.au/sport/tournament?id=7400570C-8D48-4D57-ABF0-CA242002EBD5",
    "src": "ta",
-   "km": 17,
-   "where": "Fawkner",
+   "km": 21,
+   "where": "Altona",
    "saw_divisions": true,
    "tabs_read": [
     "Overview",
@@ -212,14 +234,34 @@
     "Players"
    ],
    "regEnd": "2026-12-15",
-   "opens": "2026-09-20",
-   "divisionCount": 6,
+   "opens": "2026-09-01",
+   "divisionCount": 2,
    "ages": [
-    12,
-    14,
-    16
+    18
    ],
    "ball": "green"
+  },
+  {
+   "name": "2026 OC JC Bulleen Tennis Club Summer Tournament",
+   "date": "2026-12-19",
+   "url": "https://tournaments.tennis.com.au/sport/tournament?id=C5416E2D-0024-4CA7-ACD5-0C0E95E8A3D3",
+   "src": "ta",
+   "km": 10,
+   "where": "Templestowe Lower",
+   "saw_divisions": true,
+   "tabs_read": [
+    "Overview",
+    "Matches",
+    "Players"
+   ],
+   "regEnd": "2026-12-16",
+   "opens": "2026-10-31",
+   "divisionCount": 3,
+   "ages": [
+    12,
+    16
+   ],
+   "ball": "?"
   },
   {
    "name": "2026 JC East Coburg AATC Junior Community Round Robin #5",
@@ -1419,8 +1461,7 @@
    "saw_divisions": true,
    "tabs_read": [
     "Overview",
-    "Matches",
-    "Players"
+    "Matches"
    ],
    "regEnd": "2027-03-24",
    "opens": "2027-02-08",
