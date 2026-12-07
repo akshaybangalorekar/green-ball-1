@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T11:41:25.924Z",
+ "updated": "2026-12-07T23:53:58.734Z",
  "entered": {},
  "passed": [
   "Aintree Junior Matchplay: 2 Matches in 1.5 Hours",
@@ -21,5 +21,7 @@
   "2026 J125 Dingley Tournament"
  ],
  "hide": {},
- "type": "all"
+ "type": "all",
+ "utr": "1.8",
+ "target": "3"
 }
