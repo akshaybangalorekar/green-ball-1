@@ -3041,15 +3041,6 @@ function bind() {
   };
   const cc = $("#calClear");
   if (cc) cc.onclick = () => { PICKED_DAY = null; renderAll(); };
-  const st = $("#syncSave");
-  if (st) st.onclick = async () => {
-    const v = ($("#syncToken") || {}).value || "";
-    if (v && !v.startsWith("•")) { try { localStorage.setItem(TOKEN_KEY, v.trim()); } catch (e) {} }
-    await checkSync();
-  };
-  const sn = $("#syncNow");
-  if (sn) sn.onclick = async () => { await checkSync(); await pullState();
-if (syncToken()) checkSync(); renderAll(); };
   document.querySelectorAll("[data-type]").forEach((b) => {
     b.onclick = () => {
       try { localStorage.setItem(TYPE_KEY, b.dataset.type); } catch (e) {}
@@ -3338,6 +3329,16 @@ function bindVisitorBadge() {
 
 function bindSheet() {
   bindVisitorBadge();
+  const st = $("#syncSave");
+  if (st) st.onclick = async () => {
+    const v = ($("#syncToken") || {}).value || "";
+    if (v && !v.startsWith("\u2022")) { try { localStorage.setItem(TOKEN_KEY, v.trim()); } catch (e) {} }
+    await checkSync();
+  };
+  const sn = $("#syncNow");
+  if (sn) sn.onclick = async () => { await checkSync(); await pullState();
+if (syncToken()) checkSync(); renderAll(); };
+
   const rp = $("#resetPass");
   if (rp) rp.onclick = () => {
     PASSED = [];
