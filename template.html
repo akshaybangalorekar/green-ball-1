@@ -185,6 +185,13 @@
   .fav { appearance: none; border: 0; background: none; cursor: pointer; font-size: 17px;
     line-height: 1; color: var(--ink-dim); padding: 0 2px; margin-left: 2px; }
   .fav.on { color: #d1476b; }
+  .dow { font-style: normal; font-family: var(--mono); font-size: 9px; letter-spacing: .05em;
+    text-transform: uppercase; color: var(--ink-dim); margin-left: 4px; }
+  .typefilter { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0 2px; }
+  .tchip { appearance: none; border: 1px solid var(--line); background: transparent; cursor: pointer;
+    font-family: var(--mono); font-size: 10px; letter-spacing: .05em; text-transform: uppercase;
+    color: var(--ink-dim); padding: 5px 9px; border-radius: 7px; }
+  .tchip.on { background: var(--brand); color: #fff; border-color: var(--brand); }
   .calbar { display: flex; align-items: center; gap: 8px; margin: 12px 0 4px; }
   .calbtn { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 9px;
     background: var(--brand-wash); color: var(--brand); cursor: pointer; }
@@ -976,6 +983,7 @@ function checkedLabel(iso) {
 }
 
 const fmtShort = (iso) => { const d = parseDate(iso); return isNaN(d) ? String(iso) : `${d.getDate()} ${MONTHS[d.getMonth()]}`; };
+const fmtDay = (iso) => { const d = parseDate(iso); return isNaN(d) ? "" : DAYS[d.getDay()]; };
 const pct = (n) => Number(n).toFixed(2).replace(/\.00$/, ".0");
 const first = (n) => String(n).split(" ")[0];
 const initials = (n) => String(n).split(" ").map((w) => w[0]).join("").slice(0, 2).toUpperCase();
@@ -1492,6 +1500,7 @@ const FAV_KEY = "em-gb1-favs";
 let FAVS = (() => { try { return new Set(JSON.parse(localStorage.getItem(FAV_KEY) || "[]")); } catch (e) { return new Set(); } })();
 const saveFavs = () => { try { localStorage.setItem(FAV_KEY, JSON.stringify([...FAVS])); } catch (e) {} };
 const HIDE_KEY = "em-gb1-hide";
+const TYPE_KEY = "em-gb1-type";
 let PICKED_DAY = null;
 let HIDE = (() => { try { return JSON.parse(localStorage.getItem(HIDE_KEY) || "{}"); } catch (e) { return {}; } })();
 const setHide = (k, v) => { HIDE[k] = v; try { localStorage.setItem(HIDE_KEY, JSON.stringify(HIDE)); } catch (e) {} };
@@ -2116,7 +2125,7 @@ function viewPathway() {
 
   /* ---- dashboard ---- */
   const evRow = (e) => `<div class="vev">
-      <div class="vevtop"><span class="evdate">${fmtShort(e.d)}</span><span class="evtier">${esc(e.t)}</span>
+      <div class="vevtop"><span class="evdate">${fmtShort(e.d)}<i class="dow">${fmtDay(e.d)}</i></span><span class="evtier">${esc(e.t)}</span>
         ${srcChip(e)}
         <button class="passbtn" data-pass="${esc(e.n)}">Pass</button>
         <span class="pickdue">${e.regEnd ? "Register by " + fmtShort(e.regEnd) : (e.c ? closeLabel(e.c) : "")}</span></div>
@@ -2153,6 +2162,8 @@ function viewPathway() {
 
   /* ---- all events ---- */
   const stamp = window.__eventsStamp ? melTime(window.__eventsStamp) : "—";
+  const typeSel = (() => { try { return localStorage.getItem(TYPE_KEY) || "all"; } catch (e) { return "all"; } })();
+  const types = [...new Set(up.map((e) => e.t))].sort();
   const evKey = `<details class="fold mini">
     <summary><span class="ftitle">How to read this card</span><span class="fchev">›</span></summary>
     <div class="fbody">
@@ -2174,6 +2185,10 @@ function viewPathway() {
       <p class="evkey"><b>Not eligible</b> — shown with the reason rather than hidden, so nothing goes missing.
         Only wheelchair, walking tennis and other adaptive events are left out entirely.</p>
       <p class="evkey">Green ball counts toward his UTR only when the event is UTR-listed.</p>
+      <div class="typefilter">
+        <button class="tchip${typeSel === "all" ? " on" : ""}" data-type="all">All</button>
+        ${types.map((t) => `<button class="tchip${typeSel === t ? " on" : ""}" data-type="${esc(t)}">${esc(t)}</button>`).join("")}
+      </div>
       <div class="filters">
         <label class="enrol"><input type="checkbox" data-hide="closed" ${HIDE.closed ? "checked" : ""}>
           <span>Hide entries closed</span></label>
@@ -2197,6 +2212,7 @@ function viewPathway() {
     ? `<p class="fresh running">Harvester running — the list below is the last completed one. Check back in a few minutes.</p>`
     : "";
   const shown = up.filter((e) => {
+    if (typeSel !== "all" && e.t !== typeSel) return false;
     if (HIDE.closed && e.closed) return false;
     if (HIDE.ineligible && (e.dropped || e.note)) return false;
     return true;
@@ -2221,7 +2237,7 @@ function viewPathway() {
       : e.note ? { label: "Members only", cls: "no" }
       : (PRIORITY[e.p] || { label: e.p, cls: "" });
     return `<div class="ev${PICKED_DAY && e.d === PICKED_DAY ? " dayhit" : ""}" data-evname="${esc(e.n)}" data-evdate="${esc(e.d)}">
-      <div class="evtop"><span class="evdate">${fmtShort(e.d)}</span><span class="evtier">${esc(e.t)}</span>
+      <div class="evtop"><span class="evdate">${fmtShort(e.d)}<i class="dow">${fmtDay(e.d)}</i></span><span class="evtier">${esc(e.t)}</span>
         ${srcChip(e)}
         <button class="whybtn" data-whybtn="1">Why</button>
         <button class="fav${FAVS.has(e.n) ? " on" : ""}" data-fav="${esc(e.n)}"
@@ -2897,6 +2913,12 @@ function bind() {
   };
   const cc = $("#calClear");
   if (cc) cc.onclick = () => { PICKED_DAY = null; renderAll(); };
+  document.querySelectorAll("[data-type]").forEach((b) => {
+    b.onclick = () => {
+      try { localStorage.setItem(TYPE_KEY, b.dataset.type); } catch (e) {}
+      renderAll();
+    };
+  });
   document.querySelectorAll("[data-hide]").forEach((cb) => {
     cb.onchange = () => { setHide(cb.dataset.hide, cb.checked); renderAll(); };
   });
