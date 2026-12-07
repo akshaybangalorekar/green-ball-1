@@ -1510,7 +1510,13 @@ const TYPE_KEY = "em-gb1-type";
 const SYNC_REPO = "akshaybangalorekar/green-ball-1";
 const SYNC_PATH = "state.json";
 const syncToken = () => { try { return localStorage.getItem(TOKEN_KEY) || ""; } catch (e) { return ""; } };
-let syncTimer = null, syncState = "idle";
+let syncTimer = null;
+let syncState = (() => { try { return localStorage.getItem("em-gb1-syncmsg") || (syncToken() ? "not synced yet" : "no token set"); } catch (e) { return "idle"; } })();
+const setSyncState = (msg) => {
+  syncState = msg;
+  try { localStorage.setItem("em-gb1-syncmsg", msg); } catch (e) {}
+  try { const el2 = document.getElementById("syncStatus"); if (el2) el2.textContent = msg; } catch (e) {}
+};
 
 const b64enc = (str) => btoa(unescape(encodeURIComponent(str)));
 const b64dec = (str) => decodeURIComponent(escape(atob(str.replace(/\n/g, ""))));
@@ -1548,18 +1554,41 @@ async function pullState() {
     const r = await fetch(`https://api.github.com/repos/${SYNC_REPO}/contents/${SYNC_PATH}`, {
       headers: { Authorization: `Bearer ${tk}`, Accept: "application/vnd.github+json" }, cache: "no-store",
     });
-    if (!r.ok) { syncState = r.status === 401 ? "token rejected" : "no state yet"; return; }
+    if (!r.ok) { setSyncState(r.status === 401 ? "token rejected (401)" : r.status === 404 ? "repo or file not found (404)" : "read failed (" + r.status + ")"); return; }
     const j = await r.json();
     const remote = JSON.parse(b64dec(j.content));
     const localUpdated = localStorage.getItem("em-gb1-updated") || "";
     if ((remote.updated || "") > localUpdated) {
       applySnapshot(remote);
-      syncState = "pulled " + new Date().toISOString().slice(11, 16) + "Z";
+      setSyncState("pulled from repo " + new Date().toISOString().slice(11, 16) + "Z");
       renderAll();
     } else {
-      syncState = "up to date";
+      setSyncState("up to date");
     }
-  } catch (e) { syncState = "offline"; }
+  } catch (e) { setSyncState("offline"); }
+}
+
+async function checkSync() {
+  const tk = syncToken();
+  if (!tk) { setSyncState("no token set"); return false; }
+  setSyncState("checking…");
+  try {
+    const me = await fetch("https://api.github.com/user", {
+      headers: { Authorization: `Bearer ${tk}`, Accept: "application/vnd.github+json" }, cache: "no-store" });
+    if (me.status === 401) { setSyncState("token rejected (401) — check it has not expired"); return false; }
+    const login = me.ok ? (await me.json()).login : null;
+    const repo = await fetch(`https://api.github.com/repos/${SYNC_REPO}`, {
+      headers: { Authorization: `Bearer ${tk}`, Accept: "application/vnd.github+json" }, cache: "no-store" });
+    if (repo.status === 404) { setSyncState("repo not visible to this token (404) — check its repository access"); return false; }
+    if (!repo.ok) { setSyncState("repo check failed (" + repo.status + ")"); return false; }
+    const rj = await repo.json();
+    if (!rj.permissions || !rj.permissions.push) {
+      setSyncState("read only — give the token Contents: read and write"); return false;
+    }
+    setSyncState((login ? "connected as " + login + " — " : "connected — ") + "pushing…");
+    await pushState();
+    return true;
+  } catch (e) { setSyncState("offline — check the connection"); return false; }
 }
 
 async function pushState() {
@@ -1581,10 +1610,8 @@ async function pushState() {
       body: JSON.stringify(body),
     });
     localStorage.setItem("em-gb1-updated", snap.updated);
-    syncState = put.ok ? "saved " + snap.updated.slice(11, 16) + "Z" : "save failed (" + put.status + ")";
-  } catch (e) { syncState = "offline"; }
-  const el2 = document.getElementById("syncStatus");
-  if (el2) el2.textContent = syncState;
+    setSyncState(put.ok ? "synced — saved " + melTime(snap.updated) : "save failed (" + put.status + ")");
+  } catch (e) { setSyncState("offline"); }
 }
 
 function schedulePush() {
@@ -3018,12 +3045,11 @@ function bind() {
   if (st) st.onclick = async () => {
     const v = ($("#syncToken") || {}).value || "";
     if (v && !v.startsWith("•")) { try { localStorage.setItem(TOKEN_KEY, v.trim()); } catch (e) {} }
-    await pushState();
-    const el3 = document.getElementById("syncStatus");
-    if (el3) el3.textContent = syncState;
+    await checkSync();
   };
   const sn = $("#syncNow");
-  if (sn) sn.onclick = async () => { await pullState(); await pushState(); renderAll(); };
+  if (sn) sn.onclick = async () => { await checkSync(); await pullState();
+if (syncToken()) checkSync(); renderAll(); };
   document.querySelectorAll("[data-type]").forEach((b) => {
     b.onclick = () => {
       try { localStorage.setItem(TYPE_KEY, b.dataset.type); } catch (e) {}
