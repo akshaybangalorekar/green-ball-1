@@ -1,29 +1,10 @@
 {
- "generated": "2026-12-07T02:06:34Z",
- "count": 100,
- "dropped": 19,
- "utr": 2,
+ "generated": "2026-12-07T14:57:39Z",
+ "count": 99,
+ "dropped": 18,
+ "utr": 1,
  "ta": 98,
  "events": [
-  {
-   "name": "Beaumaris Community Centre Tennis Club AO 1 Point Slam Community Event",
-   "date": "2026-12-09",
-   "url": "https://app.utrsports.net/events/409525",
-   "src": "utr",
-   "km": 16,
-   "where": "Beaumaris",
-   "utrMin": null,
-   "utrMax": null,
-   "regEnd": "2026-12-07",
-   "saw_divisions": true,
-   "tabs_read": [
-    "Players",
-    "Events"
-   ],
-   "ages": [],
-   "ball": "?",
-   "dropped": "no 12U, 14U or 16U division — nothing he can enter"
-  },
   {
    "name": "Melbourne: Singles Flex Leagues Dec 9th - Jan 12th",
    "info": {
@@ -1461,7 +1442,8 @@
    "saw_divisions": true,
    "tabs_read": [
     "Overview",
-    "Matches"
+    "Matches",
+    "Players"
    ],
    "regEnd": "2027-03-24",
    "opens": "2027-02-08",
