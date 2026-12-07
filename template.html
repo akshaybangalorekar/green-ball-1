@@ -1551,6 +1551,24 @@ function applySnapshot(s) {
   } catch (e) {}
 }
 
+async function pullPublic() {
+  // works without a token: the state file is readable by anyone
+  try {
+    const r = await fetch(`https://raw.githubusercontent.com/${SYNC_REPO}/main/${SYNC_PATH}?t=${Date.now()}`,
+      { cache: "no-store" });
+    if (!r.ok) return false;
+    const remote = await r.json();
+    const localUpdated = localStorage.getItem("em-gb1-updated") || "";
+    if ((remote.updated || "") > localUpdated) {
+      applySnapshot(remote);
+      setSyncState("pulled " + melTime(remote.updated));
+      renderAll();
+      return true;
+    }
+    return false;
+  } catch (e) { return false; }
+}
+
 async function pullState() {
   const tk = syncToken();
   if (!tk) return;
