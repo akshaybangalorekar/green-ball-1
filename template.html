@@ -189,6 +189,8 @@
   .lneed { font-family: var(--mono); font-size: 9.5px; letter-spacing: .04em; text-transform: uppercase;
     color: var(--brand); margin-top: 2px; }
   .lneed b { font-size: 11px; }
+  .lgate { font-family: var(--mono); font-size: 8.5px; letter-spacing: .03em; text-transform: uppercase;
+    color: var(--ink-dim); margin-top: 1px; }
   .lnode.sub .lneed { color: var(--ink-dim); }
   .ladder .lcols { display: grid; grid-template-columns: 1.15fr 1fr; gap: 12px; }
   .ladder .ltrack.side { border-left: 2px dotted var(--line); padding-left: 10px; }
@@ -2492,8 +2494,10 @@ function ladderCard() {
     return `<div class="lnode ${cls}"><span class="ldot"></span>
       <div class="lname"><a href="${st.url}" target="_blank" rel="noopener">${esc(st.name)}</a> ${pill}</div>
       <div class="lmeta">${esc(st.meta)}</div>
-      <div class="lneed">${esc(st.need)}${i === current && st.at != null && MY_UTR != null
-        ? ` · ${(st.at - MY_UTR).toFixed(1)} to go` : ""}</div></div>`;
+      <div class="lneed">${st.at != null ? `<b>${st.at.toFixed(1)}</b> UTR` : "starts here"}${
+        i === current && st.at != null && MY_UTR != null
+          ? ` · ${(st.at - MY_UTR).toFixed(1)} to go` : ""}</div>
+      <div class="lgate">entry: ${esc(st.need)}</div></div>`;
   }).join("");
 
   const side = SIDE.map((st) => `<div class="lnode sub"><span class="ldot"></span>
@@ -2512,6 +2516,9 @@ function ladderCard() {
     <p class="caption" style="margin:14px 0 0"><b>How to read this.</b> He sits at the stage his current
       rating has reached. Left is the main line — each step shows what qualifies you for it. Right runs
       in parallel from now, not after the line.</p>
+    <p class="caption" style="margin:8px 0 0"><b>Australian Ranking</b> is Tennis Australia's national
+      points ladder — points earned from J-series results, ranked nationally. The app cannot read his
+      ranking, so the UTR figures are the progress goal; the ranking line is what the entry list actually uses.</p>
     <p class="caption" style="margin:8px 0 0">ITF junior is 13 to 18 — eligible until 31 December of the
       year he turns 18. The AO Junior is 18-and-under, entered on ITF ranking. Pennant grades 3.0 and 5.8
       are your club's. The UTR figures against the J-series are a guide: Tennis Australia enters those
