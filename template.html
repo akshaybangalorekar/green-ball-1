@@ -210,7 +210,7 @@
   .regline i { font-style: normal; font-family: var(--mono); font-size: 11px; color: var(--ink); }
   .dow { font-style: normal; font-family: var(--mono); font-size: 9px; letter-spacing: .05em;
     text-transform: uppercase; color: var(--ink-dim); margin-left: 4px; }
-  .typefilter { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0 2px; }
+  .typefilter { display: flex; gap: 6px; flex-wrap: wrap; margin: 4px 0 2px; }
   .tchip { appearance: none; border: 1px solid var(--line); background: transparent; cursor: pointer;
     font-family: var(--mono); font-size: 10px; letter-spacing: .05em; text-transform: uppercase;
     color: var(--ink-dim); padding: 5px 9px; border-radius: 7px; }
@@ -225,7 +225,7 @@
   .calclear { margin-left: auto; appearance: none; border: 0; background: none; color: var(--brand);
     font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: .05em; cursor: pointer; }
   .ev.dayhit { background: rgba(233,245,109,.28); border-radius: 12px; margin: 0 -10px; padding: 10px; }
-  .filters { display: flex; flex-direction: column; gap: 8px; margin: 12px 0 8px;
+  .filters { display: flex; flex-direction: column; gap: 8px; margin: 6px 0 10px;
     padding: 12px 0; border-top: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft); }
   .tagtable { width: 100%; border-collapse: collapse; margin: 4px 0 12px; }
   .tagtable td { padding: 6px 0; border-bottom: 1px solid var(--line-soft); font-size: 12.5px;
@@ -2415,16 +2415,6 @@ function viewPathway() {
       <p class="evkey"><b>Not eligible</b> — shown with the reason rather than hidden, so nothing goes missing.
         Only wheelchair, walking tennis and other adaptive events are left out entirely.</p>
       <p class="evkey">Green ball counts toward his UTR only when the event is UTR-listed.</p>
-      <div class="typefilter">
-        <button class="tchip${typeSel === "all" ? " on" : ""}" data-type="all">All</button>
-        ${types.map((t) => `<button class="tchip${typeSel === t ? " on" : ""}" data-type="${esc(t)}">${esc(t)}</button>`).join("")}
-      </div>
-      <div class="filters">
-        <label class="enrol"><input type="checkbox" data-hide="closed" ${HIDE.closed ? "checked" : ""}>
-          <span>Hide entries closed</span></label>
-        <label class="enrol"><input type="checkbox" data-hide="ineligible" ${HIDE.ineligible ? "checked" : ""}>
-          <span>Hide events he cannot enter</span></label>
-      </div>
       <p class="evkey">Updated ${stamp} Melbourne time</p>
     </div>
   </details>`;
@@ -2462,6 +2452,16 @@ function viewPathway() {
         <input type="date" id="dateJump" value="${PICKED_DAY || ""}">
         <span class="calview">${PICKED_DAY ? fmtShort(PICKED_DAY) : "All dates"}</span>
         ${PICKED_DAY ? `<button class="calclear" id="calClear">Clear</button>` : ""}
+      </div>
+      <div class="typefilter">
+        <button class="tchip${typeSel === "all" ? " on" : ""}" data-type="all">All</button>
+        ${types.map((t) => `<button class="tchip${typeSel === t ? " on" : ""}" data-type="${esc(t)}">${esc(t)}</button>`).join("")}
+      </div>
+      <div class="filters">
+        <label class="enrol"><input type="checkbox" data-hide="closed" ${HIDE.closed ? "checked" : ""}>
+          <span>Hide entries closed</span></label>
+        <label class="enrol"><input type="checkbox" data-hide="ineligible" ${HIDE.ineligible ? "checked" : ""}>
+          <span>Hide events he cannot enter</span></label>
       </div>`;
 
   const evBody = calBar + pullLine + runChip + (freshness.text && !running ? `<p class="fresh ${freshness.cls}">${esc(freshness.text)}</p>` : "") + evKey + hiddenNote + shown.map((e) => {
