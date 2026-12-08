@@ -2440,8 +2440,9 @@ function viewPathway() {
         ${enteredUp.length > 1 ? ` · and ${enteredUp.length - 1} more` : ""}</small>
       </div>`
     : "";
-  const candidates = ok.filter((e) => !isEntered(e.n) && e.p === "Start here");
-  const firsts = [...enteredUp, ...candidates].slice(0, 3);
+  const candidates = ok.filter((e) => !isEntered(e.n));
+  const firsts = [...enteredUp, ...candidates].slice(0, 10);
+  const moreCount = Math.max(0, enteredUp.length + candidates.length - firsts.length);
   const nextEvent = up[0];
 
   /* ---- dashboard ---- */
@@ -2468,6 +2469,7 @@ function viewPathway() {
           <b>${TARGET_UTR.toFixed(1)} · next goal</b>
           <small>${gap > 0 ? `${gap.toFixed(1)} to go` : "reached"} — the events that get him there</small>
           ${firsts.length ? firsts.map(evRow).join("") : `<p class="caption">Nothing open right now.</p>`}
+          ${moreCount ? `<p class="caption" style="margin-top:10px">+ ${moreCount} more in All events.</p>` : ""}
         </div>
         <div class="vnode tap" data-mile="ajp"><span class="vdot"></span>
           <b>3.0 · AJP <span class="more">›</span></b>
