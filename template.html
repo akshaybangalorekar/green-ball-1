@@ -195,10 +195,10 @@
   .projkey i { display: inline-block; width: 10px; height: 3px; border-radius: 2px; margin-right: 4px;
     vertical-align: 2px; }
   .projnote { margin: 8px 0 0; font-size: 12px; line-height: 1.5; color: var(--ink-dim); }
-  .evpri.reg { background: #d9722f; color: #fff; }
-  .regtext { color: #c9631f; font-family: var(--mono); font-size: 10.5px; letter-spacing: .06em;
+  .evpri.reg { background: #6b3fa0; color: #fff; }
+  .regtext { color: #6b3fa0; font-family: var(--mono); font-size: 10.5px; letter-spacing: .06em;
     text-transform: uppercase; }
-  .vnode.reg b { color: #c9631f; }
+  .vnode.reg b { color: #6b3fa0; }
   .regline { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 10px 0 0;
     font-size: 13px; color: var(--ink-dim); line-height: 1.5; }
   .regline i { font-style: normal; font-family: var(--mono); font-size: 11px; color: var(--ink); }
@@ -2281,8 +2281,8 @@ function projectionSVG(t) {
 
   const marks = (window.__regMarks || []).map((m) => {
     const px = x(Math.max(0, Math.min(months, m.months)));
-    return `<line x1="${px}" y1="${padT}" x2="${px}" y2="${H - padB}" stroke="#d9722f"
-      stroke-width="1" stroke-dasharray="2 3"/><circle cx="${px}" cy="${H - padB}" r="2.6" fill="#d9722f"/>`;
+    return `<line x1="${px}" y1="${padT}" x2="${px}" y2="${H - padB}" stroke="#6b3fa0"
+      stroke-width="1" stroke-dasharray="2 3"/><circle cx="${px}" cy="${H - padB}" r="2.6" fill="#6b3fa0"/>`;
   }).join("");
 
   return `<svg viewBox="0 0 ${W} ${H}" width="100%" height="auto" role="img"
@@ -2528,15 +2528,16 @@ function viewPathway() {
   return dash
     + fold("events", "All events", `${up.length} ahead`, evBody, false)
     + fold("matches", "My Score Card", `${t.w}W · ${t.l}L`,
-        `${matchBody}
-        <p class="label" style="margin-top:18px">Where this is heading</p>
+        `<p class="label">Where this is heading</p>
         ${projectionSVG(t)}
         <div class="projkey">
           <span><i style="background:#1f7a48"></i>expected</span>
           <span><i style="background:#4fae4f"></i>if he plays more</span>
           <span><i style="background:#9aa8a0"></i>if he plays less</span>
-          <span><i style="background:#d9722f"></i>registered</span>
+          <span><i style="background:#6b3fa0"></i>registered</span>
         </div>
+        <p class="label" style="margin-top:18px">His record</p>
+        ${matchBody}
         <p class="label" style="margin-top:16px">What moves the line</p>
         <div class="levers">
           ${[["JC round robin", 3], ["JDS", 3], ["J125", 2], ["J250", 2]].map(([lbl, m]) => `
