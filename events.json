@@ -1,36 +1,86 @@
 {
- "generated": "2026-12-08T20:21:47Z",
- "count": 99,
- "dropped": 18,
- "utr": 1,
+ "generated": "2026-12-08T21:08:56Z",
+ "count": 98,
+ "dropped": 17,
+ "run": {
+  "added": [],
+  "gone": [
+   "Melbourne: Singles Flex Leagues Dec 9th - Jan 12th"
+  ],
+  "filtered": [
+   {
+    "name": "2026 CBC Vida Altona Green Ball Tournament #4",
+    "reason": "only 11U divisions — nothing he can enter"
+   },
+   {
+    "name": "2026 JC Fawkner TC UTR Event 4",
+    "reason": "only 15U divisions — nothing he can enter"
+   },
+   {
+    "name": "2027 GBS125 GWSH January Tournament",
+    "reason": "only 10U divisions — nothing he can enter"
+   },
+   {
+    "name": "2027 GBS250 VIDA Altona",
+    "reason": "only 10U divisions — nothing he can enter"
+   },
+   {
+    "name": "2027 O3k Overport Park January Tournament",
+    "reason": "page says: MEMBERS ONLY"
+   },
+   {
+    "name": "2027 GBS125 VIDA Essendon",
+    "reason": "only 10U divisions — nothing he can enter"
+   },
+   {
+    "name": "2027 GBS125 Vida Essendon Tournament",
+    "reason": "only 10U divisions — nothing he can enter"
+   },
+   {
+    "name": "2027 GBS125 @ FCTC (Green Ball Series)",
+    "reason": "only 10U divisions — nothing he can enter"
+   },
+   {
+    "name": "2027 GBS125 Caroline Springs January Tournament",
+    "reason": "only 10U divisions — nothing he can enter"
+   },
+   {
+    "name": "2027 OC Bendigo Bank Future Aces Open Championships Taylors Lakes",
+    "reason": "page says: Invitational"
+   },
+   {
+    "name": "2027 OC Gisborne Open Club Championships",
+    "reason": "page says: Invitational"
+   },
+   {
+    "name": "2027 OC Kooyong Lawn TC Parent/Child Doubles Tournament",
+    "reason": "page says: Invitational"
+   },
+   {
+    "name": "2027 GBS125 Chadstone",
+    "reason": "only 10U divisions — nothing he can enter"
+   },
+   {
+    "name": "2027 GBS250 GWSH Easter Tournament",
+    "reason": "page says: Invitational"
+   },
+   {
+    "name": "2027 GBS250 Tennis World",
+    "reason": "only 10U divisions — nothing he can enter"
+   },
+   {
+    "name": "2027 GBS125 Doveton Tournament",
+    "reason": "only 10U divisions — nothing he can enter"
+   },
+   {
+    "name": "2027 GBS125 Caroline Springs July Tournament",
+    "reason": "page says: Invitational"
+   }
+  ]
+ },
+ "utr": 0,
  "ta": 98,
  "events": [
-  {
-   "name": "Melbourne: Singles Flex Leagues Dec 9th - Jan 12th",
-   "info": {
-    "format": "All matches follow a standard competitive structure designed to test your skills.",
-    "age": "d 16 to 18 may be placed in either Junio",
-    "time": "and location that works best for both of",
-    "standard": "competitive structure designed to test your skills.",
-    "verified": true
-   },
-   "date": "2026-12-09",
-   "url": "https://app.utrsports.net/events/372323",
-   "src": "utr",
-   "km": 10,
-   "where": "Melbourne",
-   "utrMin": null,
-   "utrMax": null,
-   "regEnd": "2026-12-08",
-   "saw_divisions": true,
-   "tabs_read": [
-    "Players",
-    "Events"
-   ],
-   "ages": [],
-   "ball": "?",
-   "dropped": "no 12U, 14U or 16U division — nothing he can enter"
-  },
   {
    "name": "2026 Kooyong Lawn TC December Junior Member Tournament",
    "date": "2026-12-10",
