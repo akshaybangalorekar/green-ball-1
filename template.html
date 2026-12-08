@@ -1664,6 +1664,13 @@ const getPin = () => { try { return localStorage.getItem(PIN_KEY) || "1981"; } c
 const getHome = () => { try { return localStorage.getItem(HOME_KEY) || "3163"; } catch (e) { return "3163"; } };
 const getHomeName = () => { try { return localStorage.getItem("em-gb1-homename") || ""; } catch (e) { return ""; } };
 const setHomeName = (v) => { try { localStorage.setItem("em-gb1-homename", v || ""); } catch (e) {} };
+const getHomeSet = () => { try { return localStorage.getItem("em-gb1-homeset") || ""; } catch (e) { return ""; } };
+const setHomeSet = (v) => { try { localStorage.setItem("em-gb1-homeset", v || ""); } catch (e) {} };
+const homePending = () => {
+  const set = getHomeSet();
+  const stamp = window.__eventsStamp;
+  return !!set && (!stamp || set > stamp);
+};
 const UTR_KEY = "em-gb1-utr";
 const THEME_KEY = "em-gb1-theme";
 const LOG_KEY = "em-gb1-matches";
@@ -1703,6 +1710,7 @@ function localSnapshot() {
     hist: (() => { try { return JSON.parse(localStorage.getItem(HIST_KEY) || "[]"); } catch (e) { return []; } })(),
     home: (() => { try { return localStorage.getItem(HOME_KEY) || null; } catch (e) { return null; } })(),
     homeName: (() => { try { return localStorage.getItem("em-gb1-homename") || null; } catch (e) { return null; } })(),
+    homeSet: getHomeSet(),
   };
 }
 
@@ -1723,6 +1731,7 @@ function applySnapshot(s) {
     if (Array.isArray(s.hist) && s.hist.length) localStorage.setItem(HIST_KEY, JSON.stringify(s.hist));
     if (s.home) localStorage.setItem(HOME_KEY, s.home);
     if (s.homeName) setHomeName(s.homeName);
+    if (s.homeSet) setHomeSet(s.homeSet);
     localStorage.setItem("em-gb1-updated", s.updated || "");
   } catch (e) {}
 }
@@ -2738,6 +2747,9 @@ function viewPathway() {
   if (!running && freshness.text) syncBits.push(freshness.text.replace(/^List is /, "list is ").replace(/\.$/, ""));
   const pullLine = syncBits.length
     ? `<p class="fresh ${freshness.cls || "ok"}">${esc(syncBits.join(" · "))}</p>` : "";
+  const homeNote = homePending()
+    ? `<p class="fresh warn">Postcode changed to ${esc(getHome())} — distances update at the next
+        harvest${running ? "" : " (next sync " + nextSync() + ")"}.</p>` : "";
   const runChip = running
     ? `<p class="fresh running">Harvester running — the list below is the last completed one. Check back in a few minutes.</p>`
     : "";
@@ -2768,7 +2780,7 @@ function viewPathway() {
       </div>
 `;
 
-  const evBody = calBar + (running ? "" : pullLine) + runChip + hiddenNote + shown.map((e) => {
+  const evBody = calBar + (running ? "" : pullLine) + homeNote + runChip + hiddenNote + shown.map((e) => {
     const whyLabel = (r) => {
       if (!r) return null;
       if (/^only \d+U$/.test(r)) return { label: r.replace("only ", "") + " only", cls: "no" };
@@ -3655,6 +3667,9 @@ function settingsSheet() {
           <input class="ios-input" id="homeField" type="text" inputmode="numeric"
             value="${esc(getHome())}" placeholder="3163">
           <label class="tog"><input type="checkbox" data-save="home"><i></i></label></div>
+        ${homePending() ? `<div class="ios-row col" style="border-top:0;padding-top:0"><small
+          style="color:#9c4d18">Distances still measured from the previous postcode — they update at the
+          next harvest, ${esc(nextSync())}.</small></div>` : ""}
         <div class="ios-row"><span class="ios-label">UTR now</span>
           <input class="ios-input" id="utrInput" type="number" step="0.1" min="0" max="16" inputmode="decimal"
                  value="${MY_UTR != null ? MY_UTR : ""}" placeholder="—">
@@ -3777,7 +3792,8 @@ function bindSheet() {
       const v = (($("#homeField") || {}).value || "").trim();
       if (v.length < 3) { showToast("Type a postcode, e.g. 3163"); return false; }
       try { localStorage.setItem(HOME_KEY, v); } catch (e) {}
-      setHomeName(""); showToast("Postcode saved"); return true;
+      setHomeName(""); setHomeSet(new Date().toISOString());
+      showToast("Postcode saved — distances update at the next harvest"); return true;
     },
     utr: () => {
       const v = parseFloat(($("#utrInput") || {}).value || "");
