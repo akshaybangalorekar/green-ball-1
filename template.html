@@ -3510,7 +3510,7 @@ function settingsSheet() {
     <div class="ios-group">${alertRow}
     </div>
 
-    <p class="ios-head">Sync</p>
+    ${pathUnlocked() ? `    <p class="ios-head">Sync</p>
     <div class="ios-group">
       <div class="ios-row col"><b>Sync across devices</b>
         <small>Paste a fine-grained GitHub token with Contents read and write on this repository.
@@ -3526,7 +3526,7 @@ function settingsSheet() {
       <div class="ios-row"><span class="ios-label">Last sync</span>
         <span class="ios-value">${window.__eventsStamp ? melTime(window.__eventsStamp) : "—"}</span></div>
       <div class="ios-row"><span class="ios-label">Next sync</span>
-        <span class="ios-value">${nextSync()}</span></div>
+        <span class="ios-value">${nextSync()}</span></div>` : ""}
     </div>
 
     ${pathUnlocked() ? `<p class="ios-head">Private</p>
