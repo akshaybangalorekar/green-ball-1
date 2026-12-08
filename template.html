@@ -211,6 +211,13 @@
   .regtext { color: #6b3fa0; font-family: var(--mono); font-size: 10.5px; letter-spacing: .06em;
     text-transform: uppercase; }
   .vnode.reg b { color: #6b3fa0; }
+  .regcount { font-family: var(--mono); font-size: 10px; background: rgba(107,63,160,.14);
+    color: #6b3fa0; padding: 1px 6px; border-radius: 6px; margin-left: 4px; }
+  .reglist { margin: 6px 0 0; display: grid; gap: 8px; }
+  .regitem { border-left: 2px solid rgba(107,63,160,.35); padding-left: 9px; }
+  .regname { font-size: 13.5px; line-height: 1.35; }
+  .regmeta { font-family: var(--mono); font-size: 10.5px; letter-spacing: .04em; color: var(--ink-dim);
+    margin-top: 2px; text-transform: uppercase; }
   .regline { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 10px 0 0;
     font-size: 13px; color: var(--ink-dim); line-height: 1.5; }
   .regline i { font-style: normal; font-family: var(--mono); font-size: 11px; color: var(--ink); }
@@ -2435,17 +2442,16 @@ function viewPathway() {
 
   const registeredNode = enteredUp.length
     ? `<div class="vnode reg"><span class="vdot"></span>
-        <b>Registered</b>
-        <small>${esc(enteredUp[0].n.split("—")[0].trim())} · ${fmtShort(enteredUp[0].d)} ${fmtDay(enteredUp[0].d)}
-        ${enteredUp.length > 1 ? ` · and ${enteredUp.length - 1} more` : ""}</small>
+        <b>Registered <span class="regcount">${enteredUp.length}</span></b>
+        <div class="reglist">
+          ${enteredUp.map((e) => `<div class="regitem">
+            <div class="regname">${esc(e.n.split("\u2014")[0].trim())}</div>
+            <div class="regmeta">${fmtShort(e.d)} ${fmtDay(e.d)}${e.s ? " · " + esc(e.s) : ""}${e.dr ? " · " + esc(e.dr) : ""}</div>
+          </div>`).join("")}
+        </div>
       </div>`
     : "";
-  const candidates = ok.filter((e) => !isEntered(e.n));
-  const firsts = [...enteredUp, ...candidates].slice(0, 10);
-  const moreCount = Math.max(0, enteredUp.length + candidates.length - firsts.length);
-  const nextEvent = up[0];
 
-  /* ---- dashboard ---- */
   const evRow = (e) => `<div class="vev">
       <div class="vevtop"><span class="evdate">${fmtShort(e.d)}<i class="dow">${fmtDay(e.d)}</i></span><span class="evtier">${esc(e.t)}</span>
         ${srcChip(e)}
@@ -2455,6 +2461,10 @@ function viewPathway() {
       <div class="evname tappable" data-goto="${esc(e.n)}">${esc(e.n)}${e.s ? ` — <span class="vwhere">${esc(e.s)}${e.dr ? " · " + esc(e.dr) : ""}</span>` : ""}</div>
       ${clubClash(e) ? `<p class="clash">Also club round ${clubClash(e)} that day</p>` : ""}
     </div>`;
+
+  const candidates = ok.filter((e) => !isEntered(e.n));
+  const firsts = [...enteredUp, ...candidates].slice(0, 10);
+  const moreCount = Math.max(0, enteredUp.length + candidates.length - firsts.length);
 
   const dash = `
     <div class="card journeychart">
