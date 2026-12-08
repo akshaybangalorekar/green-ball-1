@@ -2621,13 +2621,8 @@ function viewPathway() {
   /* ---- all events ---- */
   const stamp = window.__eventsStamp ? melTime(window.__eventsStamp) : "—";
   const typeSel = (() => { try { return localStorage.getItem(TYPE_KEY) || "all"; } catch (e) { return "all"; } })();
-  const LADDER_TYPES = ["JC", "JDS", "J125", "J250", "J500", "UTR", "OPEN"];
-  const seen = new Set();
-  const types = [...LADDER_TYPES, ...up.map((e) => e.t)].filter((t) => {
-    const k = String(t).toUpperCase();
-    if (!t || seen.has(k)) return false;
-    seen.add(k); return true;
-  });
+  const LADDER_TYPES = ["JC", "JDS", "J125", "J250", "J500"];   // the tiers on the ladder, nothing else
+  const types = LADDER_TYPES;
   const typeCounts = {};
   up.forEach((e) => { typeCounts[e.t] = (typeCounts[e.t] || 0) + 1; });
   const evKey = `<details class="fold mini">
