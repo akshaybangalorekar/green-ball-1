@@ -1594,6 +1594,7 @@ const PATH_TICKS = "em-gb1-path-ticks";
 const UNLOCK_KEY = "em-gb1-pathway";
 const PIN_KEY = "em-gb1-pin";
 const HIST_KEY = "em-gb1-utrhist";
+const BIRTHDAY = "2026-06-09";   // his 11th birthday — where the line starts
 const utrHistory = () => {
   try {
     const h = JSON.parse(localStorage.getItem(HIST_KEY) || "[]");
@@ -1601,6 +1602,21 @@ const utrHistory = () => {
   } catch (e) {}
   return MY_UTR != null ? [{ d: todayISO(), v: MY_UTR }] : [];
 };
+function utrDaily() {
+  const h = utrHistory().slice().sort((a, b) => (a.d < b.d ? -1 : a.d > b.d ? 1 : 0));
+  if (!h.length) return [];
+  const start = new Date(BIRTHDAY + "T00:00:00Z").getTime();
+  const end = new Date(todayISO() + "T00:00:00Z").getTime();
+  const out = [];
+  let i = 0, val = h[0].v;
+  for (let t = start; t <= end; t += 86400000) {
+    const iso = new Date(t).toISOString().slice(0, 10);
+    while (i < h.length && h[i].d <= iso) { val = h[i].v; i++; }
+    out.push({ d: iso, v: val });
+  }
+  return out;
+}
+
 const recordUtr = (v) => {
   try {
     const h = utrHistory();
@@ -2428,35 +2444,31 @@ function ladderCard() {
 }
 
 function historySVG() {
-  const h = utrHistory();
+  const h = utrDaily();
   const W = 320, H = 140, padL = 34, padB = 22, padT = 12, padR = 10;
-  const vals = h.map((x) => x.v).concat(MY_UTR != null ? [MY_UTR] : []);
+  const vals = h.map((x) => x.v);
   const lo = Math.min(...vals) - 0.1, hi = Math.max(...vals) + 0.1;
   const y = (v) => H - padB - ((v - lo) / Math.max(0.2, hi - lo)) * (H - padB - padT);
-  const n = Math.max(1, h.length - 1);
-  const x = (i) => padL + (h.length === 1 ? 12 : (i / n) * (W - padL - padR));
+  const x = (i) => padL + (i / Math.max(1, h.length - 1)) * (W - padL - padR);
   const pts = h.map((pt, i) => `${x(i)},${y(pt.v)}`).join(" ");
-  const dots = h.map((pt, i) => `<circle cx="${x(i)}" cy="${y(pt.v)}" r="3.6" fill="var(--brand)"/>`).join("");
-  const last = h[h.length - 1] || { v: MY_UTR || 0, d: todayISO() };
-  const labels = h.length <= 4
-    ? h.map((pt, i) => `<text x="${x(i)}" y="${H - 6}" text-anchor="middle" font-size="7"
-        fill="var(--ink-dim)" font-family="monospace">${fmtShort(pt.d)}</text>`).join("")
-    : `<text x="${x(0)}" y="${H - 6}" font-size="7" fill="var(--ink-dim)" font-family="monospace">${fmtShort(h[0].d)}</text>
-       <text x="${W - padR}" y="${H - 6}" text-anchor="end" font-size="7" fill="var(--ink-dim)"
-         font-family="monospace">${fmtShort(last.d)}</text>`;
+  const last = h[h.length - 1];
+  const first = h[0];
 
-  return `<svg viewBox="0 0 ${W} ${H}" width="100%" height="auto" role="img" aria-label="UTR over time">
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" height="auto" role="img" aria-label="UTR since his birthday">
     <line x1="${padL}" y1="${H - padB}" x2="${W - padR}" y2="${H - padB}" stroke="var(--line)"/>
     <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${H - padB}" stroke="var(--line)"/>
     <text x="${padL - 5}" y="${y(hi) + 8}" text-anchor="end" font-size="7.5" fill="var(--ink-dim)"
       font-family="monospace">${hi.toFixed(1)}</text>
     <text x="${padL - 5}" y="${y(lo) + 2}" text-anchor="end" font-size="7.5" fill="var(--ink-dim)"
       font-family="monospace">${lo.toFixed(1)}</text>
-    ${h.length > 1 ? `<polyline points="${pts}" fill="none" stroke="var(--brand)" stroke-width="2"/>` : ""}
-    ${dots}
-    <text x="${x(h.length - 1) + 7}" y="${y(last.v) + 3}" font-size="8.5" fill="var(--ink)"
-      font-family="monospace">${Number(last.v).toFixed(1)}</text>
-    ${labels}
+    <polyline points="${pts}" fill="none" stroke="var(--brand)" stroke-width="2"
+      stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="${x(h.length - 1)}" cy="${y(last.v)}" r="3.4" fill="var(--brand)"/>
+    <text x="${x(h.length - 1) - 6}" y="${y(last.v) - 6}" text-anchor="end" font-size="8.5"
+      fill="var(--ink)" font-family="monospace">${Number(last.v).toFixed(1)}</text>
+    <text x="${x(0)}" y="${H - 6}" font-size="7" fill="var(--ink-dim)" font-family="monospace">${fmtShort(first.d)}</text>
+    <text x="${W - padR}" y="${H - 6}" text-anchor="end" font-size="7" fill="var(--ink-dim)"
+      font-family="monospace">${fmtShort(last.d)}</text>
   </svg>`;
 }
 
@@ -2734,9 +2746,8 @@ function viewPathway() {
     + fold("matches", "My Score Card", `${t.w}W · ${t.l}L`,
         `<p class="label">His UTR over time</p>
         ${historySVG()}
-        <p class="projnote">${utrHistory().length <= 1
-          ? "One rating recorded. The line grows each time you save a new one."
-          : utrHistory().length + " ratings recorded."}</p>
+        <p class="projnote">Since his birthday, ${fmtShort(BIRTHDAY)}. The line holds his last saved
+          rating on every day between entries — ${utrHistory().length} change${utrHistory().length === 1 ? "" : "s"} recorded.</p>
         <p class="label" style="margin-top:18px">His record</p>
         ${matchBody}
 `, false)
@@ -3534,6 +3545,10 @@ function settingsSheet() {
           <input class="ios-input" id="ageInput" type="number" min="4" max="18" step="1" inputmode="numeric"
                  value="${MY_AGE()}" placeholder="11">
           <button class="ios-btn" id="ageSave">Save</button></div>
+        <div class="ios-row col"><b>UTR history</b>
+          <small>${utrHistory().length} entr${utrHistory().length === 1 ? "y" : "ies"}.
+            Undo removes the most recent one and puts his rating back to the value before it.</small>
+          <button class="btn ghost small" id="undoUtr" style="margin-top:8px">Undo last UTR</button></div>
         <div class="ios-row col"><b>Passed events</b>
           <small>${PASSED.length} passed. Reset clears them all — every passed event returns to the list.</small>
           <div style="display:flex;gap:10px;margin-top:8px;flex-wrap:wrap">
@@ -3660,6 +3675,17 @@ function bindSheet() {
       else showToast("Postcode saved — suburb could not be looked up");
     } catch (e) { showToast("Postcode saved — suburb could not be looked up"); }
     schedulePush(); openSettings(); renderAll();
+  };
+  const uu = $("#undoUtr");
+  if (uu) uu.onclick = () => {
+    const h = utrHistory();
+    if (h.length < 2) { showToast("Only one entry — nothing to undo"); return; }
+    h.pop();
+    try { localStorage.setItem(HIST_KEY, JSON.stringify(h)); } catch (e) {}
+    MY_UTR = h[h.length - 1].v;
+    try { localStorage.setItem(UTR_KEY, String(MY_UTR)); } catch (e) {}
+    schedulePush(); openSettings(); renderAll();
+    showToast("UTR back to " + MY_UTR.toFixed(1));
   };
   const ups = $("#undoPassSettings");
   if (ups) ups.onclick = () => {
