@@ -285,13 +285,14 @@
     text-transform: uppercase; color: var(--ink-dim); padding: 7px 11px; border-radius: 8px;
     height: 34px; display: inline-flex; align-items: center; }
   .tchip.on { background: var(--brand); color: #fff; border-color: var(--brand); }
-  .sw { position: relative; width: 46px; height: 28px; flex: 0 0 auto; display: inline-block; }
-  .sw input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; z-index: 2; }
-  .sw i { position: absolute; inset: 0; background: var(--line); border-radius: 999px; transition: .18s; }
-  .sw i:before { content: ""; position: absolute; width: 22px; height: 22px; left: 3px; top: 3px;
+  .ios-label em { font-style: normal; font-size: 11.5px; color: var(--ink-dim); font-weight: 400; }
+  .tog { position: relative; width: 46px; height: 28px; flex: 0 0 46px; display: inline-block; }
+  .tog input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; z-index: 2; }
+  .tog i { position: absolute; inset: 0; background: #d6ddd8; border-radius: 999px; transition: .18s; }
+  .tog i:before { content: ""; position: absolute; width: 22px; height: 22px; left: 3px; top: 3px;
     background: #fff; border-radius: 50%; transition: .18s; box-shadow: 0 1px 3px rgba(0,0,0,.25); }
-  .sw input:checked + i { background: #d9722f; }
-  .sw input:checked + i:before { transform: translateX(18px); }
+  .tog input:checked + i { background: #d9722f; }
+  .tog input:checked + i:before { transform: translateX(18px); }
   .ios-row .ios-input { margin-left: auto; }
   .infobtn { flex: 0 0 auto; width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--line);
     background: var(--surface-2); color: var(--ink-dim); font-family: var(--display); font-weight: 800;
@@ -344,6 +345,18 @@
     text-transform: uppercase; color: var(--ink-dim); }
   .ios-group { background: var(--surface); border-radius: 12px; overflow: hidden;
     box-shadow: 0 1px 2px rgba(8, 40, 24, .06); }
+  @media (max-width: 430px) {
+    .ios-label { font-size: 14.5px; }
+    .ios-label em { font-size: 10px; }
+    .ios-row { gap: 8px; }
+    .ios-row .ios-input { width: 84px; }
+    .tog { width: 42px; flex-basis: 42px; height: 26px; }
+    .tog i:before { width: 20px; height: 20px; }
+    .tog input:checked + i:before { transform: translateX(16px); }
+  }
+  @media (min-width: 700px) {
+    .sheet { max-width: 620px; margin: 0 auto; }
+  }
   .ios-row { display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 11px 16px;
     border-bottom: 1px solid var(--line-soft); font-size: 16px; }
   .ios-row:last-child { border-bottom: 0; }
@@ -3618,7 +3631,7 @@ function settingsSheet() {
     <h3 class="ovtitle" id="ovTitle">Settings</h3>
 
 
-    ${pathUnlocked() ? `<details class="ios-det" id="roadmapSettings"><summary>Roadmap settings</summary>
+    ${pathUnlocked() ? `<details class="ios-det" id="roadmapSettings"${window.__roadmapOpen ? " open" : ""}><summary>Roadmap settings</summary>
       <div class="ios-detbody">
         <div class="ios-row col"><b>Sync across devices</b>
           <small>Paste a fine-grained GitHub token with Contents read and write on this repository.
@@ -3637,23 +3650,23 @@ function settingsSheet() {
           <span class="ios-value">${nextSync()}</span></div>
         <div class="ios-row"><span class="ios-label">Code</span>
           <input class="ios-input" id="pinField" type="text" inputmode="numeric" value="${esc(getPin())}">
-          <label class="sw"><input type="checkbox" data-save="pin"><i></i></label></div>
-        <div class="ios-row"><span class="ios-label">Home postcode</span>
+          <label class="tog"><input type="checkbox" data-save="pin"><i></i></label></div>
+        <div class="ios-row"><span class="ios-label">Postcode <em>(from here)</em></span>
           <input class="ios-input" id="homeField" type="text" inputmode="numeric"
             value="${esc(getHome())}" placeholder="3163">
-          <label class="sw"><input type="checkbox" data-save="home"><i></i></label></div>
+          <label class="tog"><input type="checkbox" data-save="home"><i></i></label></div>
         <div class="ios-row"><span class="ios-label">UTR now</span>
           <input class="ios-input" id="utrInput" type="number" step="0.1" min="0" max="16" inputmode="decimal"
                  value="${MY_UTR != null ? MY_UTR : ""}" placeholder="—">
-          <label class="sw"><input type="checkbox" data-save="utr"><i></i></label></div>
+          <label class="tog"><input type="checkbox" data-save="utr"><i></i></label></div>
         <div class="ios-row"><span class="ios-label">His age</span>
           <input class="ios-input" id="ageInput" type="number" min="4" max="18" step="1" inputmode="numeric"
                  value="${MY_AGE()}" placeholder="11">
-          <label class="sw"><input type="checkbox" data-save="age"><i></i></label></div>
-        <div class="ios-row"><span class="ios-label">UTR history</span>
+          <label class="tog"><input type="checkbox" data-save="age"><i></i></label></div>
+        <div class="ios-row"><span class="ios-label">UTR history <em>(undo)</em></span>
           <span class="ios-value">${utrHistory().length}</span>
           <button class="ios-btn" id="undoUtr">Undo</button></div>
-        <div class="ios-row"><span class="ios-label">Passed events</span>
+        <div class="ios-row"><span class="ios-label">Passed <em>(undo)</em></span>
           <span class="ios-value">${PASSED.length}</span>
           <button class="ios-btn" id="undoPassSettings">Undo</button>
           <button class="ios-btn" id="resetPass">Reset</button></div>
@@ -3780,6 +3793,8 @@ function bindSheet() {
       showToast("Age set to " + v); return true;
     },
   };
+  const rms = document.getElementById("roadmapSettings");
+  if (rms) rms.addEventListener("toggle", () => { window.__roadmapOpen = rms.open; });
   document.querySelectorAll("[data-save]").forEach((cb) => {
     const field = { pin: "#pinField", home: "#homeField", utr: "#utrInput", age: "#ageInput" }[cb.dataset.save];
     const inp = field ? $(field) : null;
