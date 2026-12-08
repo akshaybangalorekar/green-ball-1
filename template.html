@@ -187,7 +187,14 @@
   .fav.on { color: #d1476b; }
   .sec { border: 1px solid var(--line-soft); border-radius: 12px; padding: 14px 14px 10px;
     margin-top: 14px; background: var(--surface-2); }
-  .sec .sechead { display: flex; flex-direction: column; gap: 2px; margin-bottom: 10px; }
+  .sec .sechead { display: flex; flex-direction: column; gap: 2px; cursor: pointer;
+    list-style: none; margin-bottom: 0; }
+  .sec[open] .sechead { margin-bottom: 10px; }
+  .sec .sechead::-webkit-details-marker { display: none; }
+  .sec .sechead::after { content: " ›"; float: right; color: var(--ink-dim); font-size: 15px;
+    line-height: 1; position: absolute; right: 14px; }
+  .sec[open] .sechead::after { content: " ⌄"; }
+  .sec { position: relative; }
   .sec .sechead b { font-size: 14.5px; }
   .sec .sechead span { font-family: var(--mono); font-size: 10px; letter-spacing: .05em;
     text-transform: uppercase; color: var(--ink-dim); }
@@ -2524,20 +2531,20 @@ function viewPathway() {
     </tbody></table>`;
 
   const matchBody = `
-    <div class="sec">
-      <div class="sechead"><b>UTR matches</b><span>${cu.n} matches · these move his rating</span></div>
+    <details class="sec">
+      <summary class="sechead"><b>UTR matches</b><span>${cu.n} matches · ${cu.w}W ${cu.l}L</span></summary>
       ${statTable(cu)}
       ${utrMatches().slice(0, 20).map(rowHTML).join("")}
       <button class="btn ghost" id="addMatch" style="margin-top:14px">Add a UTR match</button>
-    </div>
+    </details>
 
-    <div class="sec">
-      <div class="sechead"><b>Club competition</b><span>${cc.n} sets · these do not count</span></div>
+    <details class="sec">
+      <summary class="sechead"><b>Club competition</b><span>${cc.n} sets · ${cc.w}W ${cc.l}L</span></summary>
       ${statTable(cc)}
       <p class="caption" style="margin:8px 0 0">WDTA sends only yellow-ball results to UTR, so his green-ball
         club sets do not move the rating. They still count as matches played.</p>
       ${clubMatches().slice(0, 20).map(rowHTML).join("")}
-    </div>`;
+    </details>`;
 
 
   return dash
