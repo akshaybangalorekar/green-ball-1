@@ -185,6 +185,11 @@
   .fav { appearance: none; border: 0; background: none; cursor: pointer; font-size: 17px;
     line-height: 1; color: var(--ink-dim); padding: 0 2px; margin-left: 2px; }
   .fav.on { color: #d1476b; }
+  .levers { display: grid; gap: 6px; margin: 6px 0 0; }
+  .lever { display: flex; align-items: baseline; gap: 8px; font-size: 12.5px; color: var(--ink-dim); }
+  .lever b { color: var(--ink); font-weight: 600; min-width: 96px; }
+  .lever span { flex: 1; }
+  .lever em { font-style: normal; font-family: var(--mono); font-size: 11px; color: #1f7a48; }
   .projkey { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 0; font-family: var(--mono);
     font-size: 9px; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-dim); }
   .projkey i { display: inline-block; width: 10px; height: 3px; border-radius: 2px; margin-right: 4px;
@@ -2532,6 +2537,15 @@ function viewPathway() {
           <span><i style="background:#9aa8a0"></i>if he plays less</span>
           <span><i style="background:#d9722f"></i>registered</span>
         </div>
+        <p class="label" style="margin-top:16px">What moves the line</p>
+        <div class="levers">
+          ${[["JC round robin", 3], ["JDS", 3], ["J125", 2], ["J250", 2]].map(([lbl, m]) => `
+            <div class="lever"><b>${lbl}</b><span>~${m} counting matches</span>
+            <em>+${(0.016 * m).toFixed(2)}</em></div>`).join("")}
+        </div>
+        <p class="projnote">Two JC events a month — about six matches — is what the solid line assumes.
+          A J125 gives fewer matches but a higher standard of opponent, which is why it is worth playing
+          even though the gain per event looks smaller.</p>
         <p class="projnote">${t.n} matches is a thin base. This is a direction, not a forecast —
           one good tournament moves it more than the line suggests.</p>`, false)
     + fold("target", "Goals",
