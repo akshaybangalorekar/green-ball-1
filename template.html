@@ -3459,7 +3459,6 @@ function settingsSheet() {
             value="${syncToken() ? "\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022" : ""}" style="margin-top:10px;width:100%">
           <div style="display:flex;gap:10px;margin-top:8px;align-items:center;flex-wrap:wrap">
             <button class="btn ghost small" id="syncSave">Save token</button>
-            <button class="btn ghost small" id="syncNow">Sync now</button>
             <span id="syncStatus" class="dimtext">${esc(syncState)}</span>
           </div>
         </div>
@@ -3571,8 +3570,6 @@ function bindSheet() {
     if (v && !v.startsWith("\u2022")) { try { localStorage.setItem(TOKEN_KEY, v.trim()); } catch (e) {} }
     await checkSync();
   };
-  const sn = $("#syncNow");
-  if (sn) sn.onclick = async () => { await checkSync(); await pullState(); renderAll(); };
 
   const pinSave = $("#pinSave");
   if (pinSave) pinSave.onclick = () => {
