@@ -1603,6 +1603,43 @@ function announceRegistrations(names) {
     : names.length + " new registrations synced");
 }
 
+const REMIND_KEY = "em-gb1-reminded";
+const REMIND_DAYS = [7, 5, 3, 1, 0];
+const daysUntil = (iso) => {
+  const a = new Date(iso + "T00:00:00Z").getTime();
+  const b = new Date(todayISO() + "T00:00:00Z").getTime();
+  return Math.round((a - b) / 86400000);
+};
+
+function checkReminders() {
+  if (!pathUnlocked()) return;
+  let fired = [];
+  try { fired = JSON.parse(localStorage.getItem(REMIND_KEY) || "[]"); } catch (e) {}
+  const done = new Set(fired);
+  const events = (liveEvents() || []).filter((e) => isEntered(e.n) && e.d);
+  const due = [];
+  events.forEach((e) => {
+    const d = daysUntil(e.d);
+    if (!REMIND_DAYS.includes(d)) return;
+    const key = e.n + "|" + d;
+    if (done.has(key)) return;
+    done.add(key);
+    due.push({ name: e.n, days: d });
+  });
+  if (!due.length) return;
+  try { localStorage.setItem(REMIND_KEY, JSON.stringify([...done])); } catch (e) {}
+  due.forEach((r) => {
+    const short = r.name.split("\u2014")[0].trim().slice(0, 60);
+    const when = r.days === 0 ? "today" : r.days === 1 ? "tomorrow" : "in " + r.days + " days";
+    try {
+      if (typeof Notification !== "undefined" && Notification.permission === "granted") {
+        new Notification(short, { body: "You registered for this — " + when + ".", tag: "rem-" + r.name + r.days });
+      }
+    } catch (e) {}
+    showToast(short + " — " + when);
+  });
+}
+
 async function pullPublic() {
   // works without a token: the state file is readable by anyone
   try {
@@ -3276,12 +3313,22 @@ function bind() {
   });
   const ub = $("#undoPass");
   if (ub) ub.onclick = () => {
-    const last = PASS_UNDO.pop();
-    if (!last) return;
-    PASSED = PASSED.filter((n) => n !== last);
-    try { localStorage.setItem(PASS_KEY, JSON.stringify(PASSED)); } catch (e) {}
+    const today = todayISO();
+    let restored = null, skipped = 0;
+    while (PASS_UNDO.length) {
+      const name = PASS_UNDO.pop();
+      const ev2 = (SOURCE || []).find((x) => x.n === name);
+      if (ev2 && ev2.d < today) { skipped++; continue; }   // never restore a past event
+      restored = name; break;
+    }
+    if (restored) {
+      PASSED = PASSED.filter((n) => n !== restored);
+      try { localStorage.setItem(PASS_KEY, JSON.stringify(PASSED)); } catch (e) {}
+    }
     saveUndo(); schedulePush(); renderAll();
-    showToast("Restored: " + last.split("\u2014")[0].trim().slice(0, 40));
+    if (restored) showToast("Restored: " + restored.split("\u2014")[0].trim().slice(0, 40));
+    else if (skipped) showToast("Nothing to restore — those events have passed");
+    else showToast("Nothing to undo");
   };
   document.querySelectorAll("[data-result]").forEach((b) => {
     b.onclick = (ev) => { ev.stopPropagation(); addMatchSheet(b.dataset.result); };
@@ -3718,7 +3765,8 @@ checkHarvest();
 saveSeen(new Set(Object.keys(ENTERED)));
 pullPublic();
 if (syncToken()) checkSync();
-setInterval(() => { if (!document.hidden) pullPublic(); }, 60000);
+setInterval(() => { if (!document.hidden) { pullPublic(); checkReminders(); } }, 60000);
+checkReminders();
 document.addEventListener("visibilitychange", () => { if (!document.hidden) pullPublic(); });
 window.addEventListener("focus", () => pullPublic());
 if (location.hash) {
