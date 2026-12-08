@@ -1,7 +1,28 @@
 """Harvest junior tournaments near Carnegie 3163 from UTR and Tennis Australia."""
-import json, re, math, pathlib, datetime, urllib.request, urllib.parse, time
+import json
+import pathlib, re, math, datetime, urllib.request, urllib.parse, time
 
-HOME = (-37.8447, 145.0694)   # Carnegie 3163
+DEFAULT_HOME = (-37.8447, 145.0694)   # Carnegie 3163
+HOME = DEFAULT_HOME
+
+
+def load_home():
+    """The suburb set in the app wins; the hardcoded default is only a fallback."""
+    global HOME
+    try:
+        state = json.loads(pathlib.Path("state.json").read_text())
+        place = (state.get("home") or "").strip()
+    except Exception:
+        place = ""
+    if place:
+        coords = geocode(place)
+        if coords:
+            HOME = coords
+            print(f"Home set to {place} {coords}")
+            return
+        print(f"Could not locate {place!r} — using the default")
+    HOME = DEFAULT_HOME
+    print(f"Home default Carnegie {HOME}")
 MY_UTR = float(__import__("os").environ.get("MY_UTR", "1.6"))
 UTR_MIN = max(0.0, round(MY_UTR - 1.0, 1))
 UTR_MAX = round(MY_UTR + 2.0, 1)
@@ -362,6 +383,7 @@ def dedupe_key(e):
     return (re.sub(r"[^a-z0-9]", "", e["name"].lower())[:26], e["date"])
 
 
+load_home()
 raw_utr = utr_events()
 raw_ta = ta_events()
 pool = []

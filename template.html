@@ -1535,6 +1535,10 @@ let pathTab = "path";
 const PATH_TICKS = "em-gb1-path-ticks";
 
 const UNLOCK_KEY = "em-gb1-pathway";
+const PIN_KEY = "em-gb1-pin";
+const HOME_KEY = "em-gb1-home";
+const getPin = () => { try { return localStorage.getItem(PIN_KEY) || "1981"; } catch (e) { return "1981"; } };
+const getHome = () => { try { return localStorage.getItem(HOME_KEY) || "Carnegie 3163"; } catch (e) { return "Carnegie 3163"; } };
 const UTR_KEY = "em-gb1-utr";
 const THEME_KEY = "em-gb1-theme";
 const LOG_KEY = "em-gb1-matches";
@@ -1570,6 +1574,8 @@ function localSnapshot() {
     type: (() => { try { return localStorage.getItem(TYPE_KEY) || "all"; } catch (e) { return "all"; } })(),
     utr: (() => { try { return localStorage.getItem(UTR_KEY) || null; } catch (e) { return null; } })(),
     age: (() => { try { return localStorage.getItem(AGE_KEY) || null; } catch (e) { return null; } })(),
+    pin: (() => { try { return localStorage.getItem(PIN_KEY) || null; } catch (e) { return null; } })(),
+    home: (() => { try { return localStorage.getItem(HOME_KEY) || null; } catch (e) { return null; } })(),
     target: (() => { try { return localStorage.getItem(TARGET_KEY) || null; } catch (e) { return null; } })(),
   };
 }
@@ -1587,6 +1593,8 @@ function applySnapshot(s) {
     localStorage.setItem(TYPE_KEY, s.type || "all");
     if (s.utr) localStorage.setItem(UTR_KEY, s.utr);
     if (s.age) localStorage.setItem(AGE_KEY, s.age);
+    if (s.pin) localStorage.setItem(PIN_KEY, s.pin);
+    if (s.home) localStorage.setItem(HOME_KEY, s.home);
     if (s.target) localStorage.setItem(TARGET_KEY, s.target);
     localStorage.setItem("em-gb1-updated", s.updated || "");
   } catch (e) {}
@@ -3430,22 +3438,6 @@ function settingsSheet() {
     <h3 class="ovtitle" id="ovTitle">Settings</h3>
 
 
-    <p class="ios-head">Colour</p>
-    <div class="ios-group"><div class="ios-row swrow">
-      <div class="swatches">
-        ${THEMES.map((t) => `<button class="sw" data-theme-id="${t.id}"
-          aria-pressed="${(localStorage.getItem(THEME_KEY) || "hardcourt") === t.id}">
-          <span class="band" style="background:${t.band}"></span><span class="nm">${t.name}</span>
-        </button>`).join("")}
-      </div>
-    </div></div>
-
-    <p class="ios-head">Notifications</p>
-    <div class="ios-group">${alertRow}
-    </div>
-
-
-
     ${pathUnlocked() ? `<details class="ios-det" id="roadmapSettings" open><summary>Roadmap settings</summary>
       <div class="ios-detbody">
         <div class="ios-row col"><b>Sync across devices</b>
@@ -3509,6 +3501,22 @@ function settingsSheet() {
           <button class="ios-btn" id="lockNow">Lock</button></div>
       </div>
     </details>` : ""}
+    <p class="ios-head">Colour</p>
+    <div class="ios-group"><div class="ios-row swrow">
+      <div class="swatches">
+        ${THEMES.map((t) => `<button class="sw" data-theme-id="${t.id}"
+          aria-pressed="${(localStorage.getItem(THEME_KEY) || "hardcourt") === t.id}">
+          <span class="band" style="background:${t.band}"></span><span class="nm">${t.name}</span>
+        </button>`).join("")}
+      </div>
+    </div></div>
+
+    <p class="ios-head">Notifications</p>
+    <div class="ios-group">${alertRow}
+    </div>
+
+
+
 
     <p class="ios-head" id="helpSec">Help</p>
     <div class="ios-group">
@@ -3552,6 +3560,20 @@ function bindSheet() {
   const sn = $("#syncNow");
   if (sn) sn.onclick = async () => { await checkSync(); await pullState(); renderAll(); };
 
+  const pinSave = $("#pinSave");
+  if (pinSave) pinSave.onclick = () => {
+    const v = (($("#pinField") || {}).value || "").trim();
+    if (v.length < 3) { showToast("Use at least three characters"); return; }
+    try { localStorage.setItem(PIN_KEY, v); } catch (e) {}
+    schedulePush(); showToast("Code changed");
+  };
+  const homeSave = $("#homeSave");
+  if (homeSave) homeSave.onclick = () => {
+    const v = (($("#homeField") || {}).value || "").trim();
+    if (v.length < 3) { showToast("Type a suburb, e.g. Carnegie 3163"); return; }
+    try { localStorage.setItem(HOME_KEY, v); } catch (e) {}
+    schedulePush(); showToast("Distances will measure from " + v);
+  };
   const ups = $("#undoPassSettings");
   if (ups) ups.onclick = () => {
     const today = todayISO();
@@ -3644,7 +3666,7 @@ function bindSheet() {
   const pwGo = $("#pwGo");
   if (pwGo) pwGo.onclick = () => {
     const v = ($("#pwInput") && $("#pwInput").value || "").trim();
-    if (v === "1981") {
+    if (v === getPin()) {
       localStorage.setItem(UNLOCK_KEY, "1");
       closeSheet();
       renderAll();
