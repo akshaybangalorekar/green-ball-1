@@ -185,6 +185,11 @@
   .fav { appearance: none; border: 0; background: none; cursor: pointer; font-size: 17px;
     line-height: 1; color: var(--ink-dim); padding: 0 2px; margin-left: 2px; }
   .fav.on { color: #d1476b; }
+  .projkey { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 0; font-family: var(--mono);
+    font-size: 9px; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-dim); }
+  .projkey i { display: inline-block; width: 10px; height: 3px; border-radius: 2px; margin-right: 4px;
+    vertical-align: 2px; }
+  .projnote { margin: 8px 0 0; font-size: 12px; line-height: 1.5; color: var(--ink-dim); }
   .evpri.reg { background: #d9722f; color: #fff; }
   .regtext { color: #c9631f; font-family: var(--mono); font-size: 10.5px; letter-spacing: .06em;
     text-transform: uppercase; }
@@ -2241,6 +2246,58 @@ function milestoneSheet(key) {
   bindSheet();
 }
 
+
+function projectionSVG(t) {
+  const now = MY_UTR != null ? MY_UTR : 1.6;
+  const n = t.n || 12;
+  const perMatch = 0.016;                       // observed: +0.2 over 12 matches
+  const scenarios = [
+    { key: "expected",      rate: Math.max(1, n / 6),  colour: "#1f7a48", width: 2.4 },
+    { key: "optimistic",    rate: Math.max(2, n / 3),  colour: "#4fae4f", width: 1.4 },
+    { key: "conservative",  rate: 1,                   colour: "#9aa8a0", width: 1.4 },
+  ];
+  const W = 320, H = 150, padL = 26, padB = 18, padT = 8, padR = 8;
+  const months = 24;
+  const vals = scenarios.map((sc) => now + perMatch * sc.rate * 12 * (months / 12));
+  const yMax = Math.max(...vals, now + 0.5) + 0.15;
+  const yMin = Math.max(0, now - 0.35);
+  const x = (m) => padL + (m / months) * (W - padL - padR);
+  const y = (v) => H - padB - ((v - yMin) / (yMax - yMin)) * (H - padB - padT);
+
+  let paths = "";
+  scenarios.forEach((sc) => {
+    const end = now + perMatch * sc.rate * 12 * (months / 12);
+    paths += `<line x1="${x(0)}" y1="${y(now)}" x2="${x(months)}" y2="${y(end)}"
+      stroke="${sc.colour}" stroke-width="${sc.width}" stroke-linecap="round"
+      stroke-dasharray="${sc.key === "expected" ? "0" : "5 4"}"/>`;
+    paths += `<text x="${x(months) - 2}" y="${y(end) - 4}" text-anchor="end"
+      font-size="8" fill="${sc.colour}" font-family="monospace">${end.toFixed(1)}</text>`;
+  });
+
+  const marks = (window.__regMarks || []).map((m) => {
+    const px = x(Math.max(0, Math.min(months, m.months)));
+    return `<line x1="${px}" y1="${padT}" x2="${px}" y2="${H - padB}" stroke="#d9722f"
+      stroke-width="1" stroke-dasharray="2 3"/><circle cx="${px}" cy="${H - padB}" r="2.6" fill="#d9722f"/>`;
+  }).join("");
+
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" height="auto" role="img"
+      aria-label="Projected UTR over two years">
+    <line x1="${padL}" y1="${H - padB}" x2="${W - padR}" y2="${H - padB}" stroke="var(--line)"/>
+    <text x="${padL - 4}" y="${y(now) + 3}" text-anchor="end" font-size="8" fill="var(--ink-dim)"
+      font-family="monospace">${now.toFixed(1)}</text>
+    <text x="${padL - 4}" y="${padT + 8}" text-anchor="end" font-size="8" fill="var(--ink-dim)"
+      font-family="monospace">${yMax.toFixed(1)}</text>
+    <circle cx="${x(0)}" cy="${y(now)}" r="4" fill="var(--brand)"/>
+    ${marks}
+    ${paths}
+    <text x="${x(0)}" y="${H - 5}" font-size="7.5" fill="var(--ink-dim)" font-family="monospace">now</text>
+    <text x="${x(12)}" y="${H - 5}" text-anchor="middle" font-size="7.5" fill="var(--ink-dim)"
+      font-family="monospace">+1 yr</text>
+    <text x="${x(24)}" y="${H - 5}" text-anchor="end" font-size="7.5" fill="var(--ink-dim)"
+      font-family="monospace">+2 yr</text>
+  </svg>`;
+}
+
 function srcChip(e) {
   const utr = e.src === "utr";
   const href = e.u || `https://www.google.com/search?q=${encodeURIComponent("site:tournaments.tennis.com.au " + e.n)}`;
@@ -2266,6 +2323,10 @@ function viewPathway() {
   const up = SOURCE.filter((e) => e.d >= today).sort((a, b) => (a.d < b.d ? -1 : a.d > b.d ? 1 : 0));
   const ok = up.filter((e) => !e.dropped && !PASSED.includes(e.n));   // eligible and not passed over
   const enteredUp = ok.filter((e) => isEntered(e.n));
+  window.__regMarks = enteredUp.map((e) => ({
+    months: Math.max(0, (new Date(e.d) - new Date()) / (1000 * 60 * 60 * 24 * 30.44)),
+  })).filter((m) => m.months <= 24);
+
   const registeredNode = enteredUp.length
     ? `<div class="vnode reg"><span class="vdot"></span>
         <b>Registered</b>
@@ -2459,7 +2520,18 @@ function viewPathway() {
 
   return dash
     + fold("events", "All events", `${up.length} ahead`, evBody, false)
-    + fold("matches", "My Score Card", `${t.w}W · ${t.l}L`, matchBody, false)
+    + fold("matches", "My Score Card", `${t.w}W · ${t.l}L`,
+        `${matchBody}
+        <p class="label" style="margin-top:18px">Where this is heading</p>
+        ${projectionSVG(t)}
+        <div class="projkey">
+          <span><i style="background:#1f7a48"></i>expected</span>
+          <span><i style="background:#4fae4f"></i>if he plays more</span>
+          <span><i style="background:#9aa8a0"></i>if he plays less</span>
+          <span><i style="background:#d9722f"></i>registered</span>
+        </div>
+        <p class="projnote">${t.n} matches is a thin base. This is a direction, not a forecast —
+          one good tournament moves it more than the line suggests.</p>`, false)
     + fold("target", "Goals",
         `now ${MY_UTR != null ? MY_UTR.toFixed(1) : "—"} → ${TARGET_UTR.toFixed(1)}`,
         (() => {
