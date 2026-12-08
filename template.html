@@ -2405,6 +2405,12 @@ function viewPathway() {
     <summary><span class="ftitle">How to read this card</span><span class="fchev">›</span></summary>
     <div class="fbody">
       <p class="evkey">Tennis Australia and UTR events, merged and sorted by date — the tag tells you how each one fits.</p>
+      <div class="filters">
+        <label class="enrol"><input type="checkbox" data-hide="closed" ${HIDE.closed ? "checked" : ""}>
+          <span>Hide entries closed</span></label>
+        <label class="enrol"><input type="checkbox" data-hide="ineligible" ${HIDE.ineligible ? "checked" : ""}>
+          <span>Hide events he cannot enter</span></label>
+      </div>
       <table class="tagtable">
         <tbody>
           <tr><td><span class="evpri go">Book now</span></td><td>He fits the level — UTR matchplay, JDS, JC, or a band he sits inside.</td></tr>
@@ -2464,12 +2470,7 @@ function viewPathway() {
         <button class="tchip${typeSel === "all" ? " on" : ""}" data-type="all">All</button>
         ${types.map((t) => `<button class="tchip${typeSel === t ? " on" : ""}" data-type="${esc(t)}">${esc(t)}</button>`).join("")}
       </div>
-      <div class="filters">
-        <label class="enrol"><input type="checkbox" data-hide="closed" ${HIDE.closed ? "checked" : ""}>
-          <span>Hide entries closed</span></label>
-        <label class="enrol"><input type="checkbox" data-hide="ineligible" ${HIDE.ineligible ? "checked" : ""}>
-          <span>Hide events he cannot enter</span></label>
-      </div>`;
+`;
 
   const evBody = calBar + pullLine + runChip + (freshness.text && !running ? `<p class="fresh ${freshness.cls}">${esc(freshness.text)}</p>` : "") + evKey + hiddenNote + shown.map((e) => {
     const pr = isEntered(e.n) ? { label: "Registered", cls: "reg" }
