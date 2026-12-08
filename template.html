@@ -509,7 +509,7 @@
     padding: 5px 9px; border-radius: 6px; line-height: 1; white-space: nowrap; }
   .evpri.go  { background: #d9722f; color: #fff; }
   .evpri.reg { background: #6b3fa0; color: #fff; }
-  .evpri.no  { background: var(--loss); color: #fff; }
+  .evpri.no  { background: rgba(196,57,43,.10); color: #a5564b; border: 1px solid rgba(196,57,43,.22); }
   .evpri.tg  { background: rgba(217,114,47,.16); color: #b45a1e; }
   .evpri.lnp { background: rgba(61,103,86,.13); color: #4b6b5c; }
   .evpri.cf  { background: rgba(46,158,91,.16); color: #1f7a48; }
@@ -1560,6 +1560,7 @@ function localSnapshot() {
     hide: HIDE,
     type: (() => { try { return localStorage.getItem(TYPE_KEY) || "all"; } catch (e) { return "all"; } })(),
     utr: (() => { try { return localStorage.getItem(UTR_KEY) || null; } catch (e) { return null; } })(),
+    age: (() => { try { return localStorage.getItem(AGE_KEY) || null; } catch (e) { return null; } })(),
     target: (() => { try { return localStorage.getItem(TARGET_KEY) || null; } catch (e) { return null; } })(),
   };
 }
@@ -1576,6 +1577,7 @@ function applySnapshot(s) {
     localStorage.setItem(HIDE_KEY, JSON.stringify(HIDE));
     localStorage.setItem(TYPE_KEY, s.type || "all");
     if (s.utr) localStorage.setItem(UTR_KEY, s.utr);
+    if (s.age) localStorage.setItem(AGE_KEY, s.age);
     if (s.target) localStorage.setItem(TARGET_KEY, s.target);
     localStorage.setItem("em-gb1-updated", s.updated || "");
   } catch (e) {}
@@ -1738,6 +1740,8 @@ function schedulePush() {
 }
 
 const HIDE_KEY = "em-gb1-hide";
+const AGE_KEY = "em-gb1-age";
+const MY_AGE = () => { try { const v = parseInt(localStorage.getItem(AGE_KEY), 10); return isNaN(v) ? 11 : v; } catch (e) { return 11; } };
 const UNDO_KEY = "em-gb1-passundo";
 let PASS_UNDO = (() => { try { return JSON.parse(localStorage.getItem(UNDO_KEY) || "[]"); } catch (e) { return []; } })();
 const saveUndo = () => { try { localStorage.setItem(UNDO_KEY, JSON.stringify(PASS_UNDO)); } catch (e) {} };
@@ -2102,7 +2106,16 @@ function liveEvents() {
       : /j?125/i.test(e.name) ? "J125" : /jc\b/i.test(e.name) ? "JC"
       : e.src === "utr" ? "UTR" : "Open",
     ball: e.ball || "yellow",
-    dropped: e.dropped || null,
+    dropped: (() => {
+      const age = MY_AGE();
+      const ages = Array.isArray(e.ages) ? e.ages : null;
+      if (ages && ages.length) {
+        const ok = ages.some((x) => age <= x);        // "12U" = 12 and under
+        if (ok) return null;                           // he fits a division — override the harvester
+        return "only " + Math.max(...ages) + "U";
+      }
+      return e.dropped || null;
+    })(),
     info: e.info || null,
     regEnd: e.regEnd || null,
     u12: e.u12 || null,
@@ -2550,9 +2563,19 @@ function viewPathway() {
 `;
 
   const evBody = calBar + pullLine + runChip + (freshness.text && !running ? `<p class="fresh ${freshness.cls}">${esc(freshness.text)}</p>` : "") + evKey + hiddenNote + shown.map((e) => {
+    const whyLabel = (r) => {
+      if (!r) return null;
+      if (/^only \d+U$/.test(r)) return { label: r.replace("only ", "") + " only", cls: "no" };
+      if (/^only /.test(r)) return { label: r.replace("only ", "") + " only", cls: "no" };
+      if (/members/i.test(r)) return { label: "Members only", cls: "no" };
+      if (/invitation/i.test(r)) return { label: "Invitation only", cls: "no" };
+      if (/age \d+/.test(r)) return { label: r.replace("minimum age ", "").replace(" — he is.*", ""), cls: "no" };
+      if (/no 12U|no age groups|no 1[02468]U/.test(r)) return { label: "Adults", cls: "no" };
+      return { label: "Not eligible", cls: "no" };
+    };
     const pr = isEntered(e.n) ? { label: "Registered", cls: "reg" }
       : e.closed ? { label: "Entries closed", cls: "no" }
-      : e.dropped ? { label: "Not eligible", cls: "no" }
+      : e.dropped ? (whyLabel(e.dropped) || { label: "Not eligible", cls: "no" })
       : e.note ? { label: "Members only", cls: "no" }
       : (PRIORITY[e.p] || { label: e.p, cls: "" });
     return `<div class="ev${PICKED_DAY && e.d === PICKED_DAY ? " dayhit" : ""}" data-evname="${esc(e.n)}" data-evdate="${esc(e.d)}">
@@ -3486,6 +3509,10 @@ function settingsSheet() {
         <input class="ios-input" id="utrInput" type="number" step="0.1" min="0" max="16" inputmode="decimal"
                value="${MY_UTR != null ? MY_UTR : ""}" placeholder="—">
         <button class="ios-btn" id="utrSave">Save</button></div>
+      <div class="ios-row"><span class="ios-label">His age</span>
+        <input class="ios-input" id="ageInput" type="number" min="4" max="18" step="1" inputmode="numeric"
+               value="${MY_AGE()}" placeholder="11">
+        <button class="ios-btn" id="ageSave">Save</button></div>
       <div class="ios-row"><span class="ios-label">Target</span>
         <input class="ios-input" id="tgtInput" type="number" step="0.1" min="0" max="16" inputmode="decimal"
                value="${TARGET_UTR}" placeholder="—">
@@ -3632,6 +3659,14 @@ function bindSheet() {
     showTab("week");
     renderAll();
     showToast("Locked");
+  };
+  const ageSave = $("#ageSave");
+  if (ageSave) ageSave.onclick = () => {
+    const v = parseInt(($("#ageInput") && $("#ageInput").value) || "", 10);
+    if (!isNaN(v) && v >= 4 && v <= 18) {
+      try { localStorage.setItem(AGE_KEY, String(v)); } catch (e) {}
+      schedulePush(); closeSheet(); renderAll(); showToast("Age set to " + v);
+    } else showToast("Enter an age between 4 and 18");
   };
   const utrSave = $("#utrSave");
   if (utrSave) utrSave.onclick = () => {
