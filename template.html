@@ -280,6 +280,10 @@
     background: var(--surface-2); color: var(--ink-dim); font-family: var(--display); font-weight: 800;
     font-size: 13px; line-height: 1; cursor: pointer; display: inline-grid; place-items: center; }
   .infobody { font-size: 13px; line-height: 1.55; color: var(--ink-dim); }
+  .infobody p { margin: 0 0 10px; }
+  .infobody b { color: var(--ink); }
+  .infobody .disc { margin: 4px 0 0; padding-left: 18px; }
+  .infobody .disc li { margin-bottom: 8px; }
   .infobody .tagtable { margin-top: 6px; }
   .calbar { display: flex; align-items: center; gap: 6px; margin: 12px 0 4px; flex-wrap: nowrap; min-width: 0; }
   .calbtn { display: inline-grid; place-items: center; width: 30px; height: 30px; flex: 0 0 auto; border-radius: 9px;
@@ -2408,38 +2412,14 @@ function ladderCard() {
       <div class="lneed">${esc(st.need)}</div></div>`).join("");
 
   return `<div class="card ladder">
-    <p class="label">The Ladder</p>
+    <div style="display:flex;align-items:center;justify-content:space-between">
+      <p class="label" style="margin:0">The Ladder</p>
+      <button class="infobtn" id="ladderInfo" aria-label="How to read the ladder">i</button>
+    </div>
     <div class="lcols">
       <div class="ltrack">${main}</div>
       <div class="ltrack side"><p class="lpar">Alongside</p>${side}</div>
     </div>
-    <p class="caption" style="margin:14px 0 0"><b>How to read this.</b> He sits at the stage his current
-      rating has reached. Left is the main line — each step shows what qualifies you for it. Right runs
-      in parallel from now, not after the line.</p>
-    <p class="caption" style="margin:8px 0 0"><b>Australian Ranking</b> is Tennis Australia's national
-      points ladder — points earned from J-series results, ranked nationally. The app cannot read his
-      ranking, so the UTR figures are the progress goal; the ranking line is what the entry list actually uses.</p>
-    <p class="label" style="margin-top:16px">What the numbers mean</p>
-    <table class="tagtable">
-      <tbody>
-        <tr><td><b>UTR</b></td><td>A rating from 1 to 16 that moves with every match, whoever you play.
-          <b>Decides:</b> pennant grading (3.0 AJP, 5.8 A Grade) and entry to UTR matchplay.
-          <a href="https://app.utrsports.net" target="_blank" rel="noopener">utrsports.net</a></td></tr>
-        <tr><td><b>Australian Ranking</b></td><td>A national placing from points earned at Tennis Australia
-          J-series events. <b>Decides:</b> acceptance into J125, J250, J500 and state titles — the higher
-          your ranking, the stronger the draw you get into.
-          <a href="https://www.tennis.com.au/compete/rankings" target="_blank" rel="noopener">tennis.com.au/rankings</a></td></tr>
-        <tr><td><b>ITF Junior Ranking</b></td><td>An international placing from J30 to J500 events and the
-          junior Grand Slams. <b>Decides:</b> entry to ITF junior events and the AO Junior — recent main-draw
-          cutoffs sat around No. 63 to No. 98.
-          <a href="https://www.itftennis.com/en/itf-tours/world-tennis-tour-juniors/" target="_blank" rel="noopener">itftennis.com</a></td></tr>
-        <tr><td><b>No ranking</b></td><td>School tennis and lower pennant grades go on club or school entry,
-          not on a number.</td></tr>
-      </tbody>
-    </table>
-    <p class="caption" style="margin:8px 0 0">ITF junior is 13 to 18 — eligible until 31 December of the
-      year he turns 18. The AO Junior is 18-and-under, entered on ITF ranking. Pennant grades 3.0 and 5.8
-      are your club's.</p>
   </div>`;
 }
 
@@ -2470,6 +2450,49 @@ function historySVG() {
     <text x="${W - padR}" y="${H - 6}" text-anchor="end" font-size="7" fill="var(--ink-dim)"
       font-family="monospace">${fmtShort(last.d)}</text>
   </svg>`;
+}
+
+
+function ladderInfoHTML() {
+  const checked = window.__eventsStamp ? melTime(window.__eventsStamp) : "—";
+  return `<p><b>How to read this.</b> He sits at the stage his current rating has reached. The left
+    column is the main line — each step shows what qualifies you for it. The right column runs in
+    parallel from now, not after the line.</p>
+
+    <p><b>Australian Ranking</b> is Tennis Australia's national points ladder — points earned from
+    J-series results, ranked nationally. The app cannot read his ranking, so the UTR figures are the
+    progress goal; the ranking line is what the entry list actually uses.</p>
+
+    <p class="label" style="margin-top:16px">What the numbers mean</p>
+    <table class="tagtable"><tbody>
+      <tr><td><b>UTR</b></td><td>A rating from 1 to 16 that moves with every match, whoever you play.
+        <b>Decides:</b> pennant grading (3.0 AJP, 5.8 A Grade) and entry to UTR matchplay.
+        <a href="https://app.utrsports.net" target="_blank" rel="noopener">utrsports.net</a></td></tr>
+      <tr><td><b>Australian Ranking</b></td><td>A national placing from points earned at Tennis Australia
+        J-series events. <b>Decides:</b> acceptance into J125, J250, J500 and state titles — the higher the
+        ranking, the stronger the draw. <a href="https://www.tennis.com.au/compete/rankings"
+        target="_blank" rel="noopener">tennis.com.au/rankings</a></td></tr>
+      <tr><td><b>ITF Junior Ranking</b></td><td>An international placing from J30 to J500 events and the
+        junior Grand Slams. <b>Decides:</b> entry to ITF junior events and the AO Junior — recent main-draw
+        cutoffs sat around No. 63 to No. 98. <a href="https://www.itftennis.com/en/itf-tours/world-tennis-tour-juniors/"
+        target="_blank" rel="noopener">itftennis.com</a></td></tr>
+      <tr><td><b>No ranking</b></td><td>School tennis and lower pennant grades go on club or school entry,
+        not on a number.</td></tr>
+    </tbody></table>
+
+    <p class="label" style="margin-top:16px">What is not certain</p>
+    <ul class="disc">
+      <li><b>The UTR figures against the J-series stages are a guide.</b> Tennis Australia enters those
+        tiers by Australian Ranking, and does not publish a UTR threshold.</li>
+      <li><b>3.0 and 5.8</b> are your club's pennant grades, not a national standard.</li>
+      <li><b>ITF cutoffs move every event</b> — No. 63 to No. 98 was recent, not fixed.</li>
+      <li><b>Age rules change</b> with the ITF regulations each year. ITF junior is 13 to 18, eligible
+        until 31 December of the year he turns 18; the AO Junior is 18-and-under.</li>
+      <li><b>His ranking is not in this app.</b> Only UTR is tracked, because that is what the
+        tournament feeds publish.</li>
+    </ul>
+    <p class="caption" style="margin-top:14px">Rules last reviewed 9 December 2026 · checked again at
+      every harvest — last ${esc(checked)}.</p>`;
 }
 
 function srcChip(e) {
@@ -3336,6 +3359,14 @@ function bind() {
   };
   const cc = $("#calClear");
   if (cc) cc.onclick = () => { PICKED_DAY = null; paintDay(); };
+  const li = $("#ladderInfo");
+  if (li) li.onclick = () => {
+    openSheet(`<div class="grab"></div>
+      <button class="ovclose" data-close="1" aria-label="Close">×</button>
+      <h3>The Ladder</h3>
+      <div class="infobody">${ladderInfoHTML()}</div>`);
+    bindSheet();
+  };
   const ib2 = $("#infoBtn");
   if (ib2) ib2.onclick = () => {
     openSheet(`<div class="grab"></div>
