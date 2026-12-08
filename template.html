@@ -3443,46 +3443,41 @@ function settingsSheet() {
     <div class="ios-group">${alertRow}
     </div>
 
-    ${pathUnlocked() ? `    <p class="ios-head">Sync</p>
-    <div class="ios-group">
-      <div class="ios-row col"><b>Sync across devices</b>
-        <small>Paste a fine-grained GitHub token with Contents read and write on this repository.
-          It is stored on this device only. Settings then follow you between phone and laptop.</small>
-        <input id="syncToken" class="pin-input" type="password" placeholder="github_pat_…"
-          value="${syncToken() ? "••••••••••••" : ""}" style="margin-top:10px;width:100%">
-        <div style="display:flex;gap:10px;margin-top:8px;align-items:center">
-          <button class="btn ghost small" id="syncSave">Save token</button>
-          <button class="btn ghost small" id="syncNow">Sync now</button>
-          <span id="syncStatus" class="dimtext">${esc(syncState)}</span>
+
+
+    ${pathUnlocked() ? `<details class="ios-det" id="roadmapSettings"><summary>Roadmap settings</summary>
+      <div class="ios-detbody">
+        <div class="ios-row col"><b>Sync across devices</b>
+          <small>Paste a fine-grained GitHub token with Contents read and write on this repository.
+            It is stored on this device only.</small>
+          <input id="syncToken" class="pin-input" type="password" placeholder="github_pat_…"
+            value="${syncToken() ? "\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022" : ""}" style="margin-top:10px;width:100%">
+          <div style="display:flex;gap:10px;margin-top:8px;align-items:center;flex-wrap:wrap">
+            <button class="btn ghost small" id="syncSave">Save token</button>
+            <button class="btn ghost small" id="syncNow">Sync now</button>
+            <span id="syncStatus" class="dimtext">${esc(syncState)}</span>
+          </div>
         </div>
-      </div>
-      <div class="ios-row"><span class="ios-label">Last sync</span>
-        <span class="ios-value">${window.__eventsStamp ? melTime(window.__eventsStamp) : "—"}</span></div>
-      <div class="ios-row"><span class="ios-label">Next sync</span>
-        <span class="ios-value">${nextSync()}</span></div>` : ""}
-    </div>
-
-    ${pathUnlocked() ? `<p class="ios-head">Private</p>
-    <div class="ios-group">
-      <div class="ios-row"><span class="ios-label">UTR now</span>
-        <input class="ios-input" id="utrInput" type="number" step="0.1" min="0" max="16" inputmode="decimal"
-               value="${MY_UTR != null ? MY_UTR : ""}" placeholder="—">
-        <button class="ios-btn" id="utrSave">Save</button></div>
-      <div class="ios-row"><span class="ios-label">His age</span>
-        <input class="ios-input" id="ageInput" type="number" min="4" max="18" step="1" inputmode="numeric"
-               value="${MY_AGE()}" placeholder="11">
-        <button class="ios-btn" id="ageSave">Save</button></div>
-      <div class="ios-row"><span class="ios-label">Target</span>
-        <input class="ios-input" id="tgtInput" type="number" step="0.1" min="0" max="16" inputmode="decimal"
-               value="${TARGET_UTR}" placeholder="—">
-        <button class="ios-btn" id="tgtSave">Save</button></div>
-      <div class="ios-row"><span class="ios-label">Lock now</span>
-        <button class="ios-btn" id="lockNow">Lock</button></div>
-    </div>` : ""}
-
-    <p class="ios-head" id="helpSec">Help</p>
-    <div class="ios-group">
-      ${pathUnlocked() ? `<details class="ios-det"><summary>How this list is built</summary>
+        <div class="ios-row"><span class="ios-label">Last sync</span>
+          <span class="ios-value">${window.__eventsStamp ? melTime(window.__eventsStamp) : "—"}</span></div>
+        <div class="ios-row"><span class="ios-label">Next sync</span>
+          <span class="ios-value">${nextSync()}</span></div>
+        <div class="ios-row"><span class="ios-label">UTR now</span>
+          <input class="ios-input" id="utrInput" type="number" step="0.1" min="0" max="16" inputmode="decimal"
+                 value="${MY_UTR != null ? MY_UTR : ""}" placeholder="—">
+          <button class="ios-btn" id="utrSave">Save</button></div>
+        <div class="ios-row"><span class="ios-label">His age</span>
+          <input class="ios-input" id="ageInput" type="number" min="4" max="18" step="1" inputmode="numeric"
+                 value="${MY_AGE()}" placeholder="11">
+          <button class="ios-btn" id="ageSave">Save</button></div>
+        <div class="ios-row"><span class="ios-label">Target</span>
+          <input class="ios-input" id="tgtInput" type="number" step="0.1" min="0" max="16" inputmode="decimal"
+                 value="${TARGET_UTR}" placeholder="—">
+          <button class="ios-btn" id="tgtSave">Save</button></div>
+        <div class="ios-row"><span class="ios-label">Passed events</span>
+          <span class="ios-value">${PASSED.length}</span>
+          <button class="ios-btn" id="resetPass">Reset</button></div>
+<details class="ios-det"><summary>How this list is built</summary>
         <div class="ios-detbody">
           <p><b>Never shown.</b> Wheelchair, walking tennis, blind, deaf, all abilities, para,
             special olympics, intellectual, police, fire games, veterans and masters events.
@@ -3502,7 +3497,15 @@ function settingsSheet() {
           <p><b>Level.</b> Neither Tennis Australia nor UTR publishes a rating band for most events,
             so the tag says "Level not published" rather than guessing.</p>
         </div>
-      </details>` : ""}
+      </details>
+        <div class="ios-row"><span class="ios-label">Lock now</span>
+          <button class="ios-btn" id="lockNow">Lock</button></div>
+      </div>
+    </details>` : ""}
+
+    <p class="ios-head" id="helpSec">Help</p>
+    <div class="ios-group">
+
     </div>
 
     <details class="ios-det"><summary>More</summary>
@@ -3511,9 +3514,6 @@ function settingsSheet() {
     <div class="ios-group">
       ${installRow}
       <div class="ios-row"><span class="ios-label">Results source</span><span class="ios-value">TROLS</span></div>
-      <div class="ios-row"><span class="ios-label">Passed events</span>
-        <span class="ios-value">${PASSED.length}</span>
-        <button class="ios-btn" id="resetPass">Reset</button></div>
       <div class="ios-row"><span class="ios-label">Snapshot</span><span class="ios-value">${esc(DATA.meta.ladder_loaded || "—")}</span></div>
     </div>
       <div class="ios-row col"><b>Rubber</b><small>What Waverley calls that same set on the official scoresheet.</small></div>
