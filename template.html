@@ -3468,6 +3468,7 @@ function settingsSheet() {
             <span id="syncStatus" class="dimtext">${esc(syncState)}</span>
           </div>
         </div>
+        <p class="ios-head" style="margin:14px 0 4px 0;padding-left:0">Harvester</p>
         <div class="ios-row"><span class="ios-label">Last sync</span>
           <span class="ios-value">${window.__eventsStamp ? melTime(window.__eventsStamp) : "—"}</span></div>
         <div class="ios-row"><span class="ios-label">Next sync</span>
@@ -3475,15 +3476,13 @@ function settingsSheet() {
         <div class="ios-row"><span class="ios-label">Code</span>
           <input class="ios-input" id="pinField" type="text" inputmode="numeric" value="${esc(getPin())}">
           <button class="ios-btn" id="pinSave">Save</button></div>
-        <div class="ios-row col"><b>Home postcode</b>
-          <small>${getHomeName() ? "Measuring from " + esc(getHomeName()) + " · " + esc(getHome()) : "Distances are measured from here."}</small>
-          <div style="display:flex;gap:8px;margin-top:8px;align-items:center">
-            <input class="ios-input" id="homeField" type="text" inputmode="numeric"
-              value="${esc(getHome())}" placeholder="3163" style="flex:1">
-            <button class="ios-btn" id="homeSave">Save</button>
-          </div>
-          <small style="margin-top:6px">Enter the postcode — the suburb is looked up and the next harvest
-            measures distances from there.</small></div>
+        <div class="ios-row"><span class="ios-label">Home postcode</span>
+          <input class="ios-input" id="homeField" type="text" inputmode="numeric"
+            value="${esc(getHome())}" placeholder="3163">
+          <button class="ios-btn" id="homeSave">Save</button></div>
+        <div class="ios-row col" style="border-top:0;padding-top:0">
+          <small>${getHomeName() ? "Measuring from " + esc(getHomeName()) + " · " + esc(getHome())
+            : "Enter the postcode — the suburb is looked up and the next harvest measures from there."}</small></div>
         <div class="ios-row"><span class="ios-label">UTR now</span>
           <input class="ios-input" id="utrInput" type="number" step="0.1" min="0" max="16" inputmode="decimal"
                  value="${MY_UTR != null ? MY_UTR : ""}" placeholder="—">
