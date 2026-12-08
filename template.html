@@ -2465,7 +2465,7 @@ function viewPathway() {
         </label>
         <input type="date" id="dateJump" value="${PICKED_DAY || ""}">
         <span class="calview">${PICKED_DAY ? fmtShort(PICKED_DAY) : "All dates"}</span>
-        ${PICKED_DAY ? `<button class="calclear" id="calClear">Clear</button>` : ""}
+        <button class="calclear" id="calClear"${PICKED_DAY ? "" : " hidden"}>Clear</button>
       </div>
       <div class="typefilter">
         <button class="tchip${typeSel === "all" ? " on" : ""}" data-type="all">All</button>
@@ -3181,17 +3181,26 @@ function bind() {
       schedulePush();
     };
   });
+  const paintDay = () => {
+    document.querySelectorAll(".ev.dayhit").forEach((c) => c.classList.remove("dayhit"));
+    if (PICKED_DAY) document.querySelectorAll(`.ev[data-evdate="${PICKED_DAY}"]`)
+      .forEach((c) => c.classList.add("dayhit"));
+    const lab = document.querySelector(".calview");
+    if (lab) lab.textContent = PICKED_DAY ? fmtShort(PICKED_DAY) : "All dates";
+    const cl = document.getElementById("calClear");
+    if (cl) cl.hidden = !PICKED_DAY;
+  };
   const dj = $("#dateJump");
   if (dj) dj.onchange = () => {
     PICKED_DAY = dj.value || null;
-    renderAll();
-    setTimeout(() => {
+    paintDay();
+    if (PICKED_DAY) {
       const first = document.querySelector(`.ev[data-evdate="${PICKED_DAY}"]`);
       if (first) first.scrollIntoView({ behavior: "smooth", block: "center" });
-    }, 120);
+    }
   };
   const cc = $("#calClear");
-  if (cc) cc.onclick = () => { PICKED_DAY = null; renderAll(); };
+  if (cc) cc.onclick = () => { PICKED_DAY = null; paintDay(); };
   document.querySelectorAll("[data-type]").forEach((b) => {
     b.onclick = () => {
       try { localStorage.setItem(TYPE_KEY, b.dataset.type); } catch (e) {}
