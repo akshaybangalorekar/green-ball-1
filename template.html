@@ -1571,7 +1571,9 @@ const recordUtr = (v) => {
 };
 const HOME_KEY = "em-gb1-home";
 const getPin = () => { try { return localStorage.getItem(PIN_KEY) || "1981"; } catch (e) { return "1981"; } };
-const getHome = () => { try { return localStorage.getItem(HOME_KEY) || "Carnegie 3163"; } catch (e) { return "Carnegie 3163"; } };
+const getHome = () => { try { return localStorage.getItem(HOME_KEY) || "3163"; } catch (e) { return "3163"; } };
+const getHomeName = () => { try { return localStorage.getItem("em-gb1-homename") || ""; } catch (e) { return ""; } };
+const setHomeName = (v) => { try { localStorage.setItem("em-gb1-homename", v || ""); } catch (e) {} };
 const UTR_KEY = "em-gb1-utr";
 const THEME_KEY = "em-gb1-theme";
 const LOG_KEY = "em-gb1-matches";
@@ -1610,6 +1612,7 @@ function localSnapshot() {
     pin: (() => { try { return localStorage.getItem(PIN_KEY) || null; } catch (e) { return null; } })(),
     hist: (() => { try { return JSON.parse(localStorage.getItem(HIST_KEY) || "[]"); } catch (e) { return []; } })(),
     home: (() => { try { return localStorage.getItem(HOME_KEY) || null; } catch (e) { return null; } })(),
+    homeName: (() => { try { return localStorage.getItem("em-gb1-homename") || null; } catch (e) { return null; } })(),
     target: (() => { try { return localStorage.getItem(TARGET_KEY) || null; } catch (e) { return null; } })(),
   };
 }
@@ -1630,6 +1633,7 @@ function applySnapshot(s) {
     if (s.pin) localStorage.setItem(PIN_KEY, s.pin);
     if (Array.isArray(s.hist) && s.hist.length) localStorage.setItem(HIST_KEY, JSON.stringify(s.hist));
     if (s.home) localStorage.setItem(HOME_KEY, s.home);
+    if (s.homeName) setHomeName(s.homeName);
     if (s.target) localStorage.setItem(TARGET_KEY, s.target);
     localStorage.setItem("em-gb1-updated", s.updated || "");
   } catch (e) {}
@@ -3519,6 +3523,18 @@ function settingsSheet() {
           <span class="ios-value">${window.__eventsStamp ? melTime(window.__eventsStamp) : "—"}</span></div>
         <div class="ios-row"><span class="ios-label">Next sync</span>
           <span class="ios-value">${nextSync()}</span></div>
+        <div class="ios-row"><span class="ios-label">Code</span>
+          <input class="ios-input" id="pinField" type="text" inputmode="numeric" value="${esc(getPin())}">
+          <button class="ios-btn" id="pinSave">Save</button></div>
+        <div class="ios-row col"><b>Home postcode</b>
+          <small>${getHomeName() ? "Measuring from " + esc(getHomeName()) + " · " + esc(getHome()) : "Distances are measured from here."}</small>
+          <div style="display:flex;gap:8px;margin-top:8px;align-items:center">
+            <input class="ios-input" id="homeField" type="text" inputmode="numeric"
+              value="${esc(getHome())}" placeholder="3163" style="flex:1">
+            <button class="ios-btn" id="homeSave">Save</button>
+          </div>
+          <small style="margin-top:6px">Enter the postcode — the suburb is looked up and the next harvest
+            measures distances from there.</small></div>
         <div class="ios-row"><span class="ios-label">UTR now</span>
           <input class="ios-input" id="utrInput" type="number" step="0.1" min="0" max="16" inputmode="decimal"
                  value="${MY_UTR != null ? MY_UTR : ""}" placeholder="—">
@@ -3626,11 +3642,20 @@ function bindSheet() {
     schedulePush(); showToast("Code changed");
   };
   const homeSave = $("#homeSave");
-  if (homeSave) homeSave.onclick = () => {
+  if (homeSave) homeSave.onclick = async () => {
     const v = (($("#homeField") || {}).value || "").trim();
-    if (v.length < 3) { showToast("Type a suburb, e.g. Carnegie 3163"); return; }
+    if (v.length < 3) { showToast("Type a postcode, e.g. 3163"); return; }
     try { localStorage.setItem(HOME_KEY, v); } catch (e) {}
-    schedulePush(); showToast("Distances will measure from " + v);
+    setHomeName("");
+    try {
+      const r = await fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=au&q="
+        + encodeURIComponent(v), { headers: { Accept: "application/json" } });
+      const hits = await r.json();
+      const name = hits && hits[0] ? (hits[0].display_name || "").split(",")[0].trim() : "";
+      if (name) { setHomeName(name); showToast("Home set to " + name + " · " + v); }
+      else showToast("Postcode saved — suburb could not be looked up");
+    } catch (e) { showToast("Postcode saved — suburb could not be looked up"); }
+    schedulePush(); openSettings(); renderAll();
   };
   const ups = $("#undoPassSettings");
   if (ups) ups.onclick = () => {
