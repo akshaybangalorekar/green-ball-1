@@ -142,7 +142,7 @@
   .ev.flash { animation: flash 1.8s ease; }
   @keyframes flash { 0%, 100% { background: transparent; } 20% { background: rgba(233,245,109,.35); } }
   .vev { margin: 12px 0 0; padding: 12px 0 0; border-top: 1px solid var(--line-soft); }
-  .vevtop { display: flex; align-items: center; gap: 8px; }
+  .vevtop { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   .enrol { display: flex; align-items: center; gap: 9px; margin-top: 10px; cursor: pointer;
     font-size: 13.5px; color: var(--ink-dim); }
   .enrol input { width: 18px; height: 18px; accent-color: var(--brand); }
@@ -441,6 +441,7 @@
   @media (prefers-reduced-motion: reduce) { .view { animation: none; } }
 
   .card { background: var(--surface); border: 1px solid var(--line-soft); border-radius: 22px; padding: 26px 22px;
+    overflow: hidden;
     box-shadow: var(--shadow); margin-bottom: 22px; }
   .label { font-family: var(--mono); font-size: 11.5px; letter-spacing: .13em; text-transform: uppercase;
     color: var(--ink-dim); margin: 0 0 18px; display: flex; align-items: center; gap: 8px; }
@@ -544,10 +545,16 @@
   .utrbar .mark { position: absolute; top: -3px; width: 2px; height: 16px; background: var(--ink-dim); opacity: .45; }
   .monthh { margin: 18px 0 4px; font-family: var(--mono); font-size: 10.5px; letter-spacing: .12em;
     text-transform: uppercase; color: var(--ink-dim); }
-  .ev { padding: 14px 0; border-bottom: 1px solid var(--line-soft); }
+  .ev { padding: 14px 0; border-bottom: 1px solid var(--line-soft); min-width: 0; }
+  .fbody { overflow-x: clip; }
+  .evtop > * { min-width: 0; }
+  .evname { overflow-wrap: anywhere; }
+  .evpri { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+  .typefilter { max-width: 100%; }
+  .evmeta { overflow-wrap: anywhere; }
   .ev:last-of-type { border-bottom: 0; }
   .evtop { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
-  .evdate { font-family: var(--display); font-weight: 800; font-size: 15px; }
+  .evdate { font-family: var(--display); font-weight: 800; font-size: 15px; white-space: nowrap; }
   .evtier { font-family: var(--mono); font-size: 9.5px; font-weight: 700; letter-spacing: .07em;
     text-transform: uppercase; background: #14351f; color: #ffffff; padding: 4px 8px; border-radius: 5px; }
   .evpri { margin-left: auto; flex: 0 0 auto; font-family: var(--mono); font-size: 10.5px;
@@ -2598,7 +2605,6 @@ function viewPathway() {
         <button class="tchip${typeSel === "all" ? " on" : ""}" data-type="all">All</button>
         ${types.map((t) => `<button class="tchip${typeSel === t ? " on" : ""}${typeCounts[t] ? "" : " off"}"
           data-type="${esc(t)}">${esc(t)}${typeCounts[t] ? ` <i>${typeCounts[t]}</i>` : ""}</button>`).join("")}
-      </div>
       </div>
 `;
 
