@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-07T14:57:39Z",
+ "generated": "2026-12-08T05:38:15Z",
  "count": 99,
  "dropped": 18,
  "utr": 1,
@@ -245,23 +245,25 @@
    "ball": "?"
   },
   {
-   "name": "2026 JC East Coburg AATC Junior Community Round Robin #5",
-   "date": "2026-12-21",
-   "url": "https://tournaments.tennis.com.au/sport/tournament?id=68F9E9C9-5591-4126-80EE-B4B892745E2A",
+   "name": "2026 JC Fawkner Tennis Club Classic",
+   "date": "2026-12-20",
+   "url": "https://tournaments.tennis.com.au/sport/tournament?id=8872CB21-D135-49F1-87CA-09228E2663BF",
    "src": "ta",
-   "km": 14,
-   "where": "Coburg",
+   "km": 17,
+   "where": "Fawkner",
    "saw_divisions": true,
    "tabs_read": [
     "Overview",
     "Matches",
     "Players"
    ],
-   "regEnd": "2026-12-17",
-   "opens": "2025-11-01",
-   "divisionCount": 1,
+   "regEnd": "2026-12-15",
+   "opens": "2026-09-20",
+   "divisionCount": 6,
    "ages": [
-    18
+    12,
+    14,
+    16
    ],
    "ball": "green"
   },
@@ -942,14 +944,14 @@
     "Players"
    ],
    "regEnd": "2027-01-28",
-   "opens": "2026-12-01",
+   "opens": "2026-12-14",
    "divisionCount": 20,
    "ages": [
     12,
     14,
     16
    ],
-   "ball": "green"
+   "ball": "?"
   },
   {
    "name": "2027 OC Bendigo Bank Future Aces Open Championships Taylors Lakes",
