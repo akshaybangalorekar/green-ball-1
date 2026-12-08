@@ -189,6 +189,15 @@
   .lneed { font-family: var(--mono); font-size: 9.5px; letter-spacing: .04em; text-transform: uppercase;
     color: var(--brand); margin-top: 2px; }
   .lneed b { font-size: 11px; }
+  .notice { background: rgba(217,114,47,.12); color: #9c4d18; border-radius: 10px; padding: 10px 12px;
+    font-size: 12.5px; line-height: 1.5; margin: 0 0 12px; }
+  .highlight { background: rgba(31,122,72,.10); border: 1px solid rgba(31,122,72,.25); border-radius: 12px;
+    padding: 11px 12px; margin: 0 0 14px; display: grid; gap: 2px; }
+  .highlight b { font-family: var(--mono); font-size: 9.5px; letter-spacing: .06em; text-transform: uppercase;
+    color: #1f7a48; }
+  .highlight span { font-size: 13.5px; color: var(--ink); }
+  .highlight i { font-style: normal; font-family: var(--mono); font-size: 10px; letter-spacing: .04em;
+    text-transform: uppercase; color: var(--ink-dim); }
   .lage { display: inline-block; background: #d9722f; color: #fff; border-radius: 5px; padding: 1px 6px;
     font-size: 9px; font-weight: 700; letter-spacing: .04em; margin-left: 4px; }
   .lgate { font-family: var(--mono); font-size: 8.5px; letter-spacing: .03em; text-transform: uppercase;
@@ -2391,7 +2400,54 @@ function stageIndex(u) {
   return ci;
 }
 
-function ladderCard() {
+const RULES_KEY = "em-gb1-ladderrules";
+function rulesSignature() {
+  return STAGES.map((st) => `${st.id}:${st.at}:${st.age || ""}:${st.need}`).join("|");
+}
+function rulesChanges() {
+  let prev = null;
+  try { prev = JSON.parse(localStorage.getItem(RULES_KEY) || "null"); } catch (e) {}
+  const now = STAGES.map((st) => ({ id: st.id, name: st.name, at: st.at, age: st.age || "", need: st.need }));
+  if (!prev) {
+    try { localStorage.setItem(RULES_KEY, JSON.stringify({ sig: rulesSignature(), at: now, d: todayISO() })); } catch (e) {}
+    return [];
+  }
+  if (prev.sig === rulesSignature()) return [];
+  const changes = [];
+  now.forEach((n) => {
+    const o = (prev.at || []).find((x) => x.id === n.id);
+    if (!o) { changes.push(`${n.name} added`); return; }
+    if (o.at !== n.at) changes.push(`${n.name}: ${o.at == null ? "no UTR" : o.at + " UTR"} → ${n.at == null ? "no UTR" : n.at + " UTR"}`);
+    if (o.age !== n.age) changes.push(`${n.name} age: ${o.age || "none"} → ${n.age || "none"}`);
+    if (o.need !== n.need) changes.push(`${n.name} entry: ${o.need} → ${n.need}`);
+  });
+  (prev.at || []).forEach((o) => { if (!now.find((n) => n.id === o.id)) changes.push(`${o.name} removed`); });
+  try { localStorage.setItem(RULES_KEY, JSON.stringify({ sig: rulesSignature(), at: now, d: todayISO() })); } catch (e) {}
+  return changes;
+}
+
+const STAGE_TIERS = {
+  club: /JDS|\bJC\b/i,
+  ranked: /J125|J250/i,
+  state: /J500|Victorian Junior/i,
+  national: /Australian Junior|National Champion/i,
+  itf: /\bJ(30|60|100)\b/i,
+  itftop: /\bJ(200|300|500)\b|AO Junior/i,
+  college: /college|NCAA/i,
+};
+
+function bestForLevel(events) {
+  const u = MY_UTR != null ? MY_UTR : 0;
+  const ci = stageIndex(u);
+  const st = STAGES[ci];
+  const re = STAGE_TIERS[st.id];
+  const pick = (events || [])
+    .filter((e) => e && !e.dropped && !e.closed && re.test(e.n || "") && e.d >= todayISO())
+    .sort((a, b) => (a.d < b.d ? -1 : 1))[0];
+  return pick ? { stage: st.name, ev: pick } : null;
+}
+
+function ladderCard(events) {
   const u = MY_UTR != null ? MY_UTR : 0;
   const current = stageIndex(u);
 
@@ -2416,6 +2472,19 @@ function ladderCard() {
       <p class="label" style="margin:0">The Ladder</p>
       <button class="infobtn" id="ladderInfo" aria-label="How to read the ladder">i</button>
     </div>
+    ${(() => {
+      const ch = rulesChanges();
+      if (!ch.length) return "";
+      return `<div class="notice">Rules changed since you last looked — ${ch.slice(0, 4).map(esc).join(" · ")}${
+        ch.length > 4 ? ` · and ${ch.length - 4} more` : ""}</div>`;
+    })()}
+    ${(() => {
+      const b = bestForLevel(events);
+      if (!b) return "";
+      return `<div class="highlight"><b>Best for his level — ${esc(b.stage)}</b>
+        <span>${esc(b.ev.n.split("—")[0].trim())}</span>
+        <i>${fmtShort(b.ev.d)} ${fmtDay(b.ev.d)}${b.ev.s ? " · " + esc(b.ev.s) : ""}${b.ev.dr ? " · " + esc(b.ev.dr) : ""}</i></div>`;
+    })()}
     <div class="lcols">
       <div class="ltrack">${main}</div>
       <div class="ltrack side"><p class="lpar">Alongside</p>${side}</div>
@@ -2774,7 +2843,7 @@ function viewPathway() {
         <p class="label" style="margin-top:18px">His record</p>
         ${matchBody}
 `, false)
-    + fold("ladder", "The Ladder", `${MY_UTR != null ? MY_UTR.toFixed(1) : "—"} UTR · club & community`, ladderCard(), false)
+    + fold("ladder", "The Ladder", `${MY_UTR != null ? MY_UTR.toFixed(1) : "—"} UTR · ${esc(STAGES[stageIndex(MY_UTR || 0)].name)}`, ladderCard(up), false)
     + `<p class="plansrc">Drive times are estimates from Carnegie 3163. Confirm every deadline on the tournament page before paying.</p>`;
 }
 function viewSquad() {
