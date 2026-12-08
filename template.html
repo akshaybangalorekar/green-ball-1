@@ -2463,14 +2463,9 @@ function viewPathway() {
     </div>`;
 
   // three picks, chosen from how his UTR record is actually going
-  const pool = ok.filter((e) => !isEntered(e.n));
-  const winRate = t.n ? t.w / t.n : 0;
-  const tierScore = (e) => (e.p === "Target" ? 0 : e.p === "Start here" ? 1 : 2);
-  const firsts = [...pool]
-    .sort((a, b) => tierScore(a) - tierScore(b) || (a.d < b.d ? -1 : a.d > b.d ? 1 : 0))
-    .slice(0, 3);
+  const pool = ok.filter((e) => !isEntered(e.n));      // eligible, upcoming, not registered, not passed
+  const firsts = pool.slice(0, 3);                     // soonest first — you choose the rest
   const moreCount = Math.max(0, pool.length - firsts.length);
-  const pickNote = `Good targets first, soonest to latest — ${t.w} won of ${t.n} so far.`;
 
   const dash = `
     <div class="card journeychart">
@@ -2484,7 +2479,7 @@ function viewPathway() {
         <div class="vnode goal"><span class="vdot"></span>
           <b>${TARGET_UTR.toFixed(1)} · next goal</b>
           <small>${gap > 0 ? `${gap.toFixed(1)} to go` : "reached"} — the events that get him there</small>
-          ${firsts.length ? `<p class="caption" style="margin:2px 0 10px">${esc(pickNote)}</p>` : ""}
+          ${firsts.length ? `<p class="caption" style="margin:2px 0 10px">The next three by date. Pass one and the next takes its place.</p>` : ""}
           ${firsts.length ? firsts.map(evRow).join("") : `<p class="caption">Nothing open right now.</p>`}
           ${moreCount ? `<p class="caption" style="margin-top:10px">+ ${moreCount} more in All events.</p>` : ""}
         </div>
