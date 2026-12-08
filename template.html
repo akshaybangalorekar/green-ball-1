@@ -3495,7 +3495,7 @@ function settingsSheet() {
 
     <p class="ios-head" id="helpSec">Help</p>
     <div class="ios-group">
-      <details class="ios-det"><summary>How events are chosen</summary>
+      ${pathUnlocked() ? `<details class="ios-det"><summary>How this list is built</summary>
         <div class="ios-detbody">
           <p><b>Never shown.</b> Wheelchair, walking tennis, blind, deaf, all abilities, para,
             special olympics, intellectual, police, fire games, veterans and masters events.
@@ -3515,11 +3515,7 @@ function settingsSheet() {
           <p><b>Level.</b> Neither Tennis Australia nor UTR publishes a rating band for most events,
             so the tag says "Level not published" rather than guessing.</p>
         </div>
-      </details>
-      <div class="ios-row"><span class="ios-label">Last sync</span>
-        <span class="ios-value">${window.__eventsStamp ? melTime(window.__eventsStamp) : "—"}</span></div>
-      <div class="ios-row"><span class="ios-label">Next sync</span>
-        <span class="ios-value">${nextSync()}</span></div>
+      </details>` : ""}
     </div>
 
     <details class="ios-det"><summary>More</summary>
