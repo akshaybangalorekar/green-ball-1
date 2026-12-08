@@ -190,6 +190,11 @@
     color: var(--brand); margin-top: 2px; }
   .lneed b { font-size: 11px; }
   .lnode.sub .lneed { color: var(--ink-dim); }
+  .ladder .lcols { display: grid; grid-template-columns: 1.15fr 1fr; gap: 12px; }
+  .ladder .ltrack.side { border-left: 2px dotted var(--line); padding-left: 10px; }
+  .ladder .lpar { margin: 0 0 8px; border-top: 0; padding-top: 0; }
+  .ladder .lnode.sub .lname a { font-size: 12.5px; }
+  .ladder .lneed { font-size: 9px; }
   .ladder .ltrack { position: relative; padding-left: 18px; }
   .ladder .ltrack:before { content: ""; position: absolute; left: 5px; top: 8px; bottom: 8px;
     width: 2px; background: var(--line); }
@@ -199,7 +204,7 @@
   .lnode.done .ldot { background: #1f7a48; border-color: #1f7a48; }
   .lnode.now .ldot { background: var(--surface); border-color: var(--brand);
     box-shadow: 0 0 0 3px rgba(47,111,181,.18); }
-  .lname { font-size: 14.5px; font-weight: 600; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .lname { font-size: 13.5px; font-weight: 600; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
   .lmeta { font-family: var(--mono); font-size: 10px; letter-spacing: .04em; text-transform: uppercase;
     color: var(--ink-dim); margin-top: 2px; }
   .lpar { margin: 16px 0 8px; padding-top: 12px; border-top: 1px solid var(--line-soft);
@@ -2447,13 +2452,33 @@ function historySVG() {
 
 
 const STAGES = [
-  { id: "club",     name: "Club & community", meta: "JC · JDS · club championships", at: null },
-  { id: "ranked",   name: "Ranked junior",    meta: "J125 · J250",                    at: 2.5 },
-  { id: "state",    name: "State level",      meta: "J250 · J500 · Victorian junior titles", at: 4.0 },
-  { id: "national", name: "National level",   meta: "Australian junior championships", at: 6.0 },
-  { id: "itf",      name: "ITF junior",       meta: "J30 · J60 · J100 · age 13–18",   at: 8.0 },
-  { id: "itftop",   name: "ITF top tier",     meta: "J200 · J300 · J500 · AO junior · age 18 and under", at: 10.0 },
-  { id: "college",  name: "College / elite",  meta: "US college recruitment",         at: 11.0 },
+  { id: "club",     name: "Club & community", meta: "JC · JDS",                 need: "starts here",
+    url: "https://tournaments.tennis.com.au/find/tournament", at: null },
+  { id: "ranked",   name: "Ranked junior",    meta: "J125 · J250",              need: "Australian Ranking",
+    url: "https://www.tennis.com.au/compete/rankings", at: 2.5 },
+  { id: "state",    name: "State level",      meta: "J500 · Victorian titles",  need: "Australian Ranking",
+    url: "https://www.tennis.com.au/vic", at: 4.0 },
+  { id: "national", name: "National level",   meta: "Australian junior champs", need: "Australian Ranking",
+    url: "https://www.tennis.com.au/compete/national-championships", at: 6.0 },
+  { id: "itf",      name: "ITF junior",       meta: "J30 · J60 · J100 · 13–18", need: "ITF junior ranking",
+    url: "https://www.itftennis.com/en/itf-tours/world-tennis-tour-juniors/", at: 8.0 },
+  { id: "itftop",   name: "ITF top tier",     meta: "J200–J500 · AO · 18 & under", need: "ITF ranking top 100",
+    url: "https://www.ausopen.com/", at: 10.0 },
+  { id: "college",  name: "College / elite",  meta: "US college",               need: "UTR + academics",
+    url: "https://www.usta.com/en/home/play/college-tennis.html", at: 11.0 },
+];
+
+const SIDE = [
+  { name: "School tennis", meta: "School Sport Victoria", need: "school entry",
+    url: "https://www.ssv.vic.edu.au/" },
+  { name: "Pennant C", meta: "club teams", need: "club nomination",
+    url: "https://trols.org.au/wdta/" },
+  { name: "Pennant B", meta: "club teams", need: "club nomination",
+    url: "https://trols.org.au/wdta/" },
+  { name: "Association Junior Pennant", meta: "Sunday teams", need: "3.0 UTR",
+    url: "https://trols.org.au/wdta/" },
+  { name: "A Grade Pennant", meta: "Sunday teams", need: "5.8 UTR",
+    url: "https://trols.org.au/wdta/" },
 ];
 
 function ladderCard() {
@@ -2461,56 +2486,36 @@ function ladderCard() {
   let current = 0;
   STAGES.forEach((st, i) => { if (st.at != null && u >= st.at) current = i; });
 
-  const rows = STAGES.map((st, i) => {
-    const done = i < current;
-    const here = i === current;
-    const cls = done ? "done" : here ? "now" : "";
-    const pill = here ? `<span class="pill now">you are here</span>` : "";
-    const need = st.at == null ? "starts here"
-      : `<b>${st.at.toFixed(1)}</b> UTR${here && MY_UTR != null
-          ? ` · ${(st.at - MY_UTR).toFixed(1)} to go` : ""}`;
+  const main = STAGES.map((st, i) => {
+    const cls = i < current ? "done" : i === current ? "now" : "";
+    const pill = i === current ? `<span class="pill now">here</span>` : "";
     return `<div class="lnode ${cls}"><span class="ldot"></span>
-      <div class="lname">${esc(st.name)} ${pill}</div>
+      <div class="lname"><a href="${st.url}" target="_blank" rel="noopener">${esc(st.name)}</a> ${pill}</div>
       <div class="lmeta">${esc(st.meta)}</div>
-      <div class="lneed">${need}</div></div>`;
+      <div class="lneed">${esc(st.need)}${i === current && st.at != null && MY_UTR != null
+        ? ` · ${(st.at - MY_UTR).toFixed(1)} to go` : ""}</div></div>`;
   }).join("");
 
-  const pennant = [["Pennant C", "club teams", null], ["Pennant B", "club teams", null],
-                   ["Association Junior Pennant", "Sunday teams", 3.0],
-                   ["A Grade Pennant", "Sunday teams", 5.8]]
-    .map(([n, m, at]) => `<div class="lnode sub"><span class="ldot"></span>
-      <div class="lname">${esc(n)}</div><div class="lmeta">${esc(m)}</div>
-      ${at != null ? `<div class="lneed"><b>${at.toFixed(1)}</b> UTR</div>` : ""}</div>`).join("");
+  const side = SIDE.map((st) => `<div class="lnode sub"><span class="ldot"></span>
+      <div class="lname"><a href="${st.url}" target="_blank" rel="noopener">${esc(st.name)}</a></div>
+      <div class="lmeta">${esc(st.meta)}</div>
+      <div class="lneed">${esc(st.need)}</div></div>`).join("");
 
   return `<div class="card ladder">
     <p class="label">The Ladder</p>
-    <div class="ltrack">${rows}
-    </div>
-    <p class="lpar">Runs alongside — not after</p>
-    <div class="lbranch">
-      <div class="lnode sub"><span class="ldot"></span>
-        <div class="lname">School tennis</div>
-        <div class="lmeta">School Sport Victoria · separate pathway</div></div>
-      <div class="lnode sub"><span class="ldot"></span>
-        <div class="lname">Pennant C</div><div class="lmeta">club teams</div></div>
-      <div class="lnode sub"><span class="ldot"></span>
-        <div class="lname">Pennant B</div><div class="lmeta">club teams</div></div>
-      <div class="lnode sub"><span class="ldot"></span>
-        <div class="lname">Association Junior Pennant</div>
-        <div class="lmeta">Sunday teams</div><div class="lneed"><b>3.0</b> UTR</div></div>
-      <div class="lnode sub"><span class="ldot"></span>
-        <div class="lname">A Grade Pennant</div>
-        <div class="lmeta">Sunday teams</div><div class="lneed"><b>5.8</b> UTR</div></div>
+    <div class="lcols">
+      <div class="ltrack">${main}</div>
+      <div class="ltrack side">
+        <p class="lpar">Alongside</p>${side}
+      </div>
     </div>
     <p class="caption" style="margin:14px 0 0"><b>How to read this.</b> He sits at the stage his current
-      rating has reached — nothing is marked by dates or by entering an event. Each line shows the UTR
-      that stage starts at. Pennant runs alongside, not after.</p>
-    <p class="caption" style="margin:8px 0 0">ITF junior events are for players aged 13 to 18 — eligible
-      until 31 December of the year he turns 18. The AO Junior is 18-and-under and entered on ITF junior
-      ranking, not UTR.</p>
-    <p class="caption" style="margin:8px 0 0">The pennant numbers (3.0, 5.8) are your club's grades.
-      The junior tier numbers are a guide — Tennis Australia enters its J-series by Australian Ranking,
-      which it does not publish as a UTR figure.</p>
+      rating has reached. Left is the main line — each step shows what qualifies you for it. Right runs
+      in parallel from now, not after the line.</p>
+    <p class="caption" style="margin:8px 0 0">ITF junior is 13 to 18 — eligible until 31 December of the
+      year he turns 18. The AO Junior is 18-and-under, entered on ITF ranking. Pennant grades 3.0 and 5.8
+      are your club's. The UTR figures against the J-series are a guide: Tennis Australia enters those
+      by Australian Ranking.</p>
   </div>`;
 }
 function srcChip(e) {
