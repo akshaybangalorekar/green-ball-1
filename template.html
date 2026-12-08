@@ -3548,10 +3548,11 @@ function settingsSheet() {
         <div class="ios-row col"><b>UTR history</b>
           <small>${utrHistory().length} entr${utrHistory().length === 1 ? "y" : "ies"}.
             Undo removes the most recent one and puts his rating back to the value before it.</small>
-          <button class="btn ghost small" id="undoUtr" style="margin-top:8px">Undo last UTR</button></div>
+          <div style="display:flex;justify-content:flex-end;margin-top:8px">
+            <button class="btn ghost small" id="undoUtr">Undo last UTR</button></div></div>
         <div class="ios-row col"><b>Passed events</b>
           <small>${PASSED.length} passed. Reset clears them all — every passed event returns to the list.</small>
-          <div style="display:flex;gap:10px;margin-top:8px;flex-wrap:wrap">
+          <div style="display:flex;gap:10px;margin-top:8px;flex-wrap:wrap;justify-content:flex-end">
             <button class="btn ghost small" id="undoPassSettings">Undo last pass</button>
             <button class="btn ghost small" id="resetPass">Reset all</button>
           </div>
