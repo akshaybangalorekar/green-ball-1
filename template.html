@@ -2465,20 +2465,12 @@ function viewPathway() {
   // three picks, chosen from how his UTR record is actually going
   const pool = ok.filter((e) => !isEntered(e.n));
   const winRate = t.n ? t.w / t.n : 0;
-  const stepUp = winRate >= 0.45;                 // winning more than he loses → reach higher
-  const tierScore = (e) => {
-    const high = /J(125|250|500|1000)/i.test(e.t);
-    const low = /JDS|JC/i.test(e.t);
-    if (stepUp) return high ? 0 : low ? 20 : 10;
-    return low ? 0 : high ? 20 : 10;
-  };
+  const tierScore = (e) => (e.p === "Target" ? 0 : e.p === "Start here" ? 1 : 2);
   const firsts = [...pool]
     .sort((a, b) => tierScore(a) - tierScore(b) || (a.d < b.d ? -1 : a.d > b.d ? 1 : 0))
     .slice(0, 3);
   const moreCount = Math.max(0, pool.length - firsts.length);
-  const pickNote = stepUp
-    ? `Winning ${t.w} of ${t.n} — so these three are the step up.`
-    : `Winning ${t.w} of ${t.n} — so these three build confidence first.`;
+  const pickNote = `Good targets first, soonest to latest — ${t.w} won of ${t.n} so far.`;
 
   const dash = `
     <div class="card journeychart">
