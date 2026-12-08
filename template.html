@@ -286,6 +286,12 @@
     height: 34px; display: inline-flex; align-items: center; }
   .tchip.on { background: var(--brand); color: #fff; border-color: var(--brand); }
   .ios-label em { font-style: normal; font-size: 11.5px; color: var(--ink-dim); font-weight: 400; }
+  .utrrow { gap: 5px; flex-wrap: nowrap; padding-left: 0; padding-right: 0; }
+  .utrrow .ios-label { font-size: 10.5px; min-width: 0; flex: 0 0 auto; letter-spacing: .02em; }
+  .utrval { width: 60px !important; min-width: 0 !important; padding: 6px 2px !important; text-align: center; }
+  .utrdate { width: 114px !important; min-width: 0 !important; font-size: 10px !important; padding: 6px 1px !important; }
+  .utrrow .ios-btn { padding: 6px 7px; font-size: 11px; flex: 0 0 auto; }
+  .ios-btn[disabled] { opacity: .4; }
   .tog { position: relative; width: 46px; height: 28px; flex: 0 0 46px; display: inline-block; }
   .tog input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; z-index: 2; }
   .tog i { position: absolute; inset: 0; background: #d6ddd8; border-radius: 999px; transition: .18s; }
@@ -1651,11 +1657,12 @@ function utrDaily() {
   return out;
 }
 
-const recordUtr = (v) => {
+const recordUtr = (v, when) => {
   try {
-    const h = utrHistory();
-    if (h.length && h[h.length - 1].v === v) return;
-    h.push({ d: todayISO(), v });
+    const d = when || todayISO();
+    const h = utrHistory().filter((x) => x.d !== d);
+    h.push({ d, v });
+    h.sort((a, b) => (a.d < b.d ? -1 : 1));
     localStorage.setItem(HIST_KEY, JSON.stringify(h));
   } catch (e) {}
 };
@@ -3670,17 +3677,17 @@ function settingsSheet() {
         ${homePending() ? `<div class="ios-row col" style="border-top:0;padding-top:0"><small
           style="color:#9c4d18">Distances still measured from the previous postcode — they update at the
           next harvest, ${esc(nextSync())}.</small></div>` : ""}
-        <div class="ios-row"><span class="ios-label">UTR now</span>
-          <input class="ios-input" id="utrInput" type="number" step="0.1" min="0" max="16" inputmode="decimal"
-                 value="${MY_UTR != null ? MY_UTR : ""}" placeholder="—">
-          <label class="tog"><input type="checkbox" data-save="utr"><i></i></label></div>
+        <div class="ios-row utrrow"><span class="ios-label">UTR</span>
+          <input class="ios-input utrval" id="utrInput" type="number" step="0.1" min="0" max="16"
+                 inputmode="decimal" value="${MY_UTR != null ? MY_UTR : ""}" placeholder="—">
+          <input class="ios-input utrdate" id="utrDate" type="date"
+                 value="${(utrHistory().slice(-1)[0] || {}).d || todayISO()}">
+          <button class="ios-btn" id="utrSave" disabled>Save</button>
+          <button class="ios-btn" id="undoUtr">Undo</button></div>
         <div class="ios-row"><span class="ios-label">His age</span>
           <input class="ios-input" id="ageInput" type="number" min="4" max="18" step="1" inputmode="numeric"
                  value="${MY_AGE()}" placeholder="11">
           <label class="tog"><input type="checkbox" data-save="age"><i></i></label></div>
-        <div class="ios-row"><span class="ios-label">UTR history <em>(undo)</em></span>
-          <span class="ios-value">${utrHistory().length}</span>
-          <button class="ios-btn" id="undoUtr">Undo</button></div>
         <div class="ios-row"><span class="ios-label">Passed <em>(undo)</em></span>
           <span class="ios-value">${PASSED.length}</span>
           <button class="ios-btn" id="undoPassSettings">Undo</button>
@@ -3795,13 +3802,6 @@ function bindSheet() {
       setHomeName(""); setHomeSet(new Date().toISOString());
       showToast("Postcode saved — distances update at the next harvest"); return true;
     },
-    utr: () => {
-      const v = parseFloat(($("#utrInput") || {}).value || "");
-      if (isNaN(v) || v < 0 || v > 16) { showToast("Enter a UTR between 0 and 16"); return false; }
-      MY_UTR = Math.round(v * 10) / 10;
-      try { localStorage.setItem(UTR_KEY, String(MY_UTR)); } catch (e) {}
-      recordUtr(MY_UTR); showToast("UTR " + MY_UTR.toFixed(1) + " saved"); return true;
-    },
     age: () => {
       const v = parseInt(($("#ageInput") || {}).value || "", 10);
       if (isNaN(v) || v < 4 || v > 18) { showToast("Enter an age between 4 and 18"); return false; }
@@ -3812,7 +3812,7 @@ function bindSheet() {
   const rms = document.getElementById("roadmapSettings");
   if (rms) rms.addEventListener("toggle", () => { window.__roadmapOpen = rms.open; });
   document.querySelectorAll("[data-save]").forEach((cb) => {
-    const field = { pin: "#pinField", home: "#homeField", utr: "#utrInput", age: "#ageInput" }[cb.dataset.save];
+    const field = { pin: "#pinField", home: "#homeField", age: "#ageInput" }[cb.dataset.save];
     const inp = field ? $(field) : null;
     if (inp) inp.addEventListener("input", () => { cb.checked = true; });
     cb.onchange = () => {
@@ -3840,16 +3840,40 @@ function bindSheet() {
     } catch (e) { showToast("Postcode saved — suburb could not be looked up"); }
     schedulePush(); openSettings(); renderAll();
   };
+  const utrIn = $("#utrInput"), utrDt = $("#utrDate"), utrSv = $("#utrSave");
+  const syncUtrBtn = () => {
+    if (!utrSv) return;
+    const v = parseFloat((utrIn || {}).value || "");
+    const d = (utrDt || {}).value || "";
+    const last = utrHistory().slice(-1)[0] || {};
+    const changed = (!isNaN(v) && v !== MY_UTR) || (d && d !== last.d);
+    utrSv.disabled = !changed;
+  };
+  if (utrIn) utrIn.addEventListener("input", syncUtrBtn);
+  if (utrDt) utrDt.addEventListener("change", syncUtrBtn);
+  if (utrSv) utrSv.onclick = () => {
+    const v = parseFloat((utrIn || {}).value || "");
+    const d = (utrDt || {}).value || todayISO();
+    if (isNaN(v) || v < 0 || v > 16) { showToast("Enter a UTR between 0 and 16"); return; }
+    MY_UTR = Math.round(v * 10) / 10;
+    try { localStorage.setItem(UTR_KEY, String(MY_UTR)); } catch (e) {}
+    recordUtr(MY_UTR, d);
+    schedulePush(); openSettings(); renderAll();
+    showToast("UTR " + MY_UTR.toFixed(1) + " on " + fmtShort(d));
+  };
   const uu = $("#undoUtr");
   if (uu) uu.onclick = () => {
-    const h = utrHistory();
-    if (h.length < 2) { showToast("Only one entry — nothing to undo"); return; }
+    const h = utrHistory().slice().sort((a, b) => (a.d < b.d ? -1 : 1));
+    if (!h.length) { showToast("Nothing to undo"); return; }
     h.pop();
     try { localStorage.setItem(HIST_KEY, JSON.stringify(h)); } catch (e) {}
-    MY_UTR = h[h.length - 1].v;
-    try { localStorage.setItem(UTR_KEY, String(MY_UTR)); } catch (e) {}
+    MY_UTR = h.length ? h[h.length - 1].v : null;
+    try {
+      if (MY_UTR == null) localStorage.removeItem(UTR_KEY);
+      else localStorage.setItem(UTR_KEY, String(MY_UTR));
+    } catch (e) {}
     schedulePush(); openSettings(); renderAll();
-    showToast("UTR back to " + MY_UTR.toFixed(1));
+    showToast(MY_UTR == null ? "UTR cleared" : "Undone — back to " + MY_UTR.toFixed(1));
   };
   const ups = $("#undoPassSettings");
   if (ups) ups.onclick = () => {
