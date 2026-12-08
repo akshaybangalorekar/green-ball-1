@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T03:58:55.810Z",
+ "updated": "2026-12-08T03:59:04.885Z",
  "entered": {
   "2026 OC JC Bulleen Tennis Club Summer Tournament": "2026-12-08"
  },
@@ -23,7 +23,7 @@
   "2026 J125 Dingley Tournament"
  ],
  "hide": {},
- "type": "J125",
+ "type": "all",
  "utr": "1.8",
  "target": "3"
 }
