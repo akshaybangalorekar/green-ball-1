@@ -423,9 +423,20 @@ if prev and prev.get("count", 0) >= 20 and len(events) < prev["count"] * 0.75:
           "Keeping the previous list.")
     raise SystemExit(0)
 
+# what this run changed, so the app can show a diff
+prev_names = {e["name"] for e in (prev.get("events") or [])} if prev else set()
+cur_names = {e["name"] for e in events}
+run_report = {
+    "added": sorted(cur_names - prev_names)[:60],
+    "gone": sorted(prev_names - cur_names)[:60],
+    "filtered": [{"name": e["name"], "reason": e.get("dropped")}
+                 for e in events if e.get("dropped")][:80],
+}
+
 out = {"generated": datetime.datetime.utcnow().isoformat(timespec="seconds") + "Z",
        "count": len(events),
        "dropped": sum(1 for e in events if e.get("dropped")),
+       "run": run_report,
        "utr": sum(1 for e in events if e["src"] == "utr"),
        "ta": sum(1 for e in events if e["src"] == "ta"),
        "events": events}

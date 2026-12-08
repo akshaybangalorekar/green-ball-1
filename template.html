@@ -262,7 +262,7 @@
   .tchip i { font-style: normal; font-size: 9px; opacity: .6; }
   .tchip.off { opacity: .38; }
   .undobar span { font-size: 11.5px; color: var(--ink-dim); }
-  .typefilter { display: flex; gap: 7px; margin: 6px 0 2px; overflow-x: auto; flex-wrap: nowrap;
+  .typefilter { display: flex; gap: 7px; margin: 0; overflow-x: auto; flex-wrap: nowrap; flex: 1 1 auto;
     scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; padding-bottom: 2px; }
   .typefilter::-webkit-scrollbar { display: none; }
   .typefilter { scrollbar-width: none; }
@@ -272,6 +272,11 @@
     text-transform: uppercase; color: var(--ink-dim); padding: 7px 11px; border-radius: 8px;
     height: 34px; display: inline-flex; align-items: center; }
   .tchip.on { background: var(--brand); color: #fff; border-color: var(--brand); }
+  .infobtn { flex: 0 0 auto; width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--line);
+    background: var(--surface-2); color: var(--ink-dim); font-family: var(--display); font-weight: 800;
+    font-size: 13px; line-height: 1; cursor: pointer; display: inline-grid; place-items: center; }
+  .infobody { font-size: 13px; line-height: 1.55; color: var(--ink-dim); }
+  .infobody .tagtable { margin-top: 6px; }
   .calbar { display: flex; align-items: center; gap: 7px; margin: 12px 0 4px; flex-wrap: wrap; }
   .calbtn { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 9px;
     background: var(--brand-wash); color: var(--brand); cursor: pointer; }
@@ -333,6 +338,10 @@
   .ios-det > summary::after { content: " ›"; float: right; color: var(--ink-dim); }
   .ios-det[open] > summary::after { content: " ⌄"; }
   .ios-detbody { padding: 0 16px 14px; }
+  .tagtable td.yes { color: #1f7a48; font-family: var(--mono); font-size: 9.5px; text-transform: uppercase; }
+  .tagtable td.no { color: #a5564b; font-family: var(--mono); font-size: 9.5px; text-transform: uppercase; }
+  .tagtable td i { display: block; font-style: normal; font-size: 10.5px; color: var(--ink-dim);
+    text-transform: none; margin-top: 2px; }
   .ios-detbody p { margin: 0 0 10px; font-size: 13px; line-height: 1.55; color: var(--ink-dim); }
   .ios-detbody b { color: var(--ink); }
   .ios-foot { margin: 18px 6px 0; font-size: 12.5px; line-height: 1.6; color: var(--ink-dim); text-align: center; }
@@ -2256,6 +2265,7 @@ async function loadLive() {
     if (d && Array.isArray(d.events) && d.events.length) {
       LIVE = d.events;
       window.__eventsStamp = d.generated;
+      window.__eventsRun = d.run || null;
       renderAll();
     }
   } catch (e) {}
@@ -2546,10 +2556,8 @@ function viewPathway() {
   const types = LADDER_TYPES;
   const typeCounts = {};
   up.forEach((e) => { typeCounts[e.t] = (typeCounts[e.t] || 0) + 1; });
-  const evKey = `<details class="fold mini">
-    <summary><span class="ftitle">How to read this card</span><span class="fchev">›</span></summary>
-    <div class="fbody">
-      <p class="evkey">Tennis Australia and UTR events, merged and sorted by date — the tag tells you how each one fits.</p>
+  const evKey = `<button class="infobtn" id="infoBtn" aria-label="How to read this card">i</button>`;
+  window.__infoBody = `<p class="evkey">Tennis Australia and UTR events, merged and sorted by date — the tag tells you how each one fits.</p>
       <div class="filters">
         <label class="enrol"><input type="checkbox" data-hide="closed" ${HIDE.closed ? "checked" : ""}>
           <span>Hide entries closed</span></label>
@@ -2573,9 +2581,8 @@ function viewPathway() {
       <p class="evkey"><b>Not eligible</b> — shown with the reason rather than hidden, so nothing goes missing.
         Only wheelchair, walking tennis and other adaptive events are left out entirely.</p>
       <p class="evkey">Green ball counts toward his UTR only when the event is UTR-listed.</p>
-      <p class="evkey">Updated ${stamp} Melbourne time</p>
-    </div>
-  </details>`;
+      <p class="evkey">Updated ${stamp} Melbourne time</p>`;
+
   const freshness = (() => {
     const g = window.__eventsStamp;
     if (!g) return { cls: "bad", text: "No event list loaded — showing nothing until the next sync." };
@@ -2592,7 +2599,12 @@ function viewPathway() {
   const runFailed = live && mins >= 30;
   const pulledAt = (() => { try { return localStorage.getItem("em-gb1-pulled") || ""; } catch (e) { return ""; } })();
   const syncBits = [];
-  if (pulledAt) syncBits.push("Settings synced " + melTime(pulledAt));
+  const RUN = (window.__eventsRun) || null;
+  if (RUN) {
+    const nAdd = (RUN.added || []).length, nFil = (RUN.filtered || []).length;
+    syncBits.push(`${nAdd} new · ${nFil} filtered`);
+  }
+  if (pulledAt) syncBits.push("synced " + melTime(pulledAt));
   if (runFailed) syncBits.push("last harvest did not finish — showing the previous list");
   if (!running && freshness.text) syncBits.push(freshness.text.replace(/^List is /, "list is ").replace(/\.$/, ""));
   const pullLine = syncBits.length
@@ -2618,15 +2630,16 @@ function viewPathway() {
         <input type="date" id="dateJump" value="${PICKED_DAY || ""}">
         <span class="calview">${PICKED_DAY ? fmtShort(PICKED_DAY) : "All dates"}</span>
         <button class="calclear" id="calClear"${PICKED_DAY ? "" : " hidden"}>Clear</button>
-      </div>
-      <div class="typefilter">
-        <button class="tchip${typeSel === "all" ? " on" : ""}" data-type="all">All</button>
-        ${types.map((t) => `<button class="tchip${typeSel === t ? " on" : ""}${typeCounts[t] ? "" : " off"}"
-          data-type="${esc(t)}">${esc(t)}${typeCounts[t] ? ` <i>${typeCounts[t]}</i>` : ""}</button>`).join("")}
+        <div class="typefilter">
+          <button class="tchip${typeSel === "all" ? " on" : ""}" data-type="all">All</button>
+          ${types.map((t) => `<button class="tchip${typeSel === t ? " on" : ""}${typeCounts[t] ? "" : " off"}"
+            data-type="${esc(t)}">${esc(t)}${typeCounts[t] ? ` <i>${typeCounts[t]}</i>` : ""}</button>`).join("")}
+        </div>
+        ${evKey}
       </div>
 `;
 
-  const evBody = calBar + (running ? "" : pullLine) + runChip + evKey + hiddenNote + shown.map((e) => {
+  const evBody = calBar + (running ? "" : pullLine) + runChip + hiddenNote + shown.map((e) => {
     const whyLabel = (r) => {
       if (!r) return null;
       if (/^only \d+U$/.test(r)) return { label: r.replace("only ", "") + " only", cls: "no" };
@@ -3308,6 +3321,14 @@ function bind() {
   };
   const cc = $("#calClear");
   if (cc) cc.onclick = () => { PICKED_DAY = null; paintDay(); };
+  const ib2 = $("#infoBtn");
+  if (ib2) ib2.onclick = () => {
+    openSheet(`<div class="grab"></div>
+      <button class="ovclose" data-close="1" aria-label="Close">×</button>
+      <h3>How to read this card</h3>
+      <div class="infobody">${window.__infoBody || ""}</div>`);
+    bindSheet();
+  };
   document.querySelectorAll("[data-type]").forEach((b) => {
     b.onclick = () => {
       try { localStorage.setItem(TYPE_KEY, b.dataset.type); } catch (e) {}
@@ -3539,6 +3560,25 @@ function settingsSheet() {
             so the tag says "Level not published" rather than guessing.</p>
         </div>
       </details>
+        <details class="ios-det" style="border-top:1px solid var(--line-soft)"><summary>Harvester snapshot</summary>
+          <div class="ios-detbody">
+            ${(() => {
+              const r = window.__eventsRun;
+              const when = window.__eventsStamp ? melTime(window.__eventsStamp) : "—";
+              if (!r) return `<p class="caption" style="margin:0">No run report yet — it appears after the next harvest.</p>`;
+              const rows = [
+                ...(r.added || []).map((n) => `<tr><td class="yes">added</td><td>${esc(n)}</td></tr>`),
+                ...(r.filtered || []).map((f) => `<tr><td class="no">filtered</td><td>${esc(f.name)}
+                  <i>${esc(f.reason || "")}</i></td></tr>`),
+                ...(r.gone || []).map((n) => `<tr><td class="no">gone</td><td>${esc(n)}</td></tr>`),
+              ].join("");
+              return `<p class="caption" style="margin:0 0 8px">Last run ${esc(when)} ·
+                ${(r.added || []).length} added · ${(r.filtered || []).length} filtered ·
+                ${(r.gone || []).length} gone</p>
+                <table class="tagtable"><tbody>${rows || `<tr><td colspan="2">No changes.</td></tr>`}</tbody></table>`;
+            })()}
+          </div>
+        </details>
         <div class="ios-row"><span class="ios-label">Lock now</span>
           <button class="ios-btn" id="lockNow">Lock</button></div>
       </div>
