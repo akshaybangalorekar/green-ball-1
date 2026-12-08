@@ -189,6 +189,8 @@
   .lneed { font-family: var(--mono); font-size: 9.5px; letter-spacing: .04em; text-transform: uppercase;
     color: var(--brand); margin-top: 2px; }
   .lneed b { font-size: 11px; }
+  .lage { display: inline-block; background: #d9722f; color: #fff; border-radius: 5px; padding: 1px 6px;
+    font-size: 9px; font-weight: 700; letter-spacing: .04em; margin-left: 4px; }
   .lgate { font-family: var(--mono); font-size: 8.5px; letter-spacing: .03em; text-transform: uppercase;
     color: var(--ink-dim); margin-top: 1px; }
   .lnode.sub .lneed { color: var(--ink-dim); }
@@ -213,6 +215,8 @@
     font-family: var(--mono); font-size: 9.5px; letter-spacing: .07em; text-transform: uppercase;
     color: var(--ink-dim); }
   .lbranch { margin: 0; padding-left: 14px; border-left: 2px dotted var(--line); }
+  .lbranch .lnode:last-child { margin-bottom: 0; }
+  .ladder .ltrack > .lnode:last-child { margin-bottom: 0; }
   .lnode.sub { margin-bottom: 9px; }
   .lnode.sub .lname { font-size: 13px; font-weight: 500; }
   .lnode.sub .ldot { left: -16px; width: 9px; height: 9px; }
@@ -2336,19 +2340,19 @@ function nextSync() {
 }
 
 const STAGES = [
-  { id: "club",     name: "Club & community", meta: "JC · JDS",                 need: "starts here",
+  { id: "club",     name: "Club & community", meta: "JC · JDS", age: "12U · 14U", need: "starts here",
     url: "https://tournaments.tennis.com.au/find/tournament", at: null },
-  { id: "ranked",   name: "Ranked junior",    meta: "J125 · J250",              need: "Australian Ranking",
+  { id: "ranked",   name: "Ranked junior",    meta: "J125 · J250", age: "12U · 14U", need: "Australian Ranking",
     url: "https://www.tennis.com.au/compete/rankings", at: 2.5 },
-  { id: "state",    name: "State level",      meta: "J500 · Victorian titles",  need: "Australian Ranking",
+  { id: "state",    name: "State level",      meta: "J500 · Victorian titles", age: "12U · 14U · 16U", need: "Australian Ranking",
     url: "https://www.tennis.com.au/vic", at: 4.0 },
-  { id: "national", name: "National level",   meta: "Australian junior champs", need: "Australian Ranking",
+  { id: "national", name: "National level",   meta: "Australian junior champs", age: "12U · 14U · 16U", need: "Australian Ranking",
     url: "https://www.tennis.com.au/compete/national-championships", at: 6.0 },
-  { id: "itf",      name: "ITF junior",       meta: "J30 · J60 · J100 · 13–18", need: "ITF junior ranking",
+  { id: "itf",      name: "ITF junior",       meta: "J30 · J60 · J100", age: "13–18", need: "ITF junior ranking",
     url: "https://www.itftennis.com/en/itf-tours/world-tennis-tour-juniors/", at: 8.0 },
-  { id: "itftop",   name: "ITF top tier",     meta: "J200–J500 · AO · 18 & under", need: "ITF ranking top 100",
+  { id: "itftop",   name: "ITF top tier",     meta: "J200 · J300 · J500 · AO junior", age: "18 & under", need: "ITF ranking top 100",
     url: "https://www.ausopen.com/", at: 10.0 },
-  { id: "college",  name: "College / elite",  meta: "US college",               need: "UTR + academics",
+  { id: "college",  name: "College / elite",  meta: "US college", age: "18+", need: "UTR + academics",
     url: "https://www.usta.com/en/home/play/college-tennis.html", at: 11.0 },
 ];
 
@@ -2376,7 +2380,7 @@ function ladderCard() {
     const pill = i === current ? `<span class="pill now">here</span>` : "";
     return `<div class="lnode ${cls}"><span class="ldot"></span>
       <div class="lname"><a href="${st.url}" target="_blank" rel="noopener">${esc(st.name)}</a> ${pill}</div>
-      <div class="lmeta">${esc(st.meta)}</div>
+      <div class="lmeta">${esc(st.meta)}${st.age ? ` <span class="lage">${esc(st.age)}</span>` : ""}</div>
       <div class="lneed">${st.at != null ? `<b>${st.at.toFixed(1)}</b> UTR` : "starts here"}${
         i === current && st.at != null && MY_UTR != null ? ` · ${(st.at - MY_UTR).toFixed(1)} to go` : ""}</div>
       <div class="lgate">entry: <a href="${st.url}" target="_blank" rel="noopener">${esc(st.need)}</a></div></div>`;
