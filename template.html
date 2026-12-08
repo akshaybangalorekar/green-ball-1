@@ -2257,8 +2257,8 @@ function projectionSVG(t) {
     { key: "conservative",  rate: 1,                   colour: "#9aa8a0", width: 1.4 },
   ];
   const W = 320, H = 150, padL = 26, padB = 18, padT = 8, padR = 8;
-  const months = 24;
-  const vals = scenarios.map((sc) => now + perMatch * sc.rate * 12 * (months / 12));
+  const months = 6;
+  const vals = scenarios.map((sc) => now + perMatch * sc.rate * months);
   const yMax = Math.max(...vals, now + 0.5) + 0.15;
   const yMin = Math.max(0, now - 0.35);
   const x = (m) => padL + (m / months) * (W - padL - padR);
@@ -2266,7 +2266,7 @@ function projectionSVG(t) {
 
   let paths = "";
   scenarios.forEach((sc) => {
-    const end = now + perMatch * sc.rate * 12 * (months / 12);
+    const end = now + perMatch * sc.rate * months;
     paths += `<line x1="${x(0)}" y1="${y(now)}" x2="${x(months)}" y2="${y(end)}"
       stroke="${sc.colour}" stroke-width="${sc.width}" stroke-linecap="round"
       stroke-dasharray="${sc.key === "expected" ? "0" : "5 4"}"/>`;
@@ -2291,10 +2291,12 @@ function projectionSVG(t) {
     ${marks}
     ${paths}
     <text x="${x(0)}" y="${H - 5}" font-size="7.5" fill="var(--ink-dim)" font-family="monospace">now</text>
-    <text x="${x(12)}" y="${H - 5}" text-anchor="middle" font-size="7.5" fill="var(--ink-dim)"
-      font-family="monospace">+1 yr</text>
-    <text x="${x(24)}" y="${H - 5}" text-anchor="end" font-size="7.5" fill="var(--ink-dim)"
-      font-family="monospace">+2 yr</text>
+    <text x="${x(2)}" y="${H - 5}" text-anchor="middle" font-size="7.5" fill="var(--ink-dim)"
+      font-family="monospace">+2m</text>
+    <text x="${x(4)}" y="${H - 5}" text-anchor="middle" font-size="7.5" fill="var(--ink-dim)"
+      font-family="monospace">+4m</text>
+    <text x="${x(6)}" y="${H - 5}" text-anchor="end" font-size="7.5" fill="var(--ink-dim)"
+      font-family="monospace">+6m</text>
   </svg>`;
 }
 
@@ -2325,7 +2327,7 @@ function viewPathway() {
   const enteredUp = ok.filter((e) => isEntered(e.n));
   window.__regMarks = enteredUp.map((e) => ({
     months: Math.max(0, (new Date(e.d) - new Date()) / (1000 * 60 * 60 * 24 * 30.44)),
-  })).filter((m) => m.months <= 24);
+  })).filter((m) => m.months <= 6);
 
   const registeredNode = enteredUp.length
     ? `<div class="vnode reg"><span class="vdot"></span>
@@ -3607,7 +3609,11 @@ applyTheme(localStorage.getItem(THEME_KEY) || "hardcourt");
 renderAll();
 loadLive();
 checkHarvest();
-pullState();
+pullPublic();
+if (syncToken()) checkSync();
+setInterval(() => { if (!document.hidden) pullPublic(); }, 60000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) pullPublic(); });
+window.addEventListener("focus", () => pullPublic());
 if (location.hash) {
   showTab(location.hash.slice(1));
 }
