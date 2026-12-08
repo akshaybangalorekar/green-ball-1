@@ -262,7 +262,7 @@
   .tchip i { font-style: normal; font-size: 9px; opacity: .6; }
   .tchip.off { opacity: .38; }
   .undobar span { font-size: 11.5px; color: var(--ink-dim); }
-  .typefilter { display: flex; gap: 7px; margin: 0; overflow-x: auto; flex-wrap: nowrap; flex: 1 1 auto;
+  .typefilter { display: flex; gap: 6px; margin: 0; overflow-x: auto; flex-wrap: nowrap; flex: 1 1 0; min-width: 0;
     scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; padding-bottom: 2px; }
   .typefilter::-webkit-scrollbar { display: none; }
   .typefilter { scrollbar-width: none; }
@@ -272,18 +272,18 @@
     text-transform: uppercase; color: var(--ink-dim); padding: 7px 11px; border-radius: 8px;
     height: 34px; display: inline-flex; align-items: center; }
   .tchip.on { background: var(--brand); color: #fff; border-color: var(--brand); }
-  .infobtn { flex: 0 0 auto; width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--line);
+  .infobtn { flex: 0 0 auto; width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--line);
     background: var(--surface-2); color: var(--ink-dim); font-family: var(--display); font-weight: 800;
     font-size: 13px; line-height: 1; cursor: pointer; display: inline-grid; place-items: center; }
   .infobody { font-size: 13px; line-height: 1.55; color: var(--ink-dim); }
   .infobody .tagtable { margin-top: 6px; }
-  .calbar { display: flex; align-items: center; gap: 7px; margin: 12px 0 4px; flex-wrap: wrap; }
-  .calbtn { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 9px;
+  .calbar { display: flex; align-items: center; gap: 6px; margin: 12px 0 4px; flex-wrap: nowrap; min-width: 0; }
+  .calbtn { display: inline-grid; place-items: center; width: 30px; height: 30px; flex: 0 0 auto; border-radius: 9px;
     background: var(--brand-wash); color: var(--brand); cursor: pointer; }
-  #dateJump { border: 1px solid var(--line); border-radius: 9px; padding: 7px 9px; font-family: var(--mono);
-    font-size: 12px; color: var(--ink); background: var(--surface-2); }
-  .calview { font-family: var(--mono); font-size: 10px; letter-spacing: .05em; text-transform: uppercase;
-    color: var(--ink-dim); }
+  #dateJump { border: 1px solid var(--line); border-radius: 9px; padding: 7px 6px; font-family: var(--mono);
+    font-size: 11px; color: var(--ink); background: var(--surface-2); width: 118px; flex: 0 0 auto; }
+  .calview { font-family: var(--mono); font-size: 9px; letter-spacing: .04em; text-transform: uppercase;
+    color: var(--ink-dim); white-space: nowrap; flex: 0 0 auto; }
   .calclear { margin-left: auto; appearance: none; border: 0; background: none; color: var(--brand);
     font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: .05em; cursor: pointer; }
   .ev.dayhit { background: rgba(233,245,109,.28); border-radius: 12px; margin: 0 -10px; padding: 10px; }
@@ -2628,7 +2628,7 @@ function viewPathway() {
             <path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg>
         </label>
         <input type="date" id="dateJump" value="${PICKED_DAY || ""}">
-        <span class="calview">${PICKED_DAY ? fmtShort(PICKED_DAY) : "All dates"}</span>
+        <span class="calview">${PICKED_DAY ? fmtShort(PICKED_DAY) : ""}</span>
         <button class="calclear" id="calClear"${PICKED_DAY ? "" : " hidden"}>Clear</button>
         <div class="typefilter">
           <button class="tchip${typeSel === "all" ? " on" : ""}" data-type="all">All</button>
