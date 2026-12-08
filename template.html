@@ -1576,6 +1576,28 @@ function applySnapshot(s) {
   } catch (e) {}
 }
 
+const SEEN_KEY = "em-gb1-seen-entered";
+const seenEntered = () => { try { return new Set(JSON.parse(localStorage.getItem(SEEN_KEY) || "[]")); } catch (e) { return new Set(); } };
+const saveSeen = (set) => { try { localStorage.setItem(SEEN_KEY, JSON.stringify([...set])); } catch (e) {} };
+
+function announceRegistrations(names) {
+  if (!names.length) return;
+  if (!pathUnlocked()) return;            // only devices with the roadmap unlocked
+  names.forEach((n) => {
+    const short = n.split("\u2014")[0].trim().slice(0, 60);
+    try {
+      if (typeof Notification !== "undefined" && Notification.permission === "granted") {
+        new Notification("Registered for " + short, {
+          body: "Added from another device. Open Advantage to see it in the journey.",
+          tag: "reg-" + n,
+        });
+      }
+    } catch (e) {}
+  });
+  showToast(names.length === 1 ? "Registered: " + names[0].split("\u2014")[0].trim().slice(0, 40)
+    : names.length + " new registrations synced");
+}
+
 async function pullPublic() {
   // works without a token: the state file is readable by anyone
   try {
@@ -1585,7 +1607,12 @@ async function pullPublic() {
     const remote = await r.json();
     const localUpdated = localStorage.getItem("em-gb1-updated") || "";
     if ((remote.updated || "") > localUpdated) {
+      const known = seenEntered();
+      const incoming = Object.keys(remote.entered || {});
+      const fresh = incoming.filter((n) => !known.has(n) && !ENTERED[n]);
       applySnapshot(remote);
+      saveSeen(new Set([...known, ...incoming]));
+      announceRegistrations(fresh);
       try { localStorage.setItem("em-gb1-pulled", new Date().toISOString()); } catch (e) {}
       setSyncState("pulled " + melTime(remote.updated));
       renderAll();
@@ -3662,6 +3689,7 @@ applyTheme(localStorage.getItem(THEME_KEY) || "hardcourt");
 renderAll();
 loadLive();
 checkHarvest();
+saveSeen(new Set(Object.keys(ENTERED)));
 pullPublic();
 if (syncToken()) checkSync();
 setInterval(() => { if (!document.hidden) pullPublic(); }, 60000);
