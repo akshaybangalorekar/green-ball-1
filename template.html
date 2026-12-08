@@ -226,14 +226,16 @@
   .undobar { display: flex; align-items: center; gap: 8px; margin: 8px 0 2px; }
   .undobtn { appearance: none; border: 1px solid rgba(107,63,160,.45); background: rgba(107,63,160,.10);
     color: #6b3fa0; font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: .05em;
-    text-transform: uppercase; padding: 6px 10px; border-radius: 7px; cursor: pointer; }
+    text-transform: uppercase; padding: 7px 11px; border-radius: 8px; cursor: pointer;
+    height: 34px; display: inline-flex; align-items: center; }
   .undobar span { font-size: 11.5px; color: var(--ink-dim); }
   .typefilter { display: flex; gap: 6px; flex-wrap: wrap; margin: 4px 0 2px; }
   .tchip { appearance: none; border: 1px solid var(--line); background: transparent; cursor: pointer;
-    font-family: var(--mono); font-size: 10px; letter-spacing: .05em; text-transform: uppercase;
-    color: var(--ink-dim); padding: 5px 9px; border-radius: 7px; }
+    font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: .05em;
+    text-transform: uppercase; color: var(--ink-dim); padding: 7px 11px; border-radius: 8px;
+    height: 34px; display: inline-flex; align-items: center; }
   .tchip.on { background: var(--brand); color: #fff; border-color: var(--brand); }
-  .calbar { display: flex; align-items: center; gap: 8px; margin: 12px 0 4px; }
+  .calbar { display: flex; align-items: center; gap: 7px; margin: 12px 0 4px; flex-wrap: wrap; }
   .calbtn { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 9px;
     background: var(--brand-wash); color: var(--brand); cursor: pointer; }
   #dateJump { border: 1px solid var(--line); border-radius: 9px; padding: 7px 9px; font-family: var(--mono);
@@ -2565,15 +2567,15 @@ function viewPathway() {
         <input type="date" id="dateJump" value="${PICKED_DAY || ""}">
         <span class="calview">${PICKED_DAY ? fmtShort(PICKED_DAY) : "All dates"}</span>
         <button class="calclear" id="calClear"${PICKED_DAY ? "" : " hidden"}>Clear</button>
+      <div class="typefilter">
+        <button class="tchip${typeSel === "all" ? " on" : ""}" data-type="all">All</button>
+        ${types.map((t) => `<button class="tchip${typeSel === t ? " on" : ""}" data-type="${esc(t)}">${esc(t)}</button>`).join("")}
+      </div>
       </div>
       ${PASS_UNDO.length ? `<div class="undobar">
         <button class="undobtn" id="undoPass">Undo pass</button>
         <span>${PASS_UNDO.length} passed · restores ${esc(PASS_UNDO[PASS_UNDO.length - 1].split("\u2014")[0].trim().slice(0, 34))}</span>
       </div>` : ""}
-      <div class="typefilter">
-        <button class="tchip${typeSel === "all" ? " on" : ""}" data-type="all">All</button>
-        ${types.map((t) => `<button class="tchip${typeSel === t ? " on" : ""}" data-type="${esc(t)}">${esc(t)}</button>`).join("")}
-      </div>
 `;
 
   const evBody = calBar + pullLine + runChip + (freshness.text && !running ? `<p class="fresh ${freshness.cls}">${esc(freshness.text)}</p>` : "") + evKey + hiddenNote + shown.map((e) => {
@@ -3474,9 +3476,15 @@ function settingsSheet() {
           <input class="ios-input" id="tgtInput" type="number" step="0.1" min="0" max="16" inputmode="decimal"
                  value="${TARGET_UTR}" placeholder="—">
           <button class="ios-btn" id="tgtSave">Save</button></div>
-        <div class="ios-row"><span class="ios-label">Passed events</span>
-          <span class="ios-value">${PASSED.length}</span>
-          <button class="ios-btn" id="resetPass">Reset</button></div>
+        <div class="ios-row col"><b>Passed events</b>
+          <small>${PASSED.length} passed. Reset clears them all — every passed event returns to the list.</small>
+          <div style="display:flex;gap:10px;margin-top:8px;flex-wrap:wrap">
+            <button class="btn ghost small" id="undoPassSettings">Undo last pass</button>
+            <button class="btn ghost small" id="resetPass">Reset all</button>
+          </div>
+          <small style="margin-top:8px">Undo brings back the most recently passed event, one at a time.
+            It never restores an event that has already happened.</small>
+        </div>
 <details class="ios-det"><summary>How this list is built</summary>
         <div class="ios-detbody">
           <p><b>Never shown.</b> Wheelchair, walking tennis, blind, deaf, all abilities, para,
@@ -3557,6 +3565,23 @@ function bindSheet() {
   const sn = $("#syncNow");
   if (sn) sn.onclick = async () => { await checkSync(); await pullState(); renderAll(); };
 
+  const ups = $("#undoPassSettings");
+  if (ups) ups.onclick = () => {
+    const today = todayISO();
+    let restored = null;
+    while (PASS_UNDO.length) {
+      const name = PASS_UNDO.pop();
+      const ev2 = (liveEvents() || []).find((x) => x.n === name);
+      if (ev2 && ev2.d < today) continue;
+      restored = name; break;
+    }
+    if (restored) {
+      PASSED = PASSED.filter((n) => n !== restored);
+      try { localStorage.setItem(PASS_KEY, JSON.stringify(PASSED)); } catch (e) {}
+      schedulePush(); openSettings(); renderAll();
+      showToast("Restored: " + restored.split("\u2014")[0].trim().slice(0, 40));
+    } else showToast("Nothing to restore — those events have passed");
+  };
   const rp = $("#resetPass");
   if (rp) rp.onclick = () => {
     PASSED = [];
