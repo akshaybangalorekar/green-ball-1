@@ -285,6 +285,14 @@
     text-transform: uppercase; color: var(--ink-dim); padding: 7px 11px; border-radius: 8px;
     height: 34px; display: inline-flex; align-items: center; }
   .tchip.on { background: var(--brand); color: #fff; border-color: var(--brand); }
+  .sw { position: relative; width: 46px; height: 28px; flex: 0 0 auto; display: inline-block; }
+  .sw input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; z-index: 2; }
+  .sw i { position: absolute; inset: 0; background: var(--line); border-radius: 999px; transition: .18s; }
+  .sw i:before { content: ""; position: absolute; width: 22px; height: 22px; left: 3px; top: 3px;
+    background: #fff; border-radius: 50%; transition: .18s; box-shadow: 0 1px 3px rgba(0,0,0,.25); }
+  .sw input:checked + i { background: #d9722f; }
+  .sw input:checked + i:before { transform: translateX(18px); }
+  .ios-row .ios-input { margin-left: auto; }
   .infobtn { flex: 0 0 auto; width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--line);
     background: var(--surface-2); color: var(--ink-dim); font-family: var(--display); font-weight: 800;
     font-size: 13px; line-height: 1; cursor: pointer; display: inline-grid; place-items: center; }
@@ -3629,36 +3637,26 @@ function settingsSheet() {
           <span class="ios-value">${nextSync()}</span></div>
         <div class="ios-row"><span class="ios-label">Code</span>
           <input class="ios-input" id="pinField" type="text" inputmode="numeric" value="${esc(getPin())}">
-          <button class="ios-btn" id="pinSave">Save</button></div>
+          <label class="sw"><input type="checkbox" data-save="pin"><i></i></label></div>
         <div class="ios-row"><span class="ios-label">Home postcode</span>
           <input class="ios-input" id="homeField" type="text" inputmode="numeric"
             value="${esc(getHome())}" placeholder="3163">
-          <button class="ios-btn" id="homeSave">Save</button></div>
-        <div class="ios-row col" style="border-top:0;padding-top:0">
-          <small>${getHomeName() ? "Measuring from " + esc(getHomeName()) + " · " + esc(getHome())
-            : "Enter the postcode — the suburb is looked up and the next harvest measures from there."}</small></div>
+          <label class="sw"><input type="checkbox" data-save="home"><i></i></label></div>
         <div class="ios-row"><span class="ios-label">UTR now</span>
           <input class="ios-input" id="utrInput" type="number" step="0.1" min="0" max="16" inputmode="decimal"
                  value="${MY_UTR != null ? MY_UTR : ""}" placeholder="—">
-          <button class="ios-btn" id="utrSave">Save</button></div>
+          <label class="sw"><input type="checkbox" data-save="utr"><i></i></label></div>
         <div class="ios-row"><span class="ios-label">His age</span>
           <input class="ios-input" id="ageInput" type="number" min="4" max="18" step="1" inputmode="numeric"
                  value="${MY_AGE()}" placeholder="11">
-          <button class="ios-btn" id="ageSave">Save</button></div>
-        <div class="ios-row col"><b>UTR history</b>
-          <small>${utrHistory().length} entr${utrHistory().length === 1 ? "y" : "ies"}.
-            Undo removes the most recent one and puts his rating back to the value before it.</small>
-          <div style="display:flex;justify-content:flex-end;margin-top:8px">
-            <button class="btn ghost small" id="undoUtr">Undo last UTR</button></div></div>
-        <div class="ios-row col"><b>Passed events</b>
-          <small>${PASSED.length} passed. Reset clears them all — every passed event returns to the list.</small>
-          <div style="display:flex;gap:10px;margin-top:8px;flex-wrap:wrap;justify-content:flex-end">
-            <button class="btn ghost small" id="undoPassSettings">Undo last pass</button>
-            <button class="btn ghost small" id="resetPass">Reset all</button>
-          </div>
-          <small style="margin-top:8px">Undo brings back the most recently passed event, one at a time.
-            It never restores an event that has already happened.</small>
-        </div>
+          <label class="sw"><input type="checkbox" data-save="age"><i></i></label></div>
+        <div class="ios-row"><span class="ios-label">UTR history</span>
+          <span class="ios-value">${utrHistory().length}</span>
+          <button class="ios-btn" id="undoUtr">Undo</button></div>
+        <div class="ios-row"><span class="ios-label">Passed events</span>
+          <span class="ios-value">${PASSED.length}</span>
+          <button class="ios-btn" id="undoPassSettings">Undo</button>
+          <button class="ios-btn" id="resetPass">Reset</button></div>
 <details class="ios-det"><summary>How this list is built</summary>
         <div class="ios-detbody">
           <p><b>Never shown.</b> Wheelchair, walking tennis, blind, deaf, all abilities, para,
@@ -3754,13 +3752,47 @@ function bindSheet() {
     await checkSync();
   };
 
-  const pinSave = $("#pinSave");
-  if (pinSave) pinSave.onclick = () => {
-    const v = (($("#pinField") || {}).value || "").trim();
-    if (v.length < 3) { showToast("Use at least three characters"); return; }
-    try { localStorage.setItem(PIN_KEY, v); } catch (e) {}
-    schedulePush(); showToast("Code changed");
+  // a switch turns on when a field changes; sliding it back saves
+  const SAVERS = {
+    pin: () => {
+      const v = (($("#pinField") || {}).value || "").trim();
+      if (v.length < 3) { showToast("Use at least three characters"); return false; }
+      try { localStorage.setItem(PIN_KEY, v); } catch (e) {}
+      showToast("Code saved"); return true;
+    },
+    home: () => {
+      const v = (($("#homeField") || {}).value || "").trim();
+      if (v.length < 3) { showToast("Type a postcode, e.g. 3163"); return false; }
+      try { localStorage.setItem(HOME_KEY, v); } catch (e) {}
+      setHomeName(""); showToast("Postcode saved"); return true;
+    },
+    utr: () => {
+      const v = parseFloat(($("#utrInput") || {}).value || "");
+      if (isNaN(v) || v < 0 || v > 16) { showToast("Enter a UTR between 0 and 16"); return false; }
+      MY_UTR = Math.round(v * 10) / 10;
+      try { localStorage.setItem(UTR_KEY, String(MY_UTR)); } catch (e) {}
+      recordUtr(MY_UTR); showToast("UTR " + MY_UTR.toFixed(1) + " saved"); return true;
+    },
+    age: () => {
+      const v = parseInt(($("#ageInput") || {}).value || "", 10);
+      if (isNaN(v) || v < 4 || v > 18) { showToast("Enter an age between 4 and 18"); return false; }
+      try { localStorage.setItem(AGE_KEY, String(v)); } catch (e) {}
+      showToast("Age set to " + v); return true;
+    },
   };
+  document.querySelectorAll("[data-save]").forEach((cb) => {
+    const field = { pin: "#pinField", home: "#homeField", utr: "#utrInput", age: "#ageInput" }[cb.dataset.save];
+    const inp = field ? $(field) : null;
+    if (inp) inp.addEventListener("input", () => { cb.checked = true; });
+    cb.onchange = () => {
+      if (cb.checked) return;                    // turned on = pending, nothing saved yet
+      const ok = SAVERS[cb.dataset.save] && SAVERS[cb.dataset.save]();
+      if (ok) { schedulePush(); openSettings(); renderAll(); }
+      else { cb.checked = true; }                // keep it on if the value was rejected
+    };
+  });
+  const pinSave = null;
+
   const homeSave = $("#homeSave");
   if (homeSave) homeSave.onclick = async () => {
     const v = (($("#homeField") || {}).value || "").trim();
