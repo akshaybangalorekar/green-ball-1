@@ -2358,6 +2358,8 @@ async function loadLive() {
     const d = await r.json();
     if (d && Array.isArray(d.events) && d.events.length) {
       LIVE = d.events;
+      window.__clubs = Array.isArray(d.clubs) ? d.clubs : [];
+      window.__clubs = Array.isArray(d.clubs) ? d.clubs : [];
       window.__eventsStamp = d.generated;
       window.__eventsRun = d.run || null;
       renderAll();
@@ -3694,7 +3696,9 @@ function settingsSheet() {
           <button class="ios-btn" id="undoPassSettings">Undo</button>
           <button class="ios-btn" id="resetPass">Reset</button></div>
         <div class="ios-row"><span class="ios-label">Home club</span>
-          <span class="ios-value" style="font-size:11px">${getClubs().length ? esc(getClubs().length + " chosen") : "none"}</span>
+          <span class="ios-value" style="font-size:11px">${getClubs().length
+            ? esc(getClubs().map((c) => c.name).join(", ").slice(0, 28) + (getClubs().length > 1 ? " +" : ""))
+            : "none"}</span>
           <button class="ios-btn" id="pickClubs">Choose</button></div>
         <div class="ios-row"><span class="ios-label">Roadmap code</span>
           <input class="ios-input" id="pinField" type="text" inputmode="numeric" value="${esc(getPin())}">
@@ -3799,17 +3803,18 @@ function bindSheet() {
   bindVisitorBadge();
   const pc = $("#pickClubs");
   if (pc) pc.onclick = () => {
-    const venues = [...new Set((liveEvents() || []).map((e) => (e.s || "").trim()).filter(Boolean))].sort();
-    const chosen = new Set(getClubs());
+    const clubs = (window.__clubs || []).slice().sort((a, b) => a.name.localeCompare(b.name));
+    const chosen = new Set(getClubs().map((c) => String(c.id)));
     openSheet(`<div class="grab"></div>
       <button class="ovclose" data-close="1" aria-label="Close">×</button>
       <h3>Home clubs</h3>
-      <p class="caption" style="margin:0 0 10px">Names come from the event list, so they match what the
-        harvester sees. Their events always appear, even when entry is members-only.</p>
+      <p class="caption" style="margin:0 0 10px">These are UTR's own club names. Their events always
+        appear, even when entry is members-only or already closed.</p>
       <input class="pin-input" id="clubSearch" placeholder="Search a club…" style="width:100%;margin-bottom:10px">
       <div class="clublist">
-        ${venues.map((v) => `<label class="clubrow"><input type="checkbox" value="${esc(v)}"
-          ${chosen.has(v) ? "checked" : ""}><span>${esc(v)}</span></label>`).join("") || "<p>No clubs in the current list.</p>"}
+        ${clubs.map((c) => `<label class="clubrow"><input type="checkbox" value="${esc(String(c.id))}"
+          data-name="${esc(c.name)}" ${chosen.has(String(c.id)) ? "checked" : ""}><span>${esc(c.name)}</span></label>`).join("")
+          || "<p>No clubs yet — they appear after the next harvest.</p>"}
       </div>
       <button class="btn" id="clubDone" style="margin-top:14px;width:100%">Done</button>`);
     bindSheet();
@@ -3822,7 +3827,8 @@ function bindSheet() {
     };
     const done = $("#clubDone");
     if (done) done.onclick = () => {
-      const picked = [...document.querySelectorAll(".clubrow input:checked")].map((i) => i.value);
+      const picked = [...document.querySelectorAll(".clubrow input:checked")]
+        .map((i) => ({ id: Number(i.value), name: i.dataset.name || "" }));
       setClubs(picked); schedulePush(); closeSheet(); renderAll(); openSettings();
       showToast(picked.length + " home club" + (picked.length === 1 ? "" : "s") + " saved");
     };

@@ -4,7 +4,8 @@ import pathlib, re, math, datetime, urllib.request, urllib.parse, time
 
 DEFAULT_HOME = (-37.8447, 145.0694)   # Carnegie 3163
 HOME = DEFAULT_HOME
-HOME_CLUBS = []   # chosen in the app; their events always show, whatever the registration state
+HOME_CLUBS = []
+UTR_CLUBS = {}   # chosen in the app; their events always show, whatever the registration state
 
 
 def load_home():
@@ -68,58 +69,55 @@ def find_band(obj):
 
 
 def load_clubs():
-    """The clubs picked in the app — never hardcoded."""
+    """The clubs picked in the app — objects of {id, name}, never hardcoded."""
     global HOME_CLUBS
     try:
         state = json.loads(pathlib.Path("state.json").read_text())
-        HOME_CLUBS = [c.strip().lower() for c in (state.get("clubs") or []) if c and c.strip()]
+        HOME_CLUBS = [c for c in (state.get("clubs") or [])
+                      if isinstance(c, dict) and c.get("id") and c.get("name")]
     except Exception:
         HOME_CLUBS = []
-    print(f"Home clubs: {len(HOME_CLUBS)} {HOME_CLUBS[:4]}")
+    print(f"Home clubs: {[(c['id'], c['name'][:30]) for c in HOME_CLUBS]}")
 
 
-def utr_club_events():
-    """Events at his own club — these are usually members-only, so the open-registration
-    search never returns them."""
+def utr_club_events(clubs):
+    """Events belonging to the clubs chosen in the app. Matched on UTR's club id,
+    so a name difference like 'East Malvern Tennis Club' vs 'Futures Tennis Academy'
+    cannot hide them."""
     out = []
-    url = ("https://api.utrsports.net/v2/search/events?top=100&searchOrigin=searchPage"
-           "&showTennisContent=true&showPickleballContent=false"
-           f"&utrType=verified&utrTeamType=singles"
-           f"&latitude={HOME[0]}&longitude={HOME[1]}&distance=50")
-    data = jget(url)
-    if not data:
-        print("club search: no response")
-        return out
-    hits = data.get("hits", [])
-    print(f"club search: {len(hits)} unfiltered hits")
-    for h in hits[:60]:
-        src = h.get("source") or {}
-        blob = " ".join(str(src.get(k) or "") for k in ("name", "venueName", "clubName", "locationName"))
-        if "malvern" in blob.lower():
-            print("  MALVERN HIT:", blob[:110])
-    if not HOME_CLUBS:
-        return out
-    for h in data.get("hits", []):
-        src = h.get("source") or {}
-        blob = " ".join(str(src.get(k) or "") for k in ("name", "venueName", "clubName", "locationName")).lower()
-        if not any(c in blob for c in HOME_CLUBS):
+    for c in clubs or []:
+        cid, name = c.get("id"), (c.get("name") or "").strip()
+        if not cid or not name:
             continue
-        loc = (src.get("eventLocations") or [{}])[0]
-        lat, lng = loc.get("lat"), loc.get("lng")
-        d = km(HOME, (lat, lng)) if lat is not None and lng is not None else None
-        sch = src.get("eventSchedule") or {}
-        start = (sch.get("eventStartUtc") or "")[:10] or None
-        if not start:
+        q = urllib.parse.urlencode({"top": 20, "searchOrigin": "searchPage",
+                                    "showTennisContent": "true", "showPickleballContent": "false",
+                                    "query": name})
+        data = jget(f"https://api.utrsports.net/v2/search/events?{q}")
+        if not data:
+            print(f"club {name}: no response")
             continue
-        out.append({
-            "name": (src.get("name") or "").strip(),
-            "d": start,
-            "src": "UTR",
-            "t": "CLUB",
-            "club": True,
-            "km": round(d, 1) if d is not None else None,
-            "id": src.get("id"),
-        })
+        hits = data.get("hits", [])
+        kept = 0
+        for h in hits:
+            src = h.get("source") or {}
+            if (src.get("club") or {}).get("id") != cid:
+                continue
+            sch = src.get("eventSchedule") or {}
+            start_d = (sch.get("eventStartUtc") or "")[:10] or None
+            if not start_d:
+                continue
+            loc = (src.get("eventLocations") or [{}])[0]
+            lat, lng = loc.get("lat"), loc.get("lng")
+            d = km(HOME, (lat, lng)) if lat is not None and lng is not None else None
+            out.append({
+                "name": (src.get("name") or "").strip(),
+                "d": start_d, "src": "UTR", "t": "CLUB", "club": True,
+                "clubId": cid, "km": round(d, 1) if d is not None else None,
+                "id": src.get("id"),
+                "note": "Your club",
+            })
+            kept += 1
+        print(f"club {name} (id {cid}): {len(hits)} hits, {kept} kept")
     return out
 
 
@@ -134,6 +132,9 @@ def utr_events():
         return out
     for h in data.get("hits", []):
         src = h.get("source") or {}
+        _c = src.get("club") or {}
+        if _c.get("id") and _c.get("name"):
+            UTR_CLUBS[_c["id"]] = _c["name"]
         loc = (src.get("eventLocations") or [{}])[0]
         lat, lng = loc.get("lat"), loc.get("lng")
         if lat is None or lng is None:
@@ -443,8 +444,8 @@ def dedupe_key(e):
 load_home()
 load_clubs()
 raw_utr = utr_events()
-club_events = utr_club_events()
-print(f"Club events at your clubs: {len(club_events)}")
+club_events = utr_club_events(HOME_CLUBS)
+print(f"Club events at your clubs: {len(club_events)} | clubs seen: {len(UTR_CLUBS)}")
 raw_ta = ta_events()
 pool = []
 for e in raw_utr + raw_ta:
@@ -497,6 +498,10 @@ if prev and prev.get("count", 0) >= 20 and len(events) < prev["count"] * 0.75:
 # what this run changed, so the app can show a diff
 prev_names = {e["name"] for e in (prev.get("events") or [])} if prev else set()
 cur_names = {e["name"] for e in events}
+club_index = dict(UTR_CLUBS)
+for c in HOME_CLUBS:
+    club_index[c["id"]] = c["name"]
+
 run_report = {
     "added": sorted(cur_names - prev_names)[:60],
     "gone": sorted(prev_names - cur_names)[:60],
@@ -508,6 +513,7 @@ out = {"generated": datetime.datetime.utcnow().isoformat(timespec="seconds") + "
        "count": len(events),
        "dropped": sum(1 for e in events if e.get("dropped")),
        "run": run_report,
+       "clubs": [{"id": k, "name": v} for k, v in club_index.items() if v],
        "utr": sum(1 for e in events if e["src"] == "utr"),
        "ta": sum(1 for e in events if e["src"] == "ta"),
        "events": events}
