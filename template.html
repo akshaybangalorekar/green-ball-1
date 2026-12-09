@@ -1748,6 +1748,10 @@ function localSnapshot() {
     homeName: (() => { try { return localStorage.getItem("em-gb1-homename") || null; } catch (e) { return null; } })(),
     homeSet: getHomeSet(),
     clubs: getClubs(),
+    teamName: (() => { try { return localStorage.getItem("em-gb1-team") || null; } catch (e) { return null; } })(),
+    ballColour: (() => { try { return localStorage.getItem("em-gb1-ball") || null; } catch (e) { return null; } })(),
+    dayCode: (() => { try { return localStorage.getItem("em-gb1-daycode") || null; } catch (e) { return null; } })(),
+    sectionCode: (() => { try { return localStorage.getItem("em-gb1-sectioncode") || null; } catch (e) { return null; } })(),
   };
 }
 
@@ -3689,6 +3693,24 @@ function settingsSheet() {
 
     ${pathUnlocked() ? `<details class="ios-det" id="roadmapSettings"${window.__roadmapOpen ? " open" : ""}><summary>Roadmap settings</summary>
       <div class="ios-detbody">
+        <div class="ios-row"><span class="ios-label">Team name</span>
+          <input class="ios-input" id="teamInput" type="text" value="${esc(DATA.meta.team || DATA.meta.section || "")}">
+          <button class="ios-btn" data-savebtn="team" disabled>Save</button></div>
+        <div class="ios-row"><span class="ios-label">Ball</span>
+          <select class="ios-input" id="ballInput" style="width:112px">
+            ${["Green", "Yellow", "Orange", "Red"].map((b) => `<option${(DATA.meta.ball || "Green") === b ? " selected" : ""}>${b}</option>`).join("")}
+          </select>
+          <button class="ios-btn" data-savebtn="ball" disabled>Save</button></div>
+        <div class="ios-row"><span class="ios-label">Competition</span>
+          <select class="ios-input" id="dayInput" style="width:150px">
+            ${((DATA.meta.daytimes) || []).map((o) => `<option value="${esc(o.code)}"${DATA.meta.daytime_code === o.code ? " selected" : ""}>${esc(o.label)}</option>`).join("") || `<option value="">not published yet</option>`}
+          </select>
+          <button class="ios-btn" data-savebtn="day" disabled>Save</button></div>
+        <div class="ios-row"><span class="ios-label">Section</span>
+          <select class="ios-input" id="sectionInput" style="width:150px">
+            ${((DATA.meta.sections) || []).map((o) => `<option value="${esc(o.code)}"${DATA.meta.section_code === o.code ? " selected" : ""}>${esc(o.label)}</option>`).join("") || `<option value="">not published yet</option>`}
+          </select>
+          <button class="ios-btn" data-savebtn="section" disabled>Save</button></div>
         <div class="ios-row"><span class="ios-label">Age</span>
           <input class="ios-input" id="ageInput" type="number" min="4" max="18" step="1" inputmode="numeric"
                  value="${MY_AGE()}" placeholder="11">
@@ -3969,6 +3991,14 @@ function bindSheet() {
       setHomeName(""); setHomeSet(new Date().toISOString());
       showToast("Postcode saved — distances update at the next harvest"); return true;
     },
+    team: () => { try { localStorage.setItem("em-gb1-team", ($("#teamInput").value || "").trim()); } catch (e) {}
+      showToast("Team name saved"); return true; },
+    ball: () => { try { localStorage.setItem("em-gb1-ball", $("#ballInput").value); } catch (e) {}
+      showToast("Ball colour saved"); return true; },
+    day: () => { try { localStorage.setItem("em-gb1-daycode", $("#dayInput").value); } catch (e) {}
+      showToast("Competition saved — takes effect at the next refresh"); return true; },
+    section: () => { try { localStorage.setItem("em-gb1-sectioncode", $("#sectionInput").value); } catch (e) {}
+      showToast("Section saved — takes effect at the next refresh"); return true; },
     age: () => {
       const v = parseInt(($("#ageInput") || {}).value || "", 10);
       if (isNaN(v) || v < 4 || v > 18) { showToast("Enter an age between 4 and 18"); return false; }
@@ -3976,7 +4006,8 @@ function bindSheet() {
       showToast("Age set to " + v); return true;
     },
   };
-  const FIELDS = { pin: "#pinField", home: "#homeField", age: "#ageInput" };
+  const FIELDS = { pin: "#pinField", home: "#homeField", age: "#ageInput",
+    team: "#teamInput", ball: "#ballInput", day: "#dayInput", section: "#sectionInput" };
   Object.keys(FIELDS).forEach((key) => {
     const inp = $(FIELDS[key]);
     const btn = document.querySelector(`[data-savebtn="${key}"]`);

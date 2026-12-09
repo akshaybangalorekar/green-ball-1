@@ -187,7 +187,51 @@ def find_option_code(html, label_contains):
     return None
 
 
+
+# ---------- season settings chosen in the app ----------
+def season_config():
+    """The app can point the scraper at a different competition or section,
+    and rename the team, without touching this file."""
+    try:
+        state = json.loads(pathlib.Path("state.json").read_text())
+    except Exception:
+        state = {}
+    return {
+        "day_code": (state.get("dayCode") or "").strip() or None,
+        "section_code": (state.get("sectionCode") or "").strip() or None,
+        "team": (state.get("teamName") or "").strip() or None,
+        "ball": (state.get("ballColour") or "").strip() or None,
+    }
+
+
+def select_options(page):
+    """Every <option value=..>label</option> on a page, for the app's dropdowns."""
+    return [{"code": v, "label": re.sub(r"\s+", " ", t).strip()}
+            for v, t in re.findall(r'<option value="([^"]*)"[^>]*>([^<]*)</option>', page)
+            if v and v not in ("ALL", "XX")]
+
+
+def archive_season(out):
+    """Keep every finished season, so nothing is lost when TROLS rolls over."""
+    seasons = out.get("seasons") or []
+    current = out.get("meta", {}).get("season")
+    if not seasons and not current:
+        return seasons
+    latest = seasons[-1].get("season") if seasons else None
+    if latest and latest == current:
+        seasons[-1] = {k: out.get(k) for k in ("meta", "ladder", "results", "draw", "finals")} | {"season": current}
+        return seasons
+    if latest and latest != current:
+        print(f"season changed: {latest} -> {current} — archiving {latest}")
+    seasons.append({k: out.get(k) for k in ("meta", "ladder", "results", "draw", "finals")} | {"season": current})
+    return seasons[-6:]
+
+
 def resolve_codes():
+    cfg = season_config()
+    if cfg["day_code"] and cfg["section_code"]:
+        print(f"  · using the app's competition {cfg['day_code']} / section {cfg['section_code']}")
+        return cfg["day_code"], cfg["section_code"]
     daytime = None
     try:
         daytime = find_option_code(fetch(f"{BASE}/ladders.php"), COMPETITION_LABEL)
@@ -855,6 +899,21 @@ def main():
         "match_details": our_matches or old.get("match_details", []),
         "ratings": ratings or old.get("ratings", {}),
     }
+
+    cfg = season_config()
+    if cfg["team"]:
+        out.setdefault("meta", {})["team"] = cfg["team"]
+    if cfg["ball"]:
+        out.setdefault("meta", {})["ball"] = cfg["ball"]
+    try:
+        page = fetch(f"{BASE}/ladders.php?daytime={out.get('meta', {}).get('daytime_code', DAYTIME_FALLBACK)}&style=")
+        out.setdefault("meta", {})["daytimes"] = select_options(page)
+        out["meta"]["sections"] = select_options(fetch(
+            f"{BASE}/ladders.php?daytime={out['meta'].get('daytime_code', DAYTIME_FALLBACK)}"
+            f"&section={out['meta'].get('section_code', SECTION_FALLBACK)}&style="))
+    except Exception as exc:
+        print("  · could not list competitions/sections (%s)" % exc)
+    out["seasons"] = archive_season(out)
 
     lineup = parse_roster()
     if lineup:
