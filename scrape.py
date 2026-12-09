@@ -204,6 +204,14 @@ def season_config():
     }
 
 
+def select_blocks(page):
+    """The page has one select for competitions and one for sections."""
+    out = []
+    for block in page.split("<select")[1:]:
+        out.append(select_options(block))
+    return out
+
+
 def select_options(page):
     """Every <option value=..>label</option> on a page, for the app's dropdowns."""
     return [{"code": v, "label": re.sub(r"\s+", " ", t).strip()}
@@ -907,10 +915,12 @@ def main():
         out.setdefault("meta", {})["ball"] = cfg["ball"]
     try:
         page = fetch(f"{BASE}/ladders.php?daytime={out.get('meta', {}).get('daytime_code', DAYTIME_FALLBACK)}&style=")
-        out.setdefault("meta", {})["daytimes"] = select_options(page)
-        out["meta"]["sections"] = select_options(fetch(
-            f"{BASE}/ladders.php?daytime={out['meta'].get('daytime_code', DAYTIME_FALLBACK)}"
-            f"&section={out['meta'].get('section_code', SECTION_FALLBACK)}&style="))
+        blocks = select_blocks(page)
+        if len(blocks) >= 2:
+            out.setdefault("meta", {})["daytimes"] = blocks[0]
+            out["meta"]["sections"] = blocks[1]
+        elif blocks:
+            out.setdefault("meta", {})["daytimes"] = blocks[0]
     except Exception as exc:
         print("  · could not list competitions/sections (%s)" % exc)
     out["seasons"] = archive_season(out)
