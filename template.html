@@ -289,9 +289,9 @@
   .ios-label { white-space: nowrap; }
   .syncwhen { font-size: 10.5px; white-space: nowrap; margin-left: auto; overflow: hidden; }
   .clublist { max-height: 46vh; overflow-y: auto; }
-  .clubrow { display: flex; gap: 10px; align-items: center; padding: 10px 0;
+  .clubpick { display: flex; gap: 10px; align-items: center; padding: 10px 0;
     border-bottom: 1px solid var(--line-soft); font-size: 13.5px; color: var(--ink); }
-  .clubrow input { width: 18px; height: 18px; accent-color: var(--brand); }
+  .clubpick input { width: 18px; height: 18px; accent-color: var(--brand); }
   .syncrow { display: flex; gap: 6px; align-items: center; margin-top: 8px; }
   .syncrow .pin-input { flex: 1 1 auto; min-width: 0; height: 28px; }
   .ios-detbody .ios-detbody p { font-weight: 400; }
@@ -921,7 +921,10 @@
   .ptable .pmeta { display: block; font-family: var(--mono); font-size: 11px; color: var(--ink-dim); line-height: 1.6; }
   .ptable .rate { width: 62px; text-align: right; font-family: var(--display); font-weight: 800;
     font-size: 19px; padding-top: 14px; font-variant-numeric: tabular-nums; }
-  .ptable .num { width: 54px; text-align: right; font-family: var(--mono); font-size: 13px; padding-top: 17px; white-space: nowrap; }
+  .ptable .num { width: 64px; text-align: right; font-family: var(--mono); font-size: 13px;
+    padding-top: 17px; padding-left: 12px; white-space: nowrap; }
+  .ptable th.num { padding-left: 12px; }
+  .ptable tr.clubrow td.num:last-child, .ptable th:last-child { width: 78px; }
   .ptable th.num { width: 54px; padding-left: 6px; }
   .ptable tr.clubrow .pn.inline { font-size: 15.5px; }
   .ptable tr.clubrow .pl { padding-right: 6px; }
@@ -3846,7 +3849,7 @@ function bindSheet() {
       <input class="pin-input" id="clubAdd" placeholder="Or type a name, e.g. East Malvern"
         style="width:100%;margin-bottom:10px">
       <div class="clublist">
-        ${clubs.map((c) => `<label class="clubrow"><input type="checkbox" value="${esc(String(c.id))}"
+        ${clubs.map((c) => `<label class="clubpick"><input type="checkbox" value="${esc(String(c.id))}"
           data-name="${esc(c.name)}" ${chosen.has(String(c.id)) ? "checked" : ""}><span>${esc(c.name)}</span></label>`).join("")
           || "<p>No clubs yet — they appear after the next harvest.</p>"}
       </div>
@@ -3855,14 +3858,14 @@ function bindSheet() {
     const search = $("#clubSearch");
     if (search) search.oninput = () => {
       const q = search.value.toLowerCase();
-      document.querySelectorAll(".clubrow").forEach((r) => {
+      document.querySelectorAll(".clubpick").forEach((r) => {
         r.style.display = r.textContent.toLowerCase().includes(q) ? "" : "none";
       });
     };
     const done = $("#clubDone");
     if (done) done.onclick = () => {
       const typed = (($("#clubAdd") || {}).value || "").trim();
-      const picked = [...document.querySelectorAll(".clubrow input:checked")]
+      const picked = [...document.querySelectorAll(".clubpick input:checked")]
         .map((i) => ({ id: Number(i.value) || null, name: i.dataset.name || "" }));
       if (typed.length > 2 && !picked.some((c) => c.name.toLowerCase() === typed.toLowerCase())) {
         picked.push({ id: null, name: typed });
