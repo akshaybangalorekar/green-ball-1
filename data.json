@@ -13,124 +13,175 @@
     "source_results": "https://trols.org.au/wdta/results.php?daytime=UA&section=UA037&style=",
     "source_fixture": "https://trols.org.au/wdta/fixture.php?daytime=UA&section=UA037&style=",
     "team_code": "UA284",
-    "checked_utc": "2026-12-09T03:01:06Z"
+    "checked_utc": "2026-12-09T03:44:28Z"
   },
   "ladder": [
     {
       "team": "East Malvern",
-      "pts": 45.0,
-      "pct": 211.25,
+      "pts": 53.0,
+      "pct": 218.09,
       "pos": 1,
-      "played": 5,
-      "won": 5,
+      "played": 6,
+      "won": 6,
       "lost": 0,
-      "sets_for": 27,
+      "sets_for": 33,
       "sets_against": 3,
-      "games_for": 169,
-      "games_against": 80,
+      "games_for": 205,
+      "games_against": 94,
       "drawn": 0,
       "isUs": true
     },
     {
       "team": "Glen Waverley",
-      "pts": 45.0,
+      "pts": 53.0,
       "pct": 200.0,
       "pos": 2,
-      "played": 6,
-      "won": 5,
+      "played": 7,
+      "won": 6,
       "lost": 1,
-      "sets_for": 30,
+      "sets_for": 36,
       "sets_against": 6,
-      "games_for": 198,
-      "games_against": 99,
+      "games_for": 234,
+      "games_against": 117,
       "drawn": 0
     },
     {
       "team": "MCC Glen Iris",
-      "pts": 35.0,
-      "pct": 161.86,
+      "pts": 39.0,
+      "pct": 147.62,
       "pos": 3,
-      "played": 5,
+      "played": 6,
       "won": 3,
-      "lost": 2,
-      "sets_for": 20,
-      "sets_against": 10,
-      "games_for": 157,
-      "games_against": 97,
+      "lost": 3,
+      "sets_for": 23,
+      "sets_against": 13,
+      "games_for": 186,
+      "games_against": 126,
       "drawn": 0
     },
     {
       "team": "Mountain Gate",
-      "pts": 33.0,
-      "pct": 133.64,
+      "pts": 37.0,
+      "pct": 126.62,
       "pos": 4,
-      "played": 5,
+      "played": 6,
       "won": 3,
-      "lost": 2,
-      "sets_for": 19,
-      "sets_against": 11,
-      "games_for": 147,
-      "games_against": 110,
+      "lost": 3,
+      "sets_for": 22,
+      "sets_against": 14,
+      "games_for": 176,
+      "games_against": 139,
       "drawn": 0
     },
     {
       "team": "Rosswood",
-      "pts": 26.0,
-      "pct": 92.31,
+      "pts": 28.0,
+      "pct": 91.25,
       "pos": 5,
-      "played": 5,
+      "played": 6,
       "won": 2,
-      "lost": 3,
-      "sets_for": 14,
-      "sets_against": 16,
-      "games_for": 120,
-      "games_against": 130,
+      "lost": 4,
+      "sets_for": 16,
+      "sets_against": 20,
+      "games_for": 146,
+      "games_against": 160,
+      "drawn": 0
+    },
+    {
+      "team": "Dingley",
+      "pts": 23.0,
+      "pct": 53.01,
+      "pos": 6,
+      "played": 5,
+      "won": 1,
+      "lost": 4,
+      "sets_for": 5,
+      "sets_against": 25,
+      "games_for": 88,
+      "games_against": 166,
       "drawn": 0
     },
     {
       "team": "Mayfield Park",
       "pts": 17.0,
-      "pct": 52.8,
-      "pos": 6,
-      "played": 5,
-      "won": 1,
-      "lost": 4,
-      "sets_for": 7,
-      "sets_against": 23,
-      "games_for": 85,
-      "games_against": 161,
-      "drawn": 0
-    },
-    {
-      "team": "Dingley",
-      "pts": 17.0,
-      "pct": 41.43,
+      "pct": 52.28,
       "pos": 7,
-      "played": 4,
-      "won": 0,
-      "lost": 4,
-      "sets_for": 1,
-      "sets_against": 23,
-      "games_for": 58,
-      "games_against": 140,
+      "played": 6,
+      "won": 1,
+      "lost": 5,
+      "sets_for": 7,
+      "sets_against": 29,
+      "games_for": 103,
+      "games_against": 197,
       "drawn": 0
     },
     {
       "team": "Fountain Gate",
       "pts": 6.0,
-      "pct": 31.18,
+      "pct": 32.52,
       "pos": 8,
-      "played": 5,
+      "played": 6,
       "won": 0,
-      "lost": 5,
+      "lost": 6,
       "sets_for": 2,
-      "sets_against": 28,
-      "games_for": 53,
-      "games_against": 170,
+      "sets_against": 34,
+      "games_for": 67,
+      "games_against": 206,
       "drawn": 0
     }
   ],
   "results": [
+    {
+      "round": 8,
+      "date": "2026-12-06",
+      "washout": false,
+      "matches": [
+        {
+          "matchid": "UA037081",
+          "home": "Mountain Gate",
+          "homePts": 4.0,
+          "homeSets": 3,
+          "homeGames": 29,
+          "away": "MCC Glen Iris",
+          "awayPts": 4.0,
+          "awaySets": 3,
+          "awayGames": 29
+        },
+        {
+          "matchid": "UA037082",
+          "home": "East Malvern",
+          "homePts": 8.0,
+          "homeSets": 6,
+          "homeGames": 36,
+          "away": "Fountain Gate",
+          "awayPts": 0.0,
+          "awaySets": 0,
+          "awayGames": 14
+        },
+        {
+          "matchid": "UA037083",
+          "home": "Rosswood",
+          "homePts": 2.0,
+          "homeSets": 2,
+          "homeGames": 26,
+          "away": "Dingley",
+          "awayPts": 6.0,
+          "awaySets": 4,
+          "awayGames": 30
+        },
+        {
+          "matchid": "UA037084",
+          "home": "Mayfield Park",
+          "homePts": 0.0,
+          "homeSets": 0,
+          "homeGames": 18,
+          "away": "Glen Waverley",
+          "awayPts": 8.0,
+          "awaySets": 6,
+          "awayGames": 36
+        }
+      ]
+    },
     {
       "round": 7,
       "date": "2026-11-29",
@@ -918,15 +969,15 @@
     "Ashley Zhou": {
       "name": "Ashley Zhou",
       "team": "Glen Waverley",
-      "rubbers": 15,
-      "sets_won": 13,
+      "rubbers": 18,
+      "sets_won": 16,
       "sets_lost": 2,
-      "games_won": 85,
-      "games_lost": 46,
-      "singles_won": 4,
-      "singles_played": 5,
-      "doubles_won": 9,
-      "doubles_played": 10,
+      "games_won": 103,
+      "games_lost": 54,
+      "singles_won": 5,
+      "singles_played": 6,
+      "doubles_won": 11,
+      "doubles_played": 12,
       "detail": [
         {
           "round": 1,
@@ -1122,23 +1173,62 @@
               ]
             }
           ]
+        },
+        {
+          "round": 8,
+          "date": "2026-12-06",
+          "opponent_team": "Mayfield Park",
+          "rubbers": [
+            {
+              "type": "singles",
+              "ours": 6,
+              "theirs": 3,
+              "won": true,
+              "partner": null,
+              "opponents": [
+                "Anya Chawla"
+              ]
+            },
+            {
+              "type": "doubles",
+              "ours": 6,
+              "theirs": 4,
+              "won": true,
+              "partner": "Hriyaan Vaid",
+              "opponents": [
+                "Anya Chawla",
+                "Tiffany Soh"
+              ]
+            },
+            {
+              "type": "doubles",
+              "ours": 6,
+              "theirs": 1,
+              "won": true,
+              "partner": "Austin Zhang",
+              "opponents": [
+                "Anya Chawla",
+                "Oliver Herath"
+              ]
+            }
+          ]
         }
       ],
-      "set_pct": 86.7,
-      "game_pct": 64.9
+      "set_pct": 88.9,
+      "game_pct": 65.6
     },
     "Hriyaan Vaid": {
       "name": "Hriyaan Vaid",
       "team": "Glen Waverley",
-      "rubbers": 18,
-      "sets_won": 15,
+      "rubbers": 21,
+      "sets_won": 18,
       "sets_lost": 3,
-      "games_won": 97,
-      "games_lost": 43,
-      "singles_won": 4,
-      "singles_played": 6,
-      "doubles_won": 11,
-      "doubles_played": 12,
+      "games_won": 115,
+      "games_lost": 53,
+      "singles_won": 5,
+      "singles_played": 7,
+      "doubles_won": 13,
+      "doubles_played": 14,
       "detail": [
         {
           "round": 1,
@@ -1373,10 +1463,49 @@
               ]
             }
           ]
+        },
+        {
+          "round": 8,
+          "date": "2026-12-06",
+          "opponent_team": "Mayfield Park",
+          "rubbers": [
+            {
+              "type": "doubles",
+              "ours": 6,
+              "theirs": 4,
+              "won": true,
+              "partner": "Austin Zhang",
+              "opponents": [
+                "Oliver Herath",
+                "Tiffany Soh"
+              ]
+            },
+            {
+              "type": "doubles",
+              "ours": 6,
+              "theirs": 4,
+              "won": true,
+              "partner": "Ashley Zhou",
+              "opponents": [
+                "Anya Chawla",
+                "Tiffany Soh"
+              ]
+            },
+            {
+              "type": "singles",
+              "ours": 6,
+              "theirs": 2,
+              "won": true,
+              "partner": null,
+              "opponents": [
+                "Tiffany Soh"
+              ]
+            }
+          ]
         }
       ],
-      "set_pct": 83.3,
-      "game_pct": 69.3
+      "set_pct": 85.7,
+      "game_pct": 68.5
     },
     "Logan Tran": {
       "name": "Logan Tran",
@@ -1554,15 +1683,15 @@
     "Zoeyy Kwek": {
       "name": "Zoeyy Kwek",
       "team": "Dingley",
-      "rubbers": 6,
-      "sets_won": 0,
-      "sets_lost": 6,
-      "games_won": 15,
-      "games_lost": 36,
-      "singles_won": 0,
-      "singles_played": 2,
+      "rubbers": 9,
+      "sets_won": 1,
+      "sets_lost": 8,
+      "games_won": 27,
+      "games_lost": 51,
+      "singles_won": 1,
+      "singles_played": 3,
       "doubles_won": 0,
-      "doubles_played": 4,
+      "doubles_played": 6,
       "detail": [
         {
           "round": 1,
@@ -1641,10 +1770,49 @@
               ]
             }
           ]
+        },
+        {
+          "round": 8,
+          "date": "2026-12-06",
+          "opponent_team": "Rosswood",
+          "rubbers": [
+            {
+              "type": "singles",
+              "ours": 6,
+              "theirs": 3,
+              "won": true,
+              "partner": null,
+              "opponents": [
+                "Yashvi Patel"
+              ]
+            },
+            {
+              "type": "doubles",
+              "ours": 1,
+              "theirs": 6,
+              "won": false,
+              "partner": "Luca Savage",
+              "opponents": [
+                "Yashvi Patel",
+                "Austin McCallum"
+              ]
+            },
+            {
+              "type": "doubles",
+              "ours": 5,
+              "theirs": 6,
+              "won": false,
+              "partner": "Keira Smith",
+              "opponents": [
+                "Yashvi Patel",
+                "Evan Wu-Liu"
+              ]
+            }
+          ]
         }
       ],
-      "set_pct": 0.0,
-      "game_pct": 29.4
+      "set_pct": 11.1,
+      "game_pct": 34.6
     },
     "Milo Tran": {
       "name": "Milo Tran",
@@ -1783,15 +1951,15 @@
     "Atharv Bangalorekar": {
       "name": "Atharv Bangalorekar",
       "team": "East Malvern",
-      "rubbers": 12,
-      "sets_won": 12,
+      "rubbers": 15,
+      "sets_won": 15,
       "sets_lost": 0,
-      "games_won": 72,
-      "games_lost": 30,
-      "singles_won": 4,
-      "singles_played": 4,
-      "doubles_won": 8,
-      "doubles_played": 8,
+      "games_won": 90,
+      "games_lost": 36,
+      "singles_won": 5,
+      "singles_played": 5,
+      "doubles_won": 10,
+      "doubles_played": 10,
       "detail": [
         {
           "round": 1,
@@ -1948,23 +2116,62 @@
               ]
             }
           ]
+        },
+        {
+          "round": 8,
+          "date": "2026-12-06",
+          "opponent_team": "Fountain Gate",
+          "rubbers": [
+            {
+              "type": "singles",
+              "ours": 6,
+              "theirs": 2,
+              "won": true,
+              "partner": null,
+              "opponents": [
+                "Wenye He"
+              ]
+            },
+            {
+              "type": "doubles",
+              "ours": 6,
+              "theirs": 1,
+              "won": true,
+              "partner": "Alana Philpott",
+              "opponents": [
+                "Wenye He",
+                "Hashane Jayalath"
+              ]
+            },
+            {
+              "type": "doubles",
+              "ours": 6,
+              "theirs": 3,
+              "won": true,
+              "partner": "Liam Kari",
+              "opponents": [
+                "Wenye He",
+                "Adhvi Aswath"
+              ]
+            }
+          ]
         }
       ],
       "set_pct": 100.0,
-      "game_pct": 70.6
+      "game_pct": 71.4
     },
     "Liam Kari": {
       "name": "Liam Kari",
       "team": "East Malvern",
-      "rubbers": 12,
-      "sets_won": 10,
+      "rubbers": 15,
+      "sets_won": 13,
       "sets_lost": 2,
-      "games_won": 64,
-      "games_lost": 40,
-      "singles_won": 3,
-      "singles_played": 4,
-      "doubles_won": 7,
-      "doubles_played": 8,
+      "games_won": 82,
+      "games_lost": 50,
+      "singles_won": 4,
+      "singles_played": 5,
+      "doubles_won": 9,
+      "doubles_played": 10,
       "detail": [
         {
           "round": 1,
@@ -2121,23 +2328,62 @@
               ]
             }
           ]
+        },
+        {
+          "round": 8,
+          "date": "2026-12-06",
+          "opponent_team": "Fountain Gate",
+          "rubbers": [
+            {
+              "type": "doubles",
+              "ours": 6,
+              "theirs": 2,
+              "won": true,
+              "partner": "Alana Philpott",
+              "opponents": [
+                "Adhvi Aswath",
+                "Hashane Jayalath"
+              ]
+            },
+            {
+              "type": "singles",
+              "ours": 6,
+              "theirs": 5,
+              "won": true,
+              "partner": null,
+              "opponents": [
+                "Adhvi Aswath"
+              ]
+            },
+            {
+              "type": "doubles",
+              "ours": 6,
+              "theirs": 3,
+              "won": true,
+              "partner": "Atharv Bangalopekar",
+              "opponents": [
+                "Wenye He",
+                "Adhvi Aswath"
+              ]
+            }
+          ]
         }
       ],
-      "set_pct": 83.3,
-      "game_pct": 61.5
+      "set_pct": 86.7,
+      "game_pct": 62.1
     },
     "Alana Philpott": {
       "name": "Alana Philpott",
       "team": "East Malvern",
-      "rubbers": 12,
-      "sets_won": 10,
+      "rubbers": 15,
+      "sets_won": 13,
       "sets_lost": 2,
-      "games_won": 65,
-      "games_lost": 25,
-      "singles_won": 3,
-      "singles_played": 4,
-      "doubles_won": 7,
-      "doubles_played": 8,
+      "games_won": 83,
+      "games_lost": 29,
+      "singles_won": 4,
+      "singles_played": 5,
+      "doubles_won": 9,
+      "doubles_played": 10,
       "detail": [
         {
           "round": 1,
@@ -2294,23 +2540,62 @@
               ]
             }
           ]
+        },
+        {
+          "round": 8,
+          "date": "2026-12-06",
+          "opponent_team": "Fountain Gate",
+          "rubbers": [
+            {
+              "type": "doubles",
+              "ours": 6,
+              "theirs": 2,
+              "won": true,
+              "partner": "Liam Kari",
+              "opponents": [
+                "Adhvi Aswath",
+                "Hashane Jayalath"
+              ]
+            },
+            {
+              "type": "doubles",
+              "ours": 6,
+              "theirs": 1,
+              "won": true,
+              "partner": "Atharv Bangalopekar",
+              "opponents": [
+                "Wenye He",
+                "Hashane Jayalath"
+              ]
+            },
+            {
+              "type": "singles",
+              "ours": 6,
+              "theirs": 1,
+              "won": true,
+              "partner": null,
+              "opponents": [
+                "Hashane Jayalath"
+              ]
+            }
+          ]
         }
       ],
-      "set_pct": 83.3,
-      "game_pct": 72.2
+      "set_pct": 86.7,
+      "game_pct": 74.1
     },
     "Anya Chawla": {
       "name": "Anya Chawla",
       "team": "Mayfield Park",
-      "rubbers": 9,
+      "rubbers": 12,
       "sets_won": 1,
-      "sets_lost": 8,
-      "games_won": 21,
-      "games_lost": 53,
+      "sets_lost": 11,
+      "games_won": 29,
+      "games_lost": 71,
       "singles_won": 1,
-      "singles_played": 3,
+      "singles_played": 4,
       "doubles_won": 0,
-      "doubles_played": 6,
+      "doubles_played": 8,
       "detail": [
         {
           "round": 1,
@@ -2428,23 +2713,62 @@
               ]
             }
           ]
+        },
+        {
+          "round": 8,
+          "date": "2026-12-06",
+          "opponent_team": "Glen Waverley",
+          "rubbers": [
+            {
+              "type": "singles",
+              "ours": 3,
+              "theirs": 6,
+              "won": false,
+              "partner": null,
+              "opponents": [
+                "Ashley Zhou"
+              ]
+            },
+            {
+              "type": "doubles",
+              "ours": 4,
+              "theirs": 6,
+              "won": false,
+              "partner": "Tiffany Soh",
+              "opponents": [
+                "Ashley Zhou",
+                "Hriyaan Vaid"
+              ]
+            },
+            {
+              "type": "doubles",
+              "ours": 1,
+              "theirs": 6,
+              "won": false,
+              "partner": "Oliver Herath",
+              "opponents": [
+                "Ashley Zhou",
+                "Austin Zhang"
+              ]
+            }
+          ]
         }
       ],
-      "set_pct": 11.1,
-      "game_pct": 28.4
+      "set_pct": 8.3,
+      "game_pct": 29.0
     },
     "Oliver Herath": {
       "name": "Oliver Herath",
       "team": "Mayfield Park",
-      "rubbers": 6,
+      "rubbers": 9,
       "sets_won": 0,
-      "sets_lost": 6,
-      "games_won": 9,
-      "games_lost": 36,
+      "sets_lost": 9,
+      "games_won": 18,
+      "games_lost": 54,
       "singles_won": 0,
-      "singles_played": 2,
+      "singles_played": 3,
       "doubles_won": 0,
-      "doubles_played": 4,
+      "doubles_played": 6,
       "detail": [
         {
           "round": 1,
@@ -2523,10 +2847,49 @@
               ]
             }
           ]
+        },
+        {
+          "round": 8,
+          "date": "2026-12-06",
+          "opponent_team": "Glen Waverley",
+          "rubbers": [
+            {
+              "type": "doubles",
+              "ours": 4,
+              "theirs": 6,
+              "won": false,
+              "partner": "Tiffany Soh",
+              "opponents": [
+                "Austin Zhang",
+                "Hriyaan Vaid"
+              ]
+            },
+            {
+              "type": "singles",
+              "ours": 4,
+              "theirs": 6,
+              "won": false,
+              "partner": null,
+              "opponents": [
+                "Austin Zhang"
+              ]
+            },
+            {
+              "type": "doubles",
+              "ours": 1,
+              "theirs": 6,
+              "won": false,
+              "partner": "Anya Chawla",
+              "opponents": [
+                "Ashley Zhou",
+                "Austin Zhang"
+              ]
+            }
+          ]
         }
       ],
       "set_pct": 0.0,
-      "game_pct": 20.0
+      "game_pct": 25.0
     },
     "Tyler Shamgar": {
       "name": "Tyler Shamgar",
@@ -2743,15 +3106,15 @@
     "Yashvi Patel": {
       "name": "Yashvi Patel",
       "team": "Rosswood",
-      "rubbers": 9,
-      "sets_won": 5,
-      "sets_lost": 4,
-      "games_won": 38,
-      "games_lost": 37,
+      "rubbers": 12,
+      "sets_won": 7,
+      "sets_lost": 5,
+      "games_won": 53,
+      "games_lost": 49,
       "singles_won": 2,
-      "singles_played": 3,
-      "doubles_won": 3,
-      "doubles_played": 6,
+      "singles_played": 4,
+      "doubles_won": 5,
+      "doubles_played": 8,
       "detail": [
         {
           "round": 1,
@@ -2869,23 +3232,62 @@
               ]
             }
           ]
+        },
+        {
+          "round": 8,
+          "date": "2026-12-06",
+          "opponent_team": "Dingley",
+          "rubbers": [
+            {
+              "type": "singles",
+              "ours": 3,
+              "theirs": 6,
+              "won": false,
+              "partner": null,
+              "opponents": [
+                "Zoeyy Kwek"
+              ]
+            },
+            {
+              "type": "doubles",
+              "ours": 6,
+              "theirs": 1,
+              "won": true,
+              "partner": "Austin McCallum",
+              "opponents": [
+                "Zoeyy Kwek",
+                "Luca Savage"
+              ]
+            },
+            {
+              "type": "doubles",
+              "ours": 6,
+              "theirs": 5,
+              "won": true,
+              "partner": "Evan Wu-Liu",
+              "opponents": [
+                "Zoeyy Kwek",
+                "Keira Smith"
+              ]
+            }
+          ]
         }
       ],
-      "set_pct": 55.6,
-      "game_pct": 50.7
+      "set_pct": 58.3,
+      "game_pct": 52.0
     },
     "Austin McCallum": {
       "name": "Austin McCallum",
       "team": "Rosswood",
-      "rubbers": 15,
-      "sets_won": 6,
-      "sets_lost": 9,
-      "games_won": 51,
-      "games_lost": 65,
+      "rubbers": 18,
+      "sets_won": 7,
+      "sets_lost": 11,
+      "games_won": 63,
+      "games_lost": 78,
       "singles_won": 2,
-      "singles_played": 5,
-      "doubles_won": 4,
-      "doubles_played": 10,
+      "singles_played": 6,
+      "doubles_won": 5,
+      "doubles_played": 12,
       "detail": [
         {
           "round": 1,
@@ -3081,23 +3483,62 @@
               ]
             }
           ]
+        },
+        {
+          "round": 8,
+          "date": "2026-12-06",
+          "opponent_team": "Dingley",
+          "rubbers": [
+            {
+              "type": "doubles",
+              "ours": 5,
+              "theirs": 6,
+              "won": false,
+              "partner": "Evan Wu-Liu",
+              "opponents": [
+                "Keira Smith",
+                "Luca Savage"
+              ]
+            },
+            {
+              "type": "doubles",
+              "ours": 6,
+              "theirs": 1,
+              "won": true,
+              "partner": "Yashvi Patel",
+              "opponents": [
+                "Zoeyy Kwek",
+                "Luca Savage"
+              ]
+            },
+            {
+              "type": "singles",
+              "ours": 1,
+              "theirs": 6,
+              "won": false,
+              "partner": null,
+              "opponents": [
+                "Luca Savage"
+              ]
+            }
+          ]
         }
       ],
-      "set_pct": 40.0,
-      "game_pct": 44.0
+      "set_pct": 38.9,
+      "game_pct": 44.7
     },
     "Ryan Ganji": {
       "name": "Ryan Ganji",
       "team": "Mountain Gate",
-      "rubbers": 15,
-      "sets_won": 8,
-      "sets_lost": 7,
-      "games_won": 68,
-      "games_lost": 63,
+      "rubbers": 18,
+      "sets_won": 10,
+      "sets_lost": 8,
+      "games_won": 84,
+      "games_lost": 75,
       "singles_won": 2,
-      "singles_played": 5,
-      "doubles_won": 6,
-      "doubles_played": 10,
+      "singles_played": 6,
+      "doubles_won": 8,
+      "doubles_played": 12,
       "detail": [
         {
           "round": 1,
@@ -3293,23 +3734,62 @@
               ]
             }
           ]
+        },
+        {
+          "round": 8,
+          "date": "2026-12-06",
+          "opponent_team": "MCC Glen Iris",
+          "rubbers": [
+            {
+              "type": "singles",
+              "ours": 4,
+              "theirs": 6,
+              "won": false,
+              "partner": null,
+              "opponents": [
+                "Lucas Yu"
+              ]
+            },
+            {
+              "type": "doubles",
+              "ours": 6,
+              "theirs": 2,
+              "won": true,
+              "partner": "Reyansh Misra",
+              "opponents": [
+                "Lucas Yu",
+                "Ethan Ren"
+              ]
+            },
+            {
+              "type": "doubles",
+              "ours": 6,
+              "theirs": 4,
+              "won": true,
+              "partner": "Matthew Hawkins",
+              "opponents": [
+                "Lucas Yu",
+                "Oscar Tari"
+              ]
+            }
+          ]
         }
       ],
-      "set_pct": 53.3,
-      "game_pct": 51.9
+      "set_pct": 55.6,
+      "game_pct": 52.8
     },
     "Matthew Hawkins": {
       "name": "Matthew Hawkins",
       "team": "Mountain Gate",
-      "rubbers": 15,
-      "sets_won": 9,
-      "sets_lost": 6,
-      "games_won": 73,
-      "games_lost": 57,
+      "rubbers": 18,
+      "sets_won": 11,
+      "sets_lost": 7,
+      "games_won": 88,
+      "games_lost": 72,
       "singles_won": 2,
-      "singles_played": 5,
-      "doubles_won": 7,
-      "doubles_played": 10,
+      "singles_played": 6,
+      "doubles_won": 9,
+      "doubles_played": 12,
       "detail": [
         {
           "round": 1,
@@ -3505,23 +3985,62 @@
               ]
             }
           ]
+        },
+        {
+          "round": 8,
+          "date": "2026-12-06",
+          "opponent_team": "MCC Glen Iris",
+          "rubbers": [
+            {
+              "type": "doubles",
+              "ours": 6,
+              "theirs": 5,
+              "won": true,
+              "partner": "Reyansh Misra",
+              "opponents": [
+                "Oscar Tari",
+                "Ethan Ren"
+              ]
+            },
+            {
+              "type": "singles",
+              "ours": 3,
+              "theirs": 6,
+              "won": false,
+              "partner": null,
+              "opponents": [
+                "Oscar Tari"
+              ]
+            },
+            {
+              "type": "doubles",
+              "ours": 6,
+              "theirs": 4,
+              "won": true,
+              "partner": "Ryan Ganji",
+              "opponents": [
+                "Lucas Yu",
+                "Oscar Tari"
+              ]
+            }
+          ]
         }
       ],
-      "set_pct": 60.0,
-      "game_pct": 56.2
+      "set_pct": 61.1,
+      "game_pct": 55.0
     },
     "Reyansh Misra": {
       "name": "Reyansh Misra",
       "team": "Mountain Gate",
-      "rubbers": 15,
-      "sets_won": 12,
-      "sets_lost": 3,
-      "games_won": 85,
-      "games_lost": 44,
+      "rubbers": 18,
+      "sets_won": 14,
+      "sets_lost": 4,
+      "games_won": 101,
+      "games_lost": 57,
       "singles_won": 5,
-      "singles_played": 5,
-      "doubles_won": 7,
-      "doubles_played": 10,
+      "singles_played": 6,
+      "doubles_won": 9,
+      "doubles_played": 12,
       "detail": [
         {
           "round": 1,
@@ -3717,10 +4236,49 @@
               ]
             }
           ]
+        },
+        {
+          "round": 8,
+          "date": "2026-12-06",
+          "opponent_team": "MCC Glen Iris",
+          "rubbers": [
+            {
+              "type": "doubles",
+              "ours": 6,
+              "theirs": 5,
+              "won": true,
+              "partner": "Matthew Hawkins",
+              "opponents": [
+                "Oscar Tari",
+                "Ethan Ren"
+              ]
+            },
+            {
+              "type": "doubles",
+              "ours": 6,
+              "theirs": 2,
+              "won": true,
+              "partner": "Ryan Ganji",
+              "opponents": [
+                "Lucas Yu",
+                "Ethan Ren"
+              ]
+            },
+            {
+              "type": "singles",
+              "ours": 4,
+              "theirs": 6,
+              "won": false,
+              "partner": null,
+              "opponents": [
+                "Ethan Ren"
+              ]
+            }
+          ]
         }
       ],
-      "set_pct": 80.0,
-      "game_pct": 65.9
+      "set_pct": 77.8,
+      "game_pct": 63.9
     },
     "Darren Librea": {
       "name": "Darren Librea",
@@ -3898,15 +4456,15 @@
     "Lucas Yu": {
       "name": "Lucas Yu",
       "team": "MCC Glen Iris",
-      "rubbers": 15,
-      "sets_won": 11,
-      "sets_lost": 4,
-      "games_won": 82,
-      "games_lost": 47,
-      "singles_won": 4,
-      "singles_played": 5,
+      "rubbers": 18,
+      "sets_won": 12,
+      "sets_lost": 6,
+      "games_won": 94,
+      "games_lost": 63,
+      "singles_won": 5,
+      "singles_played": 6,
       "doubles_won": 7,
-      "doubles_played": 10,
+      "doubles_played": 12,
       "detail": [
         {
           "round": 1,
@@ -4102,23 +4660,62 @@
               ]
             }
           ]
+        },
+        {
+          "round": 8,
+          "date": "2026-12-06",
+          "opponent_team": "Mountain Gate",
+          "rubbers": [
+            {
+              "type": "singles",
+              "ours": 6,
+              "theirs": 4,
+              "won": true,
+              "partner": null,
+              "opponents": [
+                "Ryan Ganji"
+              ]
+            },
+            {
+              "type": "doubles",
+              "ours": 2,
+              "theirs": 6,
+              "won": false,
+              "partner": "Ethan Ren",
+              "opponents": [
+                "Ryan Ganji",
+                "Reyansh Misra"
+              ]
+            },
+            {
+              "type": "doubles",
+              "ours": 4,
+              "theirs": 6,
+              "won": false,
+              "partner": "Oscar Tari",
+              "opponents": [
+                "Ryan Ganji",
+                "Matthew Hawkins"
+              ]
+            }
+          ]
         }
       ],
-      "set_pct": 73.3,
-      "game_pct": 63.6
+      "set_pct": 66.7,
+      "game_pct": 59.9
     },
     "Oscar Tari": {
       "name": "Oscar Tari",
       "team": "MCC Glen Iris",
-      "rubbers": 9,
-      "sets_won": 6,
-      "sets_lost": 3,
-      "games_won": 49,
-      "games_lost": 25,
-      "singles_won": 2,
-      "singles_played": 3,
+      "rubbers": 12,
+      "sets_won": 7,
+      "sets_lost": 5,
+      "games_won": 64,
+      "games_lost": 40,
+      "singles_won": 3,
+      "singles_played": 4,
       "doubles_won": 4,
-      "doubles_played": 6,
+      "doubles_played": 8,
       "detail": [
         {
           "round": 1,
@@ -4236,23 +4833,62 @@
               ]
             }
           ]
+        },
+        {
+          "round": 8,
+          "date": "2026-12-06",
+          "opponent_team": "Mountain Gate",
+          "rubbers": [
+            {
+              "type": "doubles",
+              "ours": 5,
+              "theirs": 6,
+              "won": false,
+              "partner": "Ethan Ren",
+              "opponents": [
+                "Matthew Hawkins",
+                "Reyansh Misra"
+              ]
+            },
+            {
+              "type": "singles",
+              "ours": 6,
+              "theirs": 3,
+              "won": true,
+              "partner": null,
+              "opponents": [
+                "Matthew Hawkins"
+              ]
+            },
+            {
+              "type": "doubles",
+              "ours": 4,
+              "theirs": 6,
+              "won": false,
+              "partner": "Lucas Yu",
+              "opponents": [
+                "Ryan Ganji",
+                "Matthew Hawkins"
+              ]
+            }
+          ]
         }
       ],
-      "set_pct": 66.7,
-      "game_pct": 66.2
+      "set_pct": 58.3,
+      "game_pct": 61.5
     },
     "Wenye He": {
       "name": "Wenye He",
       "team": "Fountain Gate",
-      "rubbers": 6,
+      "rubbers": 9,
       "sets_won": 1,
-      "sets_lost": 5,
-      "games_won": 14,
-      "games_lost": 32,
+      "sets_lost": 8,
+      "games_won": 20,
+      "games_lost": 50,
       "singles_won": 0,
-      "singles_played": 2,
+      "singles_played": 3,
       "doubles_won": 1,
-      "doubles_played": 4,
+      "doubles_played": 6,
       "detail": [
         {
           "round": 1,
@@ -4331,23 +4967,62 @@
               ]
             }
           ]
+        },
+        {
+          "round": 8,
+          "date": "2026-12-06",
+          "opponent_team": "East Malvern",
+          "rubbers": [
+            {
+              "type": "singles",
+              "ours": 2,
+              "theirs": 6,
+              "won": false,
+              "partner": null,
+              "opponents": [
+                "Atharv Bangalopekar"
+              ]
+            },
+            {
+              "type": "doubles",
+              "ours": 1,
+              "theirs": 6,
+              "won": false,
+              "partner": "Hashane Jayalath",
+              "opponents": [
+                "Atharv Bangalopekar",
+                "Alana Philpott"
+              ]
+            },
+            {
+              "type": "doubles",
+              "ours": 3,
+              "theirs": 6,
+              "won": false,
+              "partner": "Adhvi Aswath",
+              "opponents": [
+                "Atharv Bangalopekar",
+                "Liam Kari"
+              ]
+            }
+          ]
         }
       ],
-      "set_pct": 16.7,
-      "game_pct": 30.4
+      "set_pct": 11.1,
+      "game_pct": 28.6
     },
     "Adhvi Aswath": {
       "name": "Adhvi Aswath",
       "team": "Fountain Gate",
-      "rubbers": 15,
+      "rubbers": 18,
       "sets_won": 2,
-      "sets_lost": 13,
-      "games_won": 34,
-      "games_lost": 80,
+      "sets_lost": 16,
+      "games_won": 44,
+      "games_lost": 98,
       "singles_won": 1,
-      "singles_played": 5,
+      "singles_played": 6,
       "doubles_won": 1,
-      "doubles_played": 10,
+      "doubles_played": 12,
       "detail": [
         {
           "round": 1,
@@ -4543,10 +5218,49 @@
               ]
             }
           ]
+        },
+        {
+          "round": 8,
+          "date": "2026-12-06",
+          "opponent_team": "East Malvern",
+          "rubbers": [
+            {
+              "type": "doubles",
+              "ours": 2,
+              "theirs": 6,
+              "won": false,
+              "partner": "Hashane Jayalath",
+              "opponents": [
+                "Liam Kari",
+                "Alana Philpott"
+              ]
+            },
+            {
+              "type": "singles",
+              "ours": 5,
+              "theirs": 6,
+              "won": false,
+              "partner": null,
+              "opponents": [
+                "Liam Kari"
+              ]
+            },
+            {
+              "type": "doubles",
+              "ours": 3,
+              "theirs": 6,
+              "won": false,
+              "partner": "Wenye He",
+              "opponents": [
+                "Atharv Bangalopekar",
+                "Liam Kari"
+              ]
+            }
+          ]
         }
       ],
-      "set_pct": 13.3,
-      "game_pct": 29.8
+      "set_pct": 11.1,
+      "game_pct": 31.0
     },
     "Xavier Borg": {
       "name": "Xavier Borg",
@@ -4780,15 +5494,15 @@
     "Hashane Jayalath": {
       "name": "Hashane Jayalath",
       "team": "Fountain Gate",
-      "rubbers": 12,
+      "rubbers": 15,
       "sets_won": 0,
-      "sets_lost": 12,
-      "games_won": 11,
-      "games_lost": 72,
+      "sets_lost": 15,
+      "games_won": 15,
+      "games_lost": 90,
       "singles_won": 0,
-      "singles_played": 4,
+      "singles_played": 5,
       "doubles_won": 0,
-      "doubles_played": 8,
+      "doubles_played": 10,
       "detail": [
         {
           "round": 2,
@@ -4945,23 +5659,62 @@
               ]
             }
           ]
+        },
+        {
+          "round": 8,
+          "date": "2026-12-06",
+          "opponent_team": "East Malvern",
+          "rubbers": [
+            {
+              "type": "doubles",
+              "ours": 2,
+              "theirs": 6,
+              "won": false,
+              "partner": "Adhvi Aswath",
+              "opponents": [
+                "Liam Kari",
+                "Alana Philpott"
+              ]
+            },
+            {
+              "type": "doubles",
+              "ours": 1,
+              "theirs": 6,
+              "won": false,
+              "partner": "Wenye He",
+              "opponents": [
+                "Atharv Bangalopekar",
+                "Alana Philpott"
+              ]
+            },
+            {
+              "type": "singles",
+              "ours": 1,
+              "theirs": 6,
+              "won": false,
+              "partner": null,
+              "opponents": [
+                "Alana Philpott"
+              ]
+            }
+          ]
         }
       ],
       "set_pct": 0.0,
-      "game_pct": 13.3
+      "game_pct": 14.3
     },
     "Austin Zhang": {
       "name": "Austin Zhang",
       "team": "Glen Waverley",
-      "rubbers": 15,
-      "sets_won": 12,
+      "rubbers": 18,
+      "sets_won": 15,
       "sets_lost": 3,
-      "games_won": 86,
-      "games_lost": 49,
-      "singles_won": 4,
-      "singles_played": 5,
-      "doubles_won": 8,
-      "doubles_played": 10,
+      "games_won": 104,
+      "games_lost": 58,
+      "singles_won": 5,
+      "singles_played": 6,
+      "doubles_won": 10,
+      "doubles_played": 12,
       "detail": [
         {
           "round": 2,
@@ -5157,10 +5910,49 @@
               ]
             }
           ]
+        },
+        {
+          "round": 8,
+          "date": "2026-12-06",
+          "opponent_team": "Mayfield Park",
+          "rubbers": [
+            {
+              "type": "doubles",
+              "ours": 6,
+              "theirs": 4,
+              "won": true,
+              "partner": "Hriyaan Vaid",
+              "opponents": [
+                "Oliver Herath",
+                "Tiffany Soh"
+              ]
+            },
+            {
+              "type": "singles",
+              "ours": 6,
+              "theirs": 4,
+              "won": true,
+              "partner": null,
+              "opponents": [
+                "Oliver Herath"
+              ]
+            },
+            {
+              "type": "doubles",
+              "ours": 6,
+              "theirs": 1,
+              "won": true,
+              "partner": "Ashley Zhou",
+              "opponents": [
+                "Anya Chawla",
+                "Oliver Herath"
+              ]
+            }
+          ]
         }
       ],
-      "set_pct": 80.0,
-      "game_pct": 63.7
+      "set_pct": 83.3,
+      "game_pct": 64.2
     },
     "Lucas You": {
       "name": "Lucas You",
@@ -5299,15 +6091,15 @@
     "Ethan Ren": {
       "name": "Ethan Ren",
       "team": "MCC Glen Iris",
-      "rubbers": 9,
-      "sets_won": 5,
-      "sets_lost": 4,
-      "games_won": 45,
-      "games_lost": 35,
-      "singles_won": 3,
-      "singles_played": 3,
+      "rubbers": 12,
+      "sets_won": 6,
+      "sets_lost": 6,
+      "games_won": 58,
+      "games_lost": 51,
+      "singles_won": 4,
+      "singles_played": 4,
       "doubles_won": 2,
-      "doubles_played": 6,
+      "doubles_played": 8,
       "detail": [
         {
           "round": 2,
@@ -5425,10 +6217,49 @@
               ]
             }
           ]
+        },
+        {
+          "round": 8,
+          "date": "2026-12-06",
+          "opponent_team": "Mountain Gate",
+          "rubbers": [
+            {
+              "type": "doubles",
+              "ours": 5,
+              "theirs": 6,
+              "won": false,
+              "partner": "Oscar Tari",
+              "opponents": [
+                "Matthew Hawkins",
+                "Reyansh Misra"
+              ]
+            },
+            {
+              "type": "doubles",
+              "ours": 2,
+              "theirs": 6,
+              "won": false,
+              "partner": "Lucas Yu",
+              "opponents": [
+                "Ryan Ganji",
+                "Reyansh Misra"
+              ]
+            },
+            {
+              "type": "singles",
+              "ours": 6,
+              "theirs": 4,
+              "won": true,
+              "partner": null,
+              "opponents": [
+                "Reyansh Misra"
+              ]
+            }
+          ]
         }
       ],
-      "set_pct": 55.6,
-      "game_pct": 56.2
+      "set_pct": 50.0,
+      "game_pct": 53.2
     },
     "Filippe Muscatello": {
       "name": "Filippe Muscatello",
@@ -5567,15 +6398,15 @@
     "Tiffany Soh": {
       "name": "Tiffany Soh",
       "team": "Mayfield Park",
-      "rubbers": 9,
+      "rubbers": 12,
       "sets_won": 2,
-      "sets_lost": 7,
-      "games_won": 26,
-      "games_lost": 47,
+      "sets_lost": 10,
+      "games_won": 36,
+      "games_lost": 65,
       "singles_won": 0,
-      "singles_played": 3,
+      "singles_played": 4,
       "doubles_won": 2,
-      "doubles_played": 6,
+      "doubles_played": 8,
       "detail": [
         {
           "round": 2,
@@ -5693,9 +6524,48 @@
               ]
             }
           ]
+        },
+        {
+          "round": 8,
+          "date": "2026-12-06",
+          "opponent_team": "Glen Waverley",
+          "rubbers": [
+            {
+              "type": "doubles",
+              "ours": 4,
+              "theirs": 6,
+              "won": false,
+              "partner": "Oliver Herath",
+              "opponents": [
+                "Austin Zhang",
+                "Hriyaan Vaid"
+              ]
+            },
+            {
+              "type": "doubles",
+              "ours": 4,
+              "theirs": 6,
+              "won": false,
+              "partner": "Anya Chawla",
+              "opponents": [
+                "Ashley Zhou",
+                "Hriyaan Vaid"
+              ]
+            },
+            {
+              "type": "singles",
+              "ours": 2,
+              "theirs": 6,
+              "won": false,
+              "partner": null,
+              "opponents": [
+                "Hriyaan Vaid"
+              ]
+            }
+          ]
         }
       ],
-      "set_pct": 22.2,
+      "set_pct": 16.7,
       "game_pct": 35.6
     },
     "Justin Zhou": {
@@ -5891,15 +6761,15 @@
     "Evan Wu-Liu": {
       "name": "Evan Wu-Liu",
       "team": "Rosswood",
-      "rubbers": 6,
-      "sets_won": 2,
-      "sets_lost": 4,
-      "games_won": 24,
-      "games_lost": 28,
+      "rubbers": 9,
+      "sets_won": 3,
+      "sets_lost": 6,
+      "games_won": 40,
+      "games_lost": 45,
       "singles_won": 1,
-      "singles_played": 2,
-      "doubles_won": 1,
-      "doubles_played": 4,
+      "singles_played": 3,
+      "doubles_won": 2,
+      "doubles_played": 6,
       "detail": [
         {
           "round": 4,
@@ -5978,25 +6848,176 @@
               ]
             }
           ]
+        },
+        {
+          "round": 8,
+          "date": "2026-12-06",
+          "opponent_team": "Dingley",
+          "rubbers": [
+            {
+              "type": "doubles",
+              "ours": 5,
+              "theirs": 6,
+              "won": false,
+              "partner": "Austin McCallum",
+              "opponents": [
+                "Keira Smith",
+                "Luca Savage"
+              ]
+            },
+            {
+              "type": "singles",
+              "ours": 5,
+              "theirs": 6,
+              "won": false,
+              "partner": null,
+              "opponents": [
+                "Keira Smith"
+              ]
+            },
+            {
+              "type": "doubles",
+              "ours": 6,
+              "theirs": 5,
+              "won": true,
+              "partner": "Yashvi Patel",
+              "opponents": [
+                "Zoeyy Kwek",
+                "Keira Smith"
+              ]
+            }
+          ]
         }
       ],
       "set_pct": 33.3,
-      "game_pct": 46.2
+      "game_pct": 47.1
+    },
+    "Keira Smith": {
+      "name": "Keira Smith",
+      "team": "Dingley",
+      "rubbers": 3,
+      "sets_won": 2,
+      "sets_lost": 1,
+      "games_won": 17,
+      "games_lost": 16,
+      "singles_won": 1,
+      "singles_played": 1,
+      "doubles_won": 1,
+      "doubles_played": 2,
+      "detail": [
+        {
+          "round": 8,
+          "date": "2026-12-06",
+          "opponent_team": "Rosswood",
+          "rubbers": [
+            {
+              "type": "doubles",
+              "ours": 6,
+              "theirs": 5,
+              "won": true,
+              "partner": "Luca Savage",
+              "opponents": [
+                "Evan Wu-Liu",
+                "Austin McCallum"
+              ]
+            },
+            {
+              "type": "singles",
+              "ours": 6,
+              "theirs": 5,
+              "won": true,
+              "partner": null,
+              "opponents": [
+                "Evan Wu-Liu"
+              ]
+            },
+            {
+              "type": "doubles",
+              "ours": 5,
+              "theirs": 6,
+              "won": false,
+              "partner": "Zoeyy Kwek",
+              "opponents": [
+                "Yashvi Patel",
+                "Evan Wu-Liu"
+              ]
+            }
+          ]
+        }
+      ],
+      "set_pct": 66.7,
+      "game_pct": 51.5
+    },
+    "Luca Savage": {
+      "name": "Luca Savage",
+      "team": "Dingley",
+      "rubbers": 3,
+      "sets_won": 2,
+      "sets_lost": 1,
+      "games_won": 13,
+      "games_lost": 12,
+      "singles_won": 1,
+      "singles_played": 1,
+      "doubles_won": 1,
+      "doubles_played": 2,
+      "detail": [
+        {
+          "round": 8,
+          "date": "2026-12-06",
+          "opponent_team": "Rosswood",
+          "rubbers": [
+            {
+              "type": "doubles",
+              "ours": 6,
+              "theirs": 5,
+              "won": true,
+              "partner": "Keira Smith",
+              "opponents": [
+                "Evan Wu-Liu",
+                "Austin McCallum"
+              ]
+            },
+            {
+              "type": "doubles",
+              "ours": 1,
+              "theirs": 6,
+              "won": false,
+              "partner": "Zoeyy Kwek",
+              "opponents": [
+                "Yashvi Patel",
+                "Austin McCallum"
+              ]
+            },
+            {
+              "type": "singles",
+              "ours": 6,
+              "theirs": 1,
+              "won": true,
+              "partner": null,
+              "opponents": [
+                "Austin McCallum"
+              ]
+            }
+          ]
+        }
+      ],
+      "set_pct": 66.7,
+      "game_pct": 52.0
     }
   },
   "our_players": {
     "Atharv Bangalorekar": {
       "name": "Atharv Bangalorekar",
       "team": "East Malvern",
-      "rubbers": 12,
-      "sets_won": 12,
+      "rubbers": 15,
+      "sets_won": 15,
       "sets_lost": 0,
-      "games_won": 72,
-      "games_lost": 30,
-      "singles_won": 4,
-      "singles_played": 4,
-      "doubles_won": 8,
-      "doubles_played": 8,
+      "games_won": 90,
+      "games_lost": 36,
+      "singles_won": 5,
+      "singles_played": 5,
+      "doubles_won": 10,
+      "doubles_played": 10,
       "detail": [
         {
           "round": 1,
@@ -6153,10 +7174,49 @@
               ]
             }
           ]
+        },
+        {
+          "round": 8,
+          "date": "2026-12-06",
+          "opponent_team": "Fountain Gate",
+          "rubbers": [
+            {
+              "type": "singles",
+              "ours": 6,
+              "theirs": 2,
+              "won": true,
+              "partner": null,
+              "opponents": [
+                "Wenye He"
+              ]
+            },
+            {
+              "type": "doubles",
+              "ours": 6,
+              "theirs": 1,
+              "won": true,
+              "partner": "Alana Philpott",
+              "opponents": [
+                "Wenye He",
+                "Hashane Jayalath"
+              ]
+            },
+            {
+              "type": "doubles",
+              "ours": 6,
+              "theirs": 3,
+              "won": true,
+              "partner": "Liam Kari",
+              "opponents": [
+                "Wenye He",
+                "Adhvi Aswath"
+              ]
+            }
+          ]
         }
       ],
       "set_pct": 100.0,
-      "game_pct": 70.6
+      "game_pct": 71.4
     },
     "Bodhi Senadipathy": {
       "name": "Bodhi Senadipathy",
@@ -6256,15 +7316,15 @@
     "Liam Kari": {
       "name": "Liam Kari",
       "team": "East Malvern",
-      "rubbers": 12,
-      "sets_won": 10,
+      "rubbers": 15,
+      "sets_won": 13,
       "sets_lost": 2,
-      "games_won": 64,
-      "games_lost": 40,
-      "singles_won": 3,
-      "singles_played": 4,
-      "doubles_won": 7,
-      "doubles_played": 8,
+      "games_won": 82,
+      "games_lost": 50,
+      "singles_won": 4,
+      "singles_played": 5,
+      "doubles_won": 9,
+      "doubles_played": 10,
       "detail": [
         {
           "round": 1,
@@ -6421,23 +7481,62 @@
               ]
             }
           ]
+        },
+        {
+          "round": 8,
+          "date": "2026-12-06",
+          "opponent_team": "Fountain Gate",
+          "rubbers": [
+            {
+              "type": "doubles",
+              "ours": 6,
+              "theirs": 2,
+              "won": true,
+              "partner": "Alana Philpott",
+              "opponents": [
+                "Adhvi Aswath",
+                "Hashane Jayalath"
+              ]
+            },
+            {
+              "type": "singles",
+              "ours": 6,
+              "theirs": 5,
+              "won": true,
+              "partner": null,
+              "opponents": [
+                "Adhvi Aswath"
+              ]
+            },
+            {
+              "type": "doubles",
+              "ours": 6,
+              "theirs": 3,
+              "won": true,
+              "partner": "Atharv Bangalopekar",
+              "opponents": [
+                "Wenye He",
+                "Adhvi Aswath"
+              ]
+            }
+          ]
         }
       ],
-      "set_pct": 83.3,
-      "game_pct": 61.5
+      "set_pct": 86.7,
+      "game_pct": 62.1
     },
     "Alana Philpott": {
       "name": "Alana Philpott",
       "team": "East Malvern",
-      "rubbers": 12,
-      "sets_won": 10,
+      "rubbers": 15,
+      "sets_won": 13,
       "sets_lost": 2,
-      "games_won": 65,
-      "games_lost": 25,
-      "singles_won": 3,
-      "singles_played": 4,
-      "doubles_won": 7,
-      "doubles_played": 8,
+      "games_won": 83,
+      "games_lost": 29,
+      "singles_won": 4,
+      "singles_played": 5,
+      "doubles_won": 9,
+      "doubles_played": 10,
       "detail": [
         {
           "round": 1,
@@ -6594,13 +7693,52 @@
               ]
             }
           ]
+        },
+        {
+          "round": 8,
+          "date": "2026-12-06",
+          "opponent_team": "Fountain Gate",
+          "rubbers": [
+            {
+              "type": "doubles",
+              "ours": 6,
+              "theirs": 2,
+              "won": true,
+              "partner": "Liam Kari",
+              "opponents": [
+                "Adhvi Aswath",
+                "Hashane Jayalath"
+              ]
+            },
+            {
+              "type": "doubles",
+              "ours": 6,
+              "theirs": 1,
+              "won": true,
+              "partner": "Atharv Bangalopekar",
+              "opponents": [
+                "Wenye He",
+                "Hashane Jayalath"
+              ]
+            },
+            {
+              "type": "singles",
+              "ours": 6,
+              "theirs": 1,
+              "won": true,
+              "partner": null,
+              "opponents": [
+                "Hashane Jayalath"
+              ]
+            }
+          ]
         }
       ],
-      "set_pct": 83.3,
-      "game_pct": 72.2
+      "set_pct": 86.7,
+      "game_pct": 74.1
     }
   },
-  "match_count": 20,
+  "match_count": 24,
   "match_details": [
     {
       "home_players": [
@@ -6891,41 +8029,101 @@
       "date": "2026-11-22",
       "home": "Dingley",
       "away": "East Malvern"
+    },
+    {
+      "home_players": [
+        "Atharv Bangalopekar",
+        "Liam Kari",
+        "Alana Philpott"
+      ],
+      "away_players": [
+        "Wenye He",
+        "Adhvi Aswath",
+        "Hashane Jayalath"
+      ],
+      "rubbers": [
+        {
+          "home_label": "2+3",
+          "away_label": "2+3",
+          "home_games": 6,
+          "away_games": 2
+        },
+        {
+          "home_label": "1",
+          "away_label": "1",
+          "home_games": 6,
+          "away_games": 2
+        },
+        {
+          "home_label": "1+3",
+          "away_label": "1+3",
+          "home_games": 6,
+          "away_games": 1
+        },
+        {
+          "home_label": "2",
+          "away_label": "2",
+          "home_games": 6,
+          "away_games": 5
+        },
+        {
+          "home_label": "1+2",
+          "away_label": "1+2",
+          "home_games": 6,
+          "away_games": 3
+        },
+        {
+          "home_label": "3",
+          "away_label": "3",
+          "home_games": 6,
+          "away_games": 1
+        }
+      ],
+      "home_sets": 6,
+      "away_sets": 0,
+      "home_games_total": 36,
+      "away_games_total": 14,
+      "round": 8,
+      "date": "2026-12-06",
+      "home": "East Malvern",
+      "away": "Fountain Gate"
     }
   ],
   "ratings": {
-    "Ashley Zhou": 5.83,
-    "Hriyaan Vaid": 4.99,
-    "Zoeyy Kwek": 4.53,
-    "Milo Tran": 3.81,
-    "Maya Wijenayake": 6.6,
-    "Logan Tran": 5.4,
-    "Liam Kari": 5.44,
-    "Alana Philpott": 5.58,
-    "Oliver Herath": 4.44,
-    "Atharv Bangalopekar": 6.38,
-    "Anya Chawla": 4.78,
-    "Yashvi Patel": 4.15,
-    "Austin McCallum": 4.08,
-    "Matthew Hawkins": 5.37,
-    "Reyansh Misra": 5.95,
-    "Tyler Shamgar": 5.5,
-    "Ryan Ganji": 5.28,
-    "Lucas Yu": 6.06,
-    "Oscar Tari": 5.09,
-    "Adhvi Aswath": 4.9,
-    "Xavier Borg": 2.99,
-    "Darren Librea": 5.14,
-    "Wenye He": 4.25,
+    "Ashley Zhou": 5.76,
+    "Hriyaan Vaid": 4.77,
+    "Zoeyy Kwek": 4.33,
+    "Milo Tran": 3.58,
+    "Maya Wijenayake": 6.65,
+    "Logan Tran": 5.45,
+    "Liam Kari": 5.2,
+    "Alana Philpott": 5.24,
+    "Oliver Herath": 4.55,
+    "Atharv Bangalopekar": 6.2,
+    "Anya Chawla": 4.84,
+    "Yashvi Patel": 4.39,
+    "Austin McCallum": 4.02,
+    "Matthew Hawkins": 5.3,
+    "Reyansh Misra": 5.74,
+    "Tyler Shamgar": 5.48,
+    "Ryan Ganji": 5.44,
+    "Lucas Yu": 5.74,
+    "Oscar Tari": 5.43,
+    "Adhvi Aswath": 4.92,
+    "Xavier Borg": 3.11,
+    "Darren Librea": 5.22,
+    "Wenye He": 4.63,
     "Bodhi Senadipathy": 6.72,
-    "Hashane Jayalath": 1.96,
-    "Austin Zhang": 5.9,
-    "Lucas You": 5.02,
-    "Ethan Ren": 5.61,
-    "Tiffany Soh": 3.62,
-    "Justin Zhou": 3.2,
-    "Filippe Muscatello": 5.13,
-    "Lucas Mescher": 5.49,
-    "Evan Wu-Liu": 5.81
+    "Hashane Jayalath": 2.29,
+    "Austin Zhang": 5.66,
+    "Lucas You": 4.8,
+    "Ethan Ren": 5.45,
+    "Tiffany Soh": 3.86,
+    "Justin Zhou": 3.35,
+    "Filippe Muscatello": 5.18,
+    "Lucas Mescher": 5.83,
+    "Evan Wu-Liu": 5.63,
+    "Keira Smith": 5.66,
+    "Luca Savage": 4.57
   }
 }
