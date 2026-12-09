@@ -1,0 +1,20 @@
+name: Probe UTR
+on:
+  push:
+    paths: [".github/workflows/probe-utr.yml"]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Club endpoints
+        run: |
+          UA="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36"
+          for u in \
+            "https://api.utrsports.net/v2/clubs/965759" \
+            "https://api.utrsports.net/v2/search/clubs?query=East%20Malvern&top=5" \
+            "https://api.utrsports.net/v2/search/locations?query=East%20Malvern&top=5" \
+            "https://api.utrsports.net/v2/search/events?top=5&query=East%20Malvern" ; do
+            echo "=== $u"
+            curl -s -o /tmp/o.json -w "HTTP %{http_code} %{size_download}b\n" -H "Accept: application/json" -H "User-Agent: $UA" "$u"
+            head -c 420 /tmp/o.json; echo
+          done
