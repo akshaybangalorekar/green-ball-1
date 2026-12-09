@@ -1,28 +1,13 @@
 {
- "generated": "2026-12-09T01:07:32Z",
- "count": 103,
- "dropped": 17,
+ "generated": "2026-12-09T02:30:23Z",
+ "count": 102,
+ "dropped": 16,
  "run": {
-  "added": [
-   "2027 GBS125 ALCTA Junior Pathway To Competition Series #1",
-   "2027 JC Transition Tennis Junior Head Series Lara TC #1",
-   "2027 JC Transition Tennis Junior Head Series Lara TC #2",
-   "2027 JC Transition Tennis Junior Head Series Lara TC #3",
-   "2027 O3k J125 GBS500 ALCTA Labour Day Tournament",
-   "2027 O3k JDS ALCTA Mornington Peninsula Annual Easter Open",
-   "2027 O5k J125 Rye Tennis Club 48th Annual Australia Day Tournament",
+  "added": [],
+  "gone": [
    "Melbourne: Singles Flex Leagues Dec 9th - Jan 12th"
   ],
-  "gone": [
-   "2027 JC Gisborne Junior Club Championships #1",
-   "2027 JC Junior Development Tournament 1",
-   "2027 OC Gisborne Open Club Championships"
-  ],
   "filtered": [
-   {
-    "name": "Melbourne: Singles Flex Leagues Dec 9th - Jan 12th",
-    "reason": "no 12U, 14U or 16U division — nothing he can enter"
-   },
    {
     "name": "2026 CBC Vida Altona Green Ball Tournament #4",
     "reason": "only 11U divisions — nothing he can enter"
@@ -89,35 +74,9 @@
    }
   ]
  },
- "utr": 1,
+ "utr": 0,
  "ta": 102,
  "events": [
-  {
-   "name": "Melbourne: Singles Flex Leagues Dec 9th - Jan 12th",
-   "info": {
-    "format": "All matches follow a standard competitive structure designed to test your skills.",
-    "age": "d 16 to 18 may be placed in either Junio",
-    "time": "and location that works best for both of",
-    "standard": "competitive structure designed to test your skills.",
-    "verified": true
-   },
-   "date": "2026-12-09",
-   "url": "https://app.utrsports.net/events/372323",
-   "src": "utr",
-   "km": 12,
-   "where": "Melbourne",
-   "utrMin": null,
-   "utrMax": null,
-   "regEnd": "2026-12-09",
-   "saw_divisions": true,
-   "tabs_read": [
-    "Players",
-    "Events"
-   ],
-   "ages": [],
-   "ball": "?",
-   "dropped": "no 12U, 14U or 16U division — nothing he can enter"
-  },
   {
    "name": "2026 Kooyong Lawn TC December Junior Member Tournament",
    "date": "2026-12-10",
@@ -271,12 +230,22 @@
    "src": "ta",
    "km": 34,
    "where": "Craigieburn",
-   "saw_divisions": false,
+   "saw_divisions": true,
    "tabs_read": [
+    "Overview",
+    "Matches",
     "Players"
    ],
-   "ages": [],
-   "ball": "?"
+   "regEnd": "2026-12-09",
+   "opens": "2026-09-01",
+   "divisionCount": 14,
+   "ages": [
+    10,
+    12,
+    14,
+    16
+   ],
+   "ball": "green"
   },
   {
    "name": "2026 JC Vida Altona Yellow Ball Tournament #4",
@@ -1072,11 +1041,13 @@
    ],
    "regEnd": "2027-01-28",
    "opens": "2026-12-14",
-   "divisionCount": 20,
+   "divisionCount": 54,
    "ages": [
-    12,
+    11,
+    13,
     14,
-    16
+    15,
+    20
    ],
    "ball": "?"
   },
