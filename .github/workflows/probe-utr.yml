@@ -1,0 +1,22 @@
+name: Probe UTR
+on:
+  push:
+    paths: [".github/workflows/probe-utr.yml"]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Locations on the club event
+        run: |
+          UA="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36"
+          curl -s -H "User-Agent: $UA" -H "Accept: application/json" \
+            "https://api.utrsports.net/v2/tms/events/408075" -o /tmp/e.json
+          python3 - <<'PY'
+import json
+d = json.load(open("/tmp/e.json"))
+print("keys:", [k for k in d.keys() if "loc" in k.lower() or "venue" in k.lower() or "club" in k.lower()])
+print("eventLocations:", json.dumps(d.get("eventLocations"), indent=1)[:900])
+for k in ("venue", "location", "club"):
+    if d.get(k): print(k, ":", json.dumps(d[k])[:400])
+print("divisions:", len(d.get("divisions") or []))
+PY
