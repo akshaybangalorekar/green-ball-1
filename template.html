@@ -3844,9 +3844,10 @@ function bindSheet() {
       <button class="ovclose" data-close="1" aria-label="Close">×</button>
       <h3>Home clubs</h3>
       <p class="caption" style="margin:0 0 10px">Tick any club, or type a name. Whatever you choose is
-        searched on UTR each run, so its events appear even when entry is members-only or closed.</p>
+        searched on UTR each run, so its events appear even when entry is members-only or closed.
+        In the text box, commas separate clubs — "East Malvern, Futures Tennis".</p>
       <input class="pin-input" id="clubSearch" placeholder="Search a club…" style="width:100%;margin-bottom:10px">
-      <input class="pin-input" id="clubAdd" placeholder="Or type a name, e.g. East Malvern"
+      <input class="pin-input" id="clubAdd" placeholder="Or type names, comma separated"
         style="width:100%;margin-bottom:10px">
       <div class="clublist">
         ${clubs.map((c) => `<label class="clubpick"><input type="checkbox" value="${esc(String(c.id))}"
@@ -3867,9 +3868,12 @@ function bindSheet() {
       const typed = (($("#clubAdd") || {}).value || "").trim();
       const picked = [...document.querySelectorAll(".clubpick input:checked")]
         .map((i) => ({ id: Number(i.value) || null, name: i.dataset.name || "" }));
-      if (typed.length > 2 && !picked.some((c) => c.name.toLowerCase() === typed.toLowerCase())) {
-        picked.push({ id: null, name: typed });
-      }
+      // commas separate clubs: "East Malvern, Futures Tennis"
+      typed.split(",").map((x) => x.trim()).filter((x) => x.length > 2).forEach((name) => {
+        if (!picked.some((c) => c.name.toLowerCase() === name.toLowerCase())) {
+          picked.push({ id: null, name });
+        }
+      });
       setClubs(picked); schedulePush(); closeSheet(); renderAll(); openSettings();
       showToast(picked.length + " home club" + (picked.length === 1 ? "" : "s") + " saved");
     };
