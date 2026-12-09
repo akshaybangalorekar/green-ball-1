@@ -1,14 +1,10 @@
 {
- "generated": "2026-12-09T03:28:23Z",
+ "generated": "2026-12-09T04:22:14Z",
  "count": 102,
  "dropped": 16,
  "run": {
-  "added": [
-   "2027 Kooyong Lawn Tennis Club Championships"
-  ],
-  "gone": [
-   "2027 OC JC Kooyong Lawn Tennis Club Championships"
-  ],
+  "added": [],
+  "gone": [],
   "filtered": [
    {
     "name": "2026 CBC Vida Altona Green Ball Tournament #4",
@@ -78,16 +74,8 @@
  },
  "clubs": [
   {
-   "id": 746846,
-   "name": "Sydney Tennis Flex Leagues"
-  },
-  {
    "id": 911150,
    "name": "Adelaide Tennis Flex Leagues"
-  },
-  {
-   "id": 893794,
-   "name": "Perth Tennis Flex Leagues"
   },
   {
    "id": 1811078,
@@ -150,10 +138,6 @@
    "name": "Athens Tennis Flex Leagues"
   },
   {
-   "id": 1898090,
-   "name": "Dalton Tennis Flex Leagues"
-  },
-  {
    "id": 12600,
    "name": "Orlando Tennis Flex Leagues"
   },
@@ -164,6 +148,10 @@
   {
    "id": 11063,
    "name": "Wake County Tennis Flex Leagues"
+  },
+  {
+   "id": 1898090,
+   "name": "Dalton Tennis Flex Leagues"
   },
   {
    "id": 1818852,
@@ -184,14 +172,6 @@
   {
    "id": 1443262,
    "name": "Pinellas County Tennis Flex Leagues"
-  },
-  {
-   "id": 679486,
-   "name": "Toronto Tennis Flex Leagues"
-  },
-  {
-   "id": 11066,
-   "name": "Tampa Tennis Flex Leagues"
   },
   {
    "id": 11064,
@@ -220,6 +200,14 @@
   {
    "id": 926582,
    "name": "Lexington Tennis Flex Leagues"
+  },
+  {
+   "id": 679486,
+   "name": "Toronto Tennis Flex Leagues"
+  },
+  {
+   "id": 11066,
+   "name": "Tampa Tennis Flex Leagues"
   },
   {
    "id": 13991,
@@ -254,16 +242,16 @@
    "name": "New Orleans Tennis Flex Leagues"
   },
   {
-   "id": 13777,
-   "name": "Northwest Arkansas Flex Leagues"
-  },
-  {
    "id": 11466,
    "name": "Austin Tennis Flex Leagues"
   },
   {
    "id": 1268981,
    "name": "River/Bayou Parishes Tennis Flex"
+  },
+  {
+   "id": 13777,
+   "name": "Northwest Arkansas Flex Leagues"
   },
   {
    "id": 11442,
@@ -278,10 +266,6 @@
    "name": "Salt Lake City Tennis Flex Leagues"
   },
   {
-   "id": 1525136,
-   "name": "Utah County Tennis Flex Leagues"
-  },
-  {
    "id": 12869,
    "name": "Denver Tennis Flex Leagues"
   },
@@ -292,6 +276,10 @@
   {
    "id": 1265603,
    "name": "Calgary Tennis Flex Leagues"
+  },
+  {
+   "id": 1525136,
+   "name": "Utah County Tennis Flex Leagues"
   },
   {
    "id": 7658,
@@ -334,36 +322,36 @@
    "name": "Imperial Valley Tennis Flex Leagues"
   },
   {
-   "id": 12772,
-   "name": "Las Vegas Tennis Flex Leagues"
-  },
-  {
    "id": 12204,
    "name": "Los Angeles Tennis Flex Leagues"
-  },
-  {
-   "id": 1876481,
-   "name": "Riverside Tennis Flex Leagues"
   },
   {
    "id": 13066,
    "name": "Phoenix Tennis Flex Leagues"
   },
   {
-   "id": 13132,
-   "name": "Orange County Tennis Flex Leagues"
-  },
-  {
-   "id": 14019,
-   "name": "Seattle Tennis Flex Leagues"
-  },
-  {
    "id": 12644,
    "name": "East Bay Tennis Flex Leagues"
   },
   {
+   "id": 12772,
+   "name": "Las Vegas Tennis Flex Leagues"
+  },
+  {
+   "id": 13132,
+   "name": "Orange County Tennis Flex Leagues"
+  },
+  {
    "id": 10754,
    "name": "South Bay Tennis Flex Leagues"
+  },
+  {
+   "id": 1876481,
+   "name": "Riverside Tennis Flex Leagues"
+  },
+  {
+   "id": 14019,
+   "name": "Seattle Tennis Flex Leagues"
   },
   {
    "id": 12065,
@@ -450,12 +438,20 @@
    "name": "Casely Tennis Academy USA"
   },
   {
-   "id": 1708647,
-   "name": "Guayaquil Tennis Tour"
-  },
-  {
    "id": 1643009,
    "name": "Ras Al Hamra Recreation Centre Tennis Tournaments"
+  },
+  {
+   "id": 1706396,
+   "name": "Saltillo Challenge Tour"
+  },
+  {
+   "id": 12095,
+   "name": "Pinnacle Tennis Group Pty Ltd"
+  },
+  {
+   "id": 8720,
+   "name": "Saint Ignatius' College Riverview"
   }
  ],
  "utr": 0,
