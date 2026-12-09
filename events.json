@@ -1,12 +1,10 @@
 {
- "generated": "2026-12-09T09:31:43Z",
+ "generated": "2026-12-09T18:04:41Z",
  "count": 123,
  "dropped": 16,
  "run": {
   "added": [],
-  "gone": [
-   "Mardy Fish USTA Pro Circuit Futures \"Wild Card\" Tournament"
-  ],
+  "gone": [],
   "tagged": [
    {
     "name": "2026 CBC Vida Altona Green Ball Tournament #4",
@@ -76,18 +74,6 @@
  },
  "clubs": [
   {
-   "id": 1811078,
-   "name": "Bangkok Tennis Flex Leagues"
-  },
-  {
-   "id": 12594,
-   "name": "San Francisco Tennis Flex Leagues"
-  },
-  {
-   "id": 840770,
-   "name": "Corey Craig Paid Hit Club"
-  },
-  {
    "id": 681680,
    "name": "Eastside Tennis"
   },
@@ -96,16 +82,8 @@
    "name": "Washington DC Tennis Flex Leagues"
   },
   {
-   "id": 815583,
-   "name": "Miami Tennis Flex Leagues"
-  },
-  {
    "id": 12529,
    "name": "Fairfield and New Haven County Tennis Flex Leagues"
-  },
-  {
-   "id": 11456,
-   "name": "Westchester County Tennis Flex Leagues"
   },
   {
    "id": 577139,
@@ -124,16 +102,16 @@
    "name": "Albany Tennis Flex Leagues"
   },
   {
-   "id": 12076,
-   "name": "Philadelphia Tennis Flex Leagues"
-  },
-  {
    "id": 550274,
    "name": "Queens & Long Island Tennis Flex Leagues"
   },
   {
    "id": 908578,
    "name": "Athens Tennis Flex Leagues"
+  },
+  {
+   "id": 1898090,
+   "name": "Dalton Tennis Flex Leagues"
   },
   {
    "id": 12600,
@@ -148,20 +126,12 @@
    "name": "Wake County Tennis Flex Leagues"
   },
   {
-   "id": 1898090,
-   "name": "Dalton Tennis Flex Leagues"
-  },
-  {
    "id": 1818852,
    "name": "San Miguel de Allende Tennis Flex Leagues"
   },
   {
    "id": 13901,
    "name": "Wilmington Tennis Flex Leagues"
-  },
-  {
-   "id": 681760,
-   "name": "Ann Arbor Tennis Flex Leagues"
   },
   {
    "id": 941036,
@@ -180,52 +150,52 @@
    "name": "Ottawa Tennis Flex League"
   },
   {
-   "id": 654185,
-   "name": "Sarasota & Bradenton Tennis Flex Leagues"
-  },
-  {
-   "id": 16582,
-   "name": "Louisville Tennis Flex Leagues"
-  },
-  {
    "id": 926582,
    "name": "Lexington Tennis Flex Leagues"
-  },
-  {
-   "id": 11066,
-   "name": "Tampa Tennis Flex Leagues"
   },
   {
    "id": 12323,
    "name": "Richmond Tennis Flex Leagues"
   },
   {
-   "id": 911109,
-   "name": "Manhattan Tennis Flex Leagues"
+   "id": 11456,
+   "name": "Westchester County Tennis Flex Leagues"
+  },
+  {
+   "id": 681760,
+   "name": "Ann Arbor Tennis Flex Leagues"
+  },
+  {
+   "id": 815583,
+   "name": "Miami Tennis Flex Leagues"
+  },
+  {
+   "id": 11066,
+   "name": "Tampa Tennis Flex Leagues"
   },
   {
    "id": 679486,
    "name": "Toronto Tennis Flex Leagues"
   },
   {
-   "id": 13991,
-   "name": "Pensacola Tennis Flex Leagues"
+   "id": 11155,
+   "name": "Atlanta Tennis Flex Leagues"
   },
   {
-   "id": 13118,
-   "name": "Frisco Tennis Flex Leagues"
+   "id": 654185,
+   "name": "Sarasota & Bradenton Tennis Flex Leagues"
+  },
+  {
+   "id": 12076,
+   "name": "Philadelphia Tennis Flex Leagues"
+  },
+  {
+   "id": 911109,
+   "name": "Manhattan Tennis Flex Leagues"
   },
   {
    "id": 11933,
    "name": "Baton Rouge Tennis Flex Leagues"
-  },
-  {
-   "id": 10483,
-   "name": "Dallas/Fort Worth Tennis Flex Leagues"
-  },
-  {
-   "id": 12639,
-   "name": "Nashville Tennis Flex Leagues"
   },
   {
    "id": 13529,
@@ -236,14 +206,6 @@
    "name": "San Antonio Tennis Flex Leagues"
   },
   {
-   "id": 12669,
-   "name": "New Orleans Tennis Flex Leagues"
-  },
-  {
-   "id": 1268981,
-   "name": "River/Bayou Parishes Tennis Flex"
-  },
-  {
    "id": 13777,
    "name": "Northwest Arkansas Flex Leagues"
   },
@@ -252,8 +214,32 @@
    "name": "Houston Tennis Flex Leagues"
   },
   {
+   "id": 1268981,
+   "name": "River/Bayou Parishes Tennis Flex"
+  },
+  {
+   "id": 12669,
+   "name": "New Orleans Tennis Flex Leagues"
+  },
+  {
+   "id": 10483,
+   "name": "Dallas/Fort Worth Tennis Flex Leagues"
+  },
+  {
+   "id": 12639,
+   "name": "Nashville Tennis Flex Leagues"
+  },
+  {
+   "id": 13118,
+   "name": "Frisco Tennis Flex Leagues"
+  },
+  {
    "id": 11466,
    "name": "Austin Tennis Flex Leagues"
+  },
+  {
+   "id": 13991,
+   "name": "Pensacola Tennis Flex Leagues"
   },
   {
    "id": 616832,
@@ -284,16 +270,8 @@
    "name": "Vancouver Tennis Flex Leagues"
   },
   {
-   "id": 1635542,
-   "name": "South Bay Los Angeles Flex Leagues"
-  },
-  {
    "id": 12073,
    "name": "California Central Valley Flex Leagues"
-  },
-  {
-   "id": 982348,
-   "name": "Central Oregon Tennis Flex Leagues"
   },
   {
    "id": 12695,
@@ -308,28 +286,8 @@
    "name": "Imperial Valley Tennis Flex Leagues"
   },
   {
-   "id": 10754,
-   "name": "South Bay Tennis Flex Leagues"
-  },
-  {
-   "id": 1876481,
-   "name": "Riverside Tennis Flex Leagues"
-  },
-  {
-   "id": 13066,
-   "name": "Phoenix Tennis Flex Leagues"
-  },
-  {
    "id": 13132,
    "name": "Orange County Tennis Flex Leagues"
-  },
-  {
-   "id": 14019,
-   "name": "Seattle Tennis Flex Leagues"
-  },
-  {
-   "id": 12644,
-   "name": "East Bay Tennis Flex Leagues"
   },
   {
    "id": 11899,
@@ -340,12 +298,36 @@
    "name": "Las Vegas Tennis Flex Leagues"
   },
   {
-   "id": 11154,
-   "name": "San Diego Tennis Flex Leagues"
+   "id": 1876481,
+   "name": "Riverside Tennis Flex Leagues"
+  },
+  {
+   "id": 13066,
+   "name": "Phoenix Tennis Flex Leagues"
+  },
+  {
+   "id": 12644,
+   "name": "East Bay Tennis Flex Leagues"
   },
   {
    "id": 12204,
    "name": "Los Angeles Tennis Flex Leagues"
+  },
+  {
+   "id": 1635542,
+   "name": "South Bay Los Angeles Flex Leagues"
+  },
+  {
+   "id": 10754,
+   "name": "South Bay Tennis Flex Leagues"
+  },
+  {
+   "id": 14019,
+   "name": "Seattle Tennis Flex Leagues"
+  },
+  {
+   "id": 982348,
+   "name": "Central Oregon Tennis Flex Leagues"
   },
   {
    "id": 12065,
@@ -364,16 +346,16 @@
    "name": "Club de Tenis La Paz"
   },
   {
-   "id": 1262140,
-   "name": "Isla Del Sol Yacht and Country Club "
-  },
-  {
    "id": 1615052,
    "name": "Boston Tennis"
   },
   {
    "id": 616286,
    "name": "Pine Lake Country Club"
+  },
+  {
+   "id": 10215,
+   "name": "CAPE COD - Brandon Cutter"
   },
   {
    "id": 1950931,
@@ -400,10 +382,6 @@
    "name": "Sistemas Deportivos SPA"
   },
   {
-   "id": 1934613,
-   "name": "ME TENNIS ACADEMY"
-  },
-  {
    "id": 1852154,
    "name": "Arena Winner Santa Barbara"
   },
@@ -412,16 +390,16 @@
    "name": "Central Court Series"
   },
   {
-   "id": 3006,
-   "name": "Carson Newman University - M"
+   "id": 1934613,
+   "name": "ME TENNIS ACADEMY"
   },
   {
    "id": 9266,
    "name": "Salt Lake Tennis and Health Club"
   },
   {
-   "id": 1671262,
-   "name": "Strategy Sports Club"
+   "id": 840770,
+   "name": "Corey Craig Paid Hit Club"
   },
   {
    "id": 857826,
@@ -430,6 +408,10 @@
   {
    "id": 226,
    "name": "Casely Tennis Academy USA"
+  },
+  {
+   "id": 1671262,
+   "name": "Strategy Sports Club"
   },
   {
    "id": 1643009,
@@ -444,6 +426,14 @@
    "name": "Pinnacle Tennis Group Pty Ltd"
   },
   {
+   "id": 1816885,
+   "name": "North River Shores Tennis & Pickleball"
+  },
+  {
+   "id": 12950,
+   "name": "Tennis Macarthur"
+  },
+  {
    "id": 8720,
    "name": "Saint Ignatius' College Riverview"
   },
@@ -452,8 +442,12 @@
    "name": "Northcote Tennis"
   },
   {
-   "id": 1816885,
-   "name": "North River Shores Tennis & Pickleball"
+   "id": 823357,
+   "name": "The Y Leisure City"
+  },
+  {
+   "id": 1093175,
+   "name": "North West Sydney Tennis"
   },
   {
    "id": null,
