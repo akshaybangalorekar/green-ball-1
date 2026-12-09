@@ -642,6 +642,7 @@
   .evpri.lnp { background: rgba(90,102,96,.13);  color: #5d6f64; }
   .evpri.nm  { background: rgba(47,111,181,.15); color: #245d9b; }
   .evpri.reg { background: rgba(107,63,160,.16); color: #6b3fa0; }
+  .evpri.club { background: rgba(107,63,160,.16); color: #6b3fa0; }
   .evname { margin-top: 7px; font-size: 15.5px; font-weight: 500; line-height: 1.35; text-wrap: pretty; }
   .evmeta { margin-top: 3px; font-size: 12.5px; color: var(--ink-dim); line-height: 1.45; }
   .evfoot { margin-top: 7px; }
@@ -2834,13 +2835,13 @@ function viewPathway() {
       if (/no 12U|no age groups|no 1[02468]U/.test(r)) return { label: "Adults", cls: "no" };
       return { label: "Not eligible", cls: "no" };
     };
-    const pr = isEntered(e.n) ? { label: "Registered", cls: "reg" }
+    const pr = e.club ? { label: "Your club", cls: "club" }
+      : isEntered(e.n) ? { label: "Registered", cls: "reg" }
       : e.closed ? { label: "Entries closed", cls: "no" }
       : e.dropped ? (whyLabel(e.dropped) || { label: "Not eligible", cls: "no" })
       : e.note ? { label: "Members only", cls: "no" }
       : (PRIORITY[e.p] || { label: e.p, cls: "" });
     return `<div class="ev${PICKED_DAY && e.d === PICKED_DAY ? " dayhit" : ""}${e.club ? " fromclub" : ""}" data-evname="${esc(e.n)}" data-evdate="${esc(e.d)}">
-    ${e.club ? `<span class="clubtag">Your club</span>` : ""}
       <div class="evtop"><span class="evdate">${fmtShort(e.d)}<i class="dow">${fmtDay(e.d)}</i></span><span class="evtier">${esc(e.t)}</span>
         ${srcChip(e)}
         <button class="whybtn" data-whybtn="1">Why</button>
