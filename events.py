@@ -74,56 +74,67 @@ def load_clubs():
     try:
         state = json.loads(pathlib.Path("state.json").read_text())
         raw = state.get("clubs") or []
-        HOME_CLUBS = [c for c in raw if isinstance(c, dict) and c.get("id") and c.get("name")]
+        HOME_CLUBS = []
         for c in raw:
-            if isinstance(c, str) and c.strip():
-                for cid, nm in UTR_CLUBS.items():
-                    if nm.strip().lower() == c.strip().lower():
-                        HOME_CLUBS.append({"id": cid, "name": nm})
-                        break
+            if isinstance(c, dict) and (c.get("name") or "").strip():
+                HOME_CLUBS.append({"id": c.get("id"), "name": c["name"].strip()})
+            elif isinstance(c, str) and c.strip():
+                HOME_CLUBS.append({"id": None, "name": c.strip()})
     except Exception:
         HOME_CLUBS = []
     print(f"Home clubs: {[(c['id'], c['name'][:30]) for c in HOME_CLUBS]}")
 
 
 def utr_club_events(clubs):
-    """Events belonging to the clubs chosen in the app. Matched on UTR's club id,
-    so a name difference like 'East Malvern Tennis Club' vs 'Futures Tennis Academy'
-    cannot hide them."""
-    out = []
+    """Events for the clubs chosen in the app.
+
+    UTR has no public club lookup — /v2/clubs needs a token and /v2/search/clubs
+    returns nothing — so each club is used as a text search over events. That is
+    the only route that finds events like "East Malvern Tennis Club - Club
+    Championships 2026", which are members-only and never appear in the
+    open-registration search.
+    """
+    out, seen = [], set()
     for c in clubs or []:
-        cid, name = c.get("id"), (c.get("name") or "").strip()
-        if not cid or not name:
+        term = (c.get("name") if isinstance(c, dict) else str(c)) or ""
+        term = term.strip()
+        if len(term) < 3:
             continue
         q = urllib.parse.urlencode({"top": 20, "searchOrigin": "searchPage",
                                     "showTennisContent": "true", "showPickleballContent": "false",
-                                    "query": name})
+                                    "query": term})
         data = jget(f"https://api.utrsports.net/v2/search/events?{q}")
         if not data:
-            print(f"club {name}: no response")
+            print(f"club '{term}': no response")
             continue
         hits = data.get("hits", [])
         kept = 0
         for h in hits:
             src = h.get("source") or {}
-            if (src.get("club") or {}).get("id") != cid:
+            name = (src.get("name") or "").strip()
+            loc = (src.get("eventLocations") or [{}])[0]
+            blob = " ".join([name, str(loc.get("name") or ""),
+                             str((src.get("club") or {}).get("name") or "")]).lower()
+            words = [w for w in re.split(r"[^a-z0-9]+", term.lower()) if len(w) > 2]
+            if words and not all(w in blob for w in words):
                 continue
             sch = src.get("eventSchedule") or {}
             start_d = (sch.get("eventStartUtc") or "")[:10] or None
-            if not start_d:
+            if not start_d or not name or name.lower() in seen:
                 continue
-            loc = (src.get("eventLocations") or [{}])[0]
+            seen.add(name.lower())
             lat, lng = loc.get("lat"), loc.get("lng")
             d = km(HOME, (lat, lng)) if lat is not None and lng is not None else None
             out.append({
-                "name": (src.get("name") or "").strip(),
-                "d": start_d, "src": "UTR", "t": "CLUB", "club": True,
-                "clubId": cid, "km": round(d, 1) if d is not None else None,
+                "name": name, "d": start_d, "src": "UTR", "t": "CLUB", "club": True,
+                "clubId": (src.get("club") or {}).get("id"),
+                "clubName": (src.get("club") or {}).get("name"),
+                "km": round(d, 1) if d is not None else None,
                 "id": src.get("id"),
                 "note": "Your club",
             })
             kept += 1
-        print(f"club {name} (id {cid}): {len(hits)} hits, {kept} kept")
+        print(f"club '{term}': {len(hits)} hits, {kept} kept")
     return out
 
 
