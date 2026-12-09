@@ -1,24 +1,23 @@
 {
- "generated": "2026-12-09T06:44:01Z",
- "count": 115,
+ "generated": "2026-12-09T07:17:26Z",
+ "count": 124,
  "dropped": 16,
  "run": {
   "added": [
-   "East Malvern Tennis Club - Club Championships 2026",
-   "East Malvern Tennis Club AO 1 Point Slam Community Event",
-   "Futures Tennis Sunday Junior Matchplay 20th September",
-   "Futures Tennis Sunday Junior Matchplay 23rd August",
-   "Futures Tennis Sunday Junior Matchplay 6th September",
-   "Futures Tennis UTR Camp and Verified Matchplay 1st October 2026",
-   "Futures Tennis UTR Camp and Verified Matchplay 21st September 2026",
-   "Futures Tennis UTR Camp and Verified Matchplay 23rd September 2026",
-   "Futures Tennis UTR Camp and Verified Matchplay 24th September 2026",
-   "Futures Tennis UTR Camp and Verified Matchplay 28th September 2026",
-   "Mardy Fish USTA Pro Circuit Futures \"Wild Card\" Tournament",
-   "NORTHCOTE XMAS JUNIOR MATCHPLAY!",
+   "Futures Tennis Sunday Junior Matchplay 14th June",
+   "Futures Tennis Sunday Junior Matchplay 16th August",
+   "Futures Tennis Sunday Junior Matchplay 24th May",
+   "Futures Tennis Sunday Junior Matchplay 26th July",
+   "Futures Tennis Sunday Junior Matchplay Sunday 12th April",
+   "Futures Tennis UTR Camp and Verified Matchplay Thurs 22nd Jan 2026",
+   "Futures Tennis UTR Camp and Verified Matchplay Tues 13th Jan 2026",
+   "Futures Tennis UTR Camp and Verified Matchplay Tues 30th June 2026",
+   "Futures Tennis UTR Camp and Verified Matchplay Tues 6th Jan 2026",
+   "Futures Tennis UTR Camp and Verified Matchplay Wed 21st Jan 2026"
+  ],
+  "gone": [
    "UTR Future Professionals Tour"
   ],
-  "gone": [],
   "tagged": [
    {
     "name": "2026 CBC Vida Altona Green Ball Tournament #4",
@@ -88,10 +87,6 @@
  },
  "clubs": [
   {
-   "id": 911150,
-   "name": "Adelaide Tennis Flex Leagues"
-  },
-  {
    "id": 1811078,
    "name": "Bangkok Tennis Flex Leagues"
   },
@@ -152,10 +147,6 @@
    "name": "Athens Tennis Flex Leagues"
   },
   {
-   "id": 1898090,
-   "name": "Dalton Tennis Flex Leagues"
-  },
-  {
    "id": 12600,
    "name": "Orlando Tennis Flex Leagues"
   },
@@ -166,6 +157,10 @@
   {
    "id": 11063,
    "name": "Wake County Tennis Flex Leagues"
+  },
+  {
+   "id": 1898090,
+   "name": "Dalton Tennis Flex Leagues"
   },
   {
    "id": 1818852,
@@ -344,10 +339,6 @@
    "name": "Phoenix Tennis Flex Leagues"
   },
   {
-   "id": 12204,
-   "name": "Los Angeles Tennis Flex Leagues"
-  },
-  {
    "id": 13132,
    "name": "Orange County Tennis Flex Leagues"
   },
@@ -356,12 +347,16 @@
    "name": "San Diego Tennis Flex Leagues"
   },
   {
-   "id": 12644,
-   "name": "East Bay Tennis Flex Leagues"
+   "id": 12204,
+   "name": "Los Angeles Tennis Flex Leagues"
   },
   {
    "id": 14019,
    "name": "Seattle Tennis Flex Leagues"
+  },
+  {
+   "id": 12644,
+   "name": "East Bay Tennis Flex Leagues"
   },
   {
    "id": 12065,
@@ -473,12 +468,132 @@
   },
   {
    "id": null,
-   "name": "Future Tennis"
+   "name": "Futures Tennis"
   }
  ],
- "utr": 13,
+ "utr": 22,
  "ta": 102,
  "events": [
+  {
+   "name": "Futures Tennis UTR Camp and Verified Matchplay Tues 6th Jan 2026",
+   "date": "2026-01-06",
+   "src": "utr",
+   "t": "CLUB",
+   "club": true,
+   "clubId": 965759,
+   "clubName": " Futures Tennis Academy",
+   "km": 1.8,
+   "id": 341011,
+   "note": "Your club — members-only or internal entry"
+  },
+  {
+   "name": "Futures Tennis UTR Camp and Verified Matchplay Tues 13th Jan 2026",
+   "date": "2026-01-13",
+   "src": "utr",
+   "t": "CLUB",
+   "club": true,
+   "clubId": 965759,
+   "clubName": " Futures Tennis Academy",
+   "km": 1.8,
+   "id": 341015,
+   "note": "Your club — members-only or internal entry"
+  },
+  {
+   "name": "Futures Tennis UTR Camp and Verified Matchplay Wed 21st Jan 2026",
+   "date": "2026-01-21",
+   "src": "utr",
+   "t": "CLUB",
+   "club": true,
+   "clubId": 965759,
+   "clubName": " Futures Tennis Academy",
+   "km": 1.8,
+   "id": 341020,
+   "note": "Your club — members-only or internal entry"
+  },
+  {
+   "name": "Futures Tennis UTR Camp and Verified Matchplay Thurs 22nd Jan 2026",
+   "date": "2026-01-22",
+   "src": "utr",
+   "t": "CLUB",
+   "club": true,
+   "clubId": 965759,
+   "clubName": " Futures Tennis Academy",
+   "km": 1.8,
+   "id": 341021,
+   "note": "Your club — members-only or internal entry"
+  },
+  {
+   "name": "Futures Tennis Sunday Junior Matchplay Sunday 12th April",
+   "date": "2026-04-12",
+   "src": "utr",
+   "t": "CLUB",
+   "club": true,
+   "clubId": 965759,
+   "clubName": " Futures Tennis Academy",
+   "km": 3.1,
+   "id": 358362,
+   "note": "Your club — members-only or internal entry"
+  },
+  {
+   "name": "Futures Tennis Sunday Junior Matchplay 24th May",
+   "date": "2026-05-24",
+   "src": "utr",
+   "t": "CLUB",
+   "club": true,
+   "clubId": 965759,
+   "clubName": " Futures Tennis Academy",
+   "km": 3.1,
+   "id": 373482,
+   "note": "Your club — members-only or internal entry"
+  },
+  {
+   "name": "Futures Tennis Sunday Junior Matchplay 14th June",
+   "date": "2026-06-14",
+   "src": "utr",
+   "t": "CLUB",
+   "club": true,
+   "clubId": 965759,
+   "clubName": " Futures Tennis Academy",
+   "km": 3.7,
+   "id": 373485,
+   "note": "Your club — members-only or internal entry"
+  },
+  {
+   "name": "Futures Tennis UTR Camp and Verified Matchplay Tues 30th June 2026",
+   "date": "2026-06-30",
+   "src": "utr",
+   "t": "CLUB",
+   "club": true,
+   "clubId": 965759,
+   "clubName": " Futures Tennis Academy",
+   "km": 1.8,
+   "id": 384305,
+   "note": "Your club — members-only or internal entry"
+  },
+  {
+   "name": "Futures Tennis Sunday Junior Matchplay 26th July",
+   "date": "2026-07-26",
+   "src": "utr",
+   "t": "CLUB",
+   "club": true,
+   "clubId": 965759,
+   "clubName": " Futures Tennis Academy",
+   "km": 3.7,
+   "id": 386656,
+   "note": "Your club — members-only or internal entry"
+  },
+  {
+   "name": "Futures Tennis Sunday Junior Matchplay 16th August",
+   "date": "2026-08-16",
+   "src": "utr",
+   "t": "CLUB",
+   "club": true,
+   "clubId": 965759,
+   "clubName": " Futures Tennis Academy",
+   "km": 3.7,
+   "id": 387181,
+   "note": "Your club — members-only or internal entry"
+  },
   {
    "name": "Futures Tennis Sunday Junior Matchplay 23rd August",
    "date": "2026-08-23",
@@ -517,7 +632,7 @@
   },
   {
    "name": "Futures Tennis UTR Camp and Verified Matchplay 21st September 2026",
-   "date": "2026-09-20",
+   "date": "2026-09-21",
    "src": "utr",
    "t": "CLUB",
    "club": true,
@@ -529,7 +644,7 @@
   },
   {
    "name": "Futures Tennis UTR Camp and Verified Matchplay 23rd September 2026",
-   "date": "2026-09-22",
+   "date": "2026-09-23",
    "src": "utr",
    "t": "CLUB",
    "club": true,
@@ -541,7 +656,7 @@
   },
   {
    "name": "Futures Tennis UTR Camp and Verified Matchplay 24th September 2026",
-   "date": "2026-09-23",
+   "date": "2026-09-24",
    "src": "utr",
    "t": "CLUB",
    "club": true,
@@ -553,7 +668,7 @@
   },
   {
    "name": "Futures Tennis UTR Camp and Verified Matchplay 28th September 2026",
-   "date": "2026-09-27",
+   "date": "2026-09-28",
    "src": "utr",
    "t": "CLUB",
    "club": true,
@@ -565,7 +680,7 @@
   },
   {
    "name": "Futures Tennis UTR Camp and Verified Matchplay 1st October 2026",
-   "date": "2026-09-30",
+   "date": "2026-10-01",
    "src": "utr",
    "t": "CLUB",
    "club": true,
@@ -585,18 +700,6 @@
    "clubName": " Futures Tennis Academy",
    "km": 3.1,
    "id": 396552,
-   "note": "Your club — members-only or internal entry"
-  },
-  {
-   "name": "UTR Future Professionals Tour",
-   "date": "2026-12-06",
-   "src": "utr",
-   "t": "CLUB",
-   "club": true,
-   "clubId": 1363971,
-   "clubName": "Ukranian Tennis Center Viccourt",
-   "km": 14804.5,
-   "id": 411718,
    "note": "Your club — members-only or internal entry"
   },
   {
@@ -620,7 +723,7 @@
   },
   {
    "name": "East Malvern Tennis Club - Club Championships 2026",
-   "date": "2026-12-11",
+   "date": "2026-12-12",
    "src": "utr",
    "t": "CLUB",
    "club": true,
@@ -637,7 +740,7 @@
     "standard": "you may need to play the same player for both your matches.",
     "verified": true
    },
-   "date": "2026-12-11",
+   "date": "2026-12-12",
    "url": "https://app.utrsports.net/events/411860",
    "src": "utr",
    "km": 15,
@@ -1734,7 +1837,7 @@
   },
   {
    "name": "Mardy Fish USTA Pro Circuit Futures \"Wild Card\" Tournament",
-   "date": "2027-03-02",
+   "date": "2027-03-03",
    "src": "utr",
    "t": "CLUB",
    "club": true,
