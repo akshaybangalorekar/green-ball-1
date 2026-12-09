@@ -1,11 +1,13 @@
 {
- "generated": "2026-12-09T02:30:23Z",
+ "generated": "2026-12-09T03:28:23Z",
  "count": 102,
  "dropped": 16,
  "run": {
-  "added": [],
+  "added": [
+   "2027 Kooyong Lawn Tennis Club Championships"
+  ],
   "gone": [
-   "Melbourne: Singles Flex Leagues Dec 9th - Jan 12th"
+   "2027 OC JC Kooyong Lawn Tennis Club Championships"
   ],
   "filtered": [
    {
@@ -74,6 +76,388 @@
    }
   ]
  },
+ "clubs": [
+  {
+   "id": 746846,
+   "name": "Sydney Tennis Flex Leagues"
+  },
+  {
+   "id": 911150,
+   "name": "Adelaide Tennis Flex Leagues"
+  },
+  {
+   "id": 893794,
+   "name": "Perth Tennis Flex Leagues"
+  },
+  {
+   "id": 1811078,
+   "name": "Bangkok Tennis Flex Leagues"
+  },
+  {
+   "id": 12594,
+   "name": "San Francisco Tennis Flex Leagues"
+  },
+  {
+   "id": 840770,
+   "name": "Corey Craig Paid Hit Club"
+  },
+  {
+   "id": 681680,
+   "name": "Eastside Tennis"
+  },
+  {
+   "id": 14077,
+   "name": "Washington DC Tennis Flex Leagues"
+  },
+  {
+   "id": 815583,
+   "name": "Miami Tennis Flex Leagues"
+  },
+  {
+   "id": 12529,
+   "name": "Fairfield and New Haven County Tennis Flex Leagues"
+  },
+  {
+   "id": 11456,
+   "name": "Westchester County Tennis Flex Leagues"
+  },
+  {
+   "id": 577139,
+   "name": "Tallahassee Tennis Flex Leagues"
+  },
+  {
+   "id": 11349,
+   "name": "Charlotte Tennis Flex Leagues"
+  },
+  {
+   "id": 11095,
+   "name": "Jacksonville & Beaches Tennis Flex Leagues"
+  },
+  {
+   "id": 1154620,
+   "name": "Albany Tennis Flex Leagues"
+  },
+  {
+   "id": 12076,
+   "name": "Philadelphia Tennis Flex Leagues"
+  },
+  {
+   "id": 550274,
+   "name": "Queens & Long Island Tennis Flex Leagues"
+  },
+  {
+   "id": 908578,
+   "name": "Athens Tennis Flex Leagues"
+  },
+  {
+   "id": 1898090,
+   "name": "Dalton Tennis Flex Leagues"
+  },
+  {
+   "id": 12600,
+   "name": "Orlando Tennis Flex Leagues"
+  },
+  {
+   "id": 11067,
+   "name": "Baltimore Tennis Flex Leagues"
+  },
+  {
+   "id": 11063,
+   "name": "Wake County Tennis Flex Leagues"
+  },
+  {
+   "id": 1818852,
+   "name": "San Miguel de Allende Tennis Flex Leagues"
+  },
+  {
+   "id": 13901,
+   "name": "Wilmington Tennis Flex Leagues"
+  },
+  {
+   "id": 681760,
+   "name": "Ann Arbor Tennis Flex Leagues"
+  },
+  {
+   "id": 941036,
+   "name": "Charlottesville Tennis Flex Leagues"
+  },
+  {
+   "id": 1443262,
+   "name": "Pinellas County Tennis Flex Leagues"
+  },
+  {
+   "id": 679486,
+   "name": "Toronto Tennis Flex Leagues"
+  },
+  {
+   "id": 11066,
+   "name": "Tampa Tennis Flex Leagues"
+  },
+  {
+   "id": 11064,
+   "name": "Massachusetts Tennis Flex Leagues"
+  },
+  {
+   "id": 1767511,
+   "name": "Ottawa Tennis Flex League"
+  },
+  {
+   "id": 654185,
+   "name": "Sarasota & Bradenton Tennis Flex Leagues"
+  },
+  {
+   "id": 911109,
+   "name": "Manhattan Tennis Flex Leagues"
+  },
+  {
+   "id": 16582,
+   "name": "Louisville Tennis Flex Leagues"
+  },
+  {
+   "id": 12323,
+   "name": "Richmond Tennis Flex Leagues"
+  },
+  {
+   "id": 926582,
+   "name": "Lexington Tennis Flex Leagues"
+  },
+  {
+   "id": 13991,
+   "name": "Pensacola Tennis Flex Leagues"
+  },
+  {
+   "id": 13118,
+   "name": "Frisco Tennis Flex Leagues"
+  },
+  {
+   "id": 11933,
+   "name": "Baton Rouge Tennis Flex Leagues"
+  },
+  {
+   "id": 10483,
+   "name": "Dallas/Fort Worth Tennis Flex Leagues"
+  },
+  {
+   "id": 12639,
+   "name": "Nashville Tennis Flex Leagues"
+  },
+  {
+   "id": 13529,
+   "name": "Chicago Tennis Flex Leagues"
+  },
+  {
+   "id": 12771,
+   "name": "San Antonio Tennis Flex Leagues"
+  },
+  {
+   "id": 12669,
+   "name": "New Orleans Tennis Flex Leagues"
+  },
+  {
+   "id": 13777,
+   "name": "Northwest Arkansas Flex Leagues"
+  },
+  {
+   "id": 11466,
+   "name": "Austin Tennis Flex Leagues"
+  },
+  {
+   "id": 1268981,
+   "name": "River/Bayou Parishes Tennis Flex"
+  },
+  {
+   "id": 11442,
+   "name": "Houston Tennis Flex Leagues"
+  },
+  {
+   "id": 616832,
+   "name": "Lance Vodicka Paid Hit"
+  },
+  {
+   "id": 13068,
+   "name": "Salt Lake City Tennis Flex Leagues"
+  },
+  {
+   "id": 1525136,
+   "name": "Utah County Tennis Flex Leagues"
+  },
+  {
+   "id": 12869,
+   "name": "Denver Tennis Flex Leagues"
+  },
+  {
+   "id": 12555,
+   "name": "Southern Utah Tennis Flex Leagues"
+  },
+  {
+   "id": 1265603,
+   "name": "Calgary Tennis Flex Leagues"
+  },
+  {
+   "id": 7658,
+   "name": "Midtown Le Sporting Club Sanctuaire"
+  },
+  {
+   "id": 11154,
+   "name": "San Diego Tennis Flex Leagues"
+  },
+  {
+   "id": 11899,
+   "name": "Ventura County Tennis Flex Leagues"
+  },
+  {
+   "id": 775672,
+   "name": "Vancouver Tennis Flex Leagues"
+  },
+  {
+   "id": 1635542,
+   "name": "South Bay Los Angeles Flex Leagues"
+  },
+  {
+   "id": 12073,
+   "name": "California Central Valley Flex Leagues"
+  },
+  {
+   "id": 982348,
+   "name": "Central Oregon Tennis Flex Leagues"
+  },
+  {
+   "id": 12695,
+   "name": "Portland Tennis Flex Leagues"
+  },
+  {
+   "id": 831374,
+   "name": "North County Tennis Flex Leagues"
+  },
+  {
+   "id": 1923461,
+   "name": "Imperial Valley Tennis Flex Leagues"
+  },
+  {
+   "id": 12772,
+   "name": "Las Vegas Tennis Flex Leagues"
+  },
+  {
+   "id": 12204,
+   "name": "Los Angeles Tennis Flex Leagues"
+  },
+  {
+   "id": 1876481,
+   "name": "Riverside Tennis Flex Leagues"
+  },
+  {
+   "id": 13066,
+   "name": "Phoenix Tennis Flex Leagues"
+  },
+  {
+   "id": 13132,
+   "name": "Orange County Tennis Flex Leagues"
+  },
+  {
+   "id": 14019,
+   "name": "Seattle Tennis Flex Leagues"
+  },
+  {
+   "id": 12644,
+   "name": "East Bay Tennis Flex Leagues"
+  },
+  {
+   "id": 10754,
+   "name": "South Bay Tennis Flex Leagues"
+  },
+  {
+   "id": 12065,
+   "name": "Kareem Gobran - Tennis Newport Beach"
+  },
+  {
+   "id": 14020,
+   "name": "Twin Cities Tennis Flex Leagues"
+  },
+  {
+   "id": 15269,
+   "name": "David Ensignia Tennis Academy"
+  },
+  {
+   "id": 1521180,
+   "name": "Club de Tenis La Paz"
+  },
+  {
+   "id": 1262140,
+   "name": "Isla Del Sol Yacht and Country Club "
+  },
+  {
+   "id": 1615052,
+   "name": "Boston Tennis"
+  },
+  {
+   "id": 616286,
+   "name": "Pine Lake Country Club"
+  },
+  {
+   "id": 1950931,
+   "name": "Heffron Park Tennis Centre"
+  },
+  {
+   "id": 10831,
+   "name": "Vince Barclay Tennis"
+  },
+  {
+   "id": 986614,
+   "name": "Kellert Tennis "
+  },
+  {
+   "id": 11366,
+   "name": "Tennis Temple"
+  },
+  {
+   "id": 1919737,
+   "name": "TD Tennis Club"
+  },
+  {
+   "id": 13792,
+   "name": "Sistemas Deportivos SPA"
+  },
+  {
+   "id": 1934613,
+   "name": "ME TENNIS ACADEMY"
+  },
+  {
+   "id": 1852154,
+   "name": "Arena Winner Santa Barbara"
+  },
+  {
+   "id": 1902922,
+   "name": "Central Court Series"
+  },
+  {
+   "id": 3006,
+   "name": "Carson Newman University - M"
+  },
+  {
+   "id": 9266,
+   "name": "Salt Lake Tennis and Health Club"
+  },
+  {
+   "id": 1671262,
+   "name": "Strategy Sports Club"
+  },
+  {
+   "id": 857826,
+   "name": "Lotus Academy"
+  },
+  {
+   "id": 226,
+   "name": "Casely Tennis Academy USA"
+  },
+  {
+   "id": 1708647,
+   "name": "Guayaquil Tennis Tour"
+  },
+  {
+   "id": 1643009,
+   "name": "Ras Al Hamra Recreation Centre Tennis Tournaments"
+  }
+ ],
  "utr": 0,
  "ta": 102,
  "events": [
@@ -1003,6 +1387,31 @@
    "ball": "?"
   },
   {
+   "name": "2027 Kooyong Lawn Tennis Club Championships",
+   "date": "2027-02-11",
+   "url": "https://tournaments.tennis.com.au/sport/tournament?id=C3F44A0D-7A40-45C2-97D3-75F610ECDFD6",
+   "src": "ta",
+   "km": 6,
+   "where": "Kooyong",
+   "saw_divisions": true,
+   "tabs_read": [
+    "Overview",
+    "Matches",
+    "Players"
+   ],
+   "regEnd": "2027-01-28",
+   "opens": "2026-12-14",
+   "divisionCount": 54,
+   "ages": [
+    11,
+    13,
+    14,
+    15,
+    20
+   ],
+   "ball": "?"
+  },
+  {
    "name": "2027 OC JC RSYLTC Club Championships",
    "date": "2027-02-11",
    "url": "https://tournaments.tennis.com.au/sport/tournament?id=54AB1D74-3B31-4CE8-96C4-ADD62AB91785",
@@ -1025,31 +1434,6 @@
     18
    ],
    "ball": "green"
-  },
-  {
-   "name": "2027 OC JC Kooyong Lawn Tennis Club Championships",
-   "date": "2027-02-12",
-   "url": "https://tournaments.tennis.com.au/sport/tournament?id=C3F44A0D-7A40-45C2-97D3-75F610ECDFD6",
-   "src": "ta",
-   "km": 6,
-   "where": "Kooyong",
-   "saw_divisions": true,
-   "tabs_read": [
-    "Overview",
-    "Matches",
-    "Players"
-   ],
-   "regEnd": "2027-01-28",
-   "opens": "2026-12-14",
-   "divisionCount": 54,
-   "ages": [
-    11,
-    13,
-    14,
-    15,
-    20
-   ],
-   "ball": "?"
   },
   {
    "name": "2027 OC Bendigo Bank Future Aces Open Championships Taylors Lakes",
