@@ -1,14 +1,11 @@
 name: Harvest events
 on:
   schedule:
-    - cron: "0 20,0,4,8 * * *"   # 7am, 11am, 3pm, 7pm Melbourne
+    - cron: "0 4,8,12,16 * * *"   # 10:00, 14:00, 18:00, 22:00 IST
   push:
     paths: ["events.py"]
 permissions:
   contents: write
-concurrency:
-  group: harvest
-  cancel-in-progress: false
 jobs:
   harvest:
     runs-on: ubuntu-latest
@@ -24,5 +21,15 @@ jobs:
           git config user.email "bot@users.noreply.github.com"
           git add events.json
           git commit -m "harvest: tournament events" || echo "no change"
-          git pull --rebase --autostash origin main
-          git push
+          for i in 1 2 3 4 5; do
+            if git pull --rebase --autostash origin main; then
+              if git push; then echo "pushed"; exit 0; fi
+            fi
+            # a conflicting code change on main must never lose the harvest:
+            git rebase --abort 2>/dev/null || true
+            git checkout --ours -- events.json 2>/dev/null || true
+            git add events.json
+            git rebase --continue --no-edit 2>/dev/null || git commit -am "harvest: tournament events" || true
+            sleep 8
+          done
+          git push || echo "could not push the harvest"

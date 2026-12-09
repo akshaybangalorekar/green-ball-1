@@ -73,8 +73,14 @@ def load_clubs():
     global HOME_CLUBS
     try:
         state = json.loads(pathlib.Path("state.json").read_text())
-        HOME_CLUBS = [c for c in (state.get("clubs") or [])
-                      if isinstance(c, dict) and c.get("id") and c.get("name")]
+        raw = state.get("clubs") or []
+        HOME_CLUBS = [c for c in raw if isinstance(c, dict) and c.get("id") and c.get("name")]
+        for c in raw:
+            if isinstance(c, str) and c.strip():
+                for cid, nm in UTR_CLUBS.items():
+                    if nm.strip().lower() == c.strip().lower():
+                        HOME_CLUBS.append({"id": cid, "name": nm})
+                        break
     except Exception:
         HOME_CLUBS = []
     print(f"Home clubs: {[(c['id'], c['name'][:30]) for c in HOME_CLUBS]}")

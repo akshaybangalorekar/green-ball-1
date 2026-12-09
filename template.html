@@ -3753,6 +3753,8 @@ function settingsSheet() {
                 ${(r.gone || []).length} gone</p>
                 <table class="tagtable"><tbody>${rows || `<tr><td colspan="2">No changes.</td></tr>`}</tbody></table>`;
             })()}
+            <button class="btn ghost small" id="runHarvest" style="margin-top:12px">Run harvest now</button>
+            <p style="margin-top:6px" class="dimtext">Needs the saved token to have Actions read and write.</p>
           </div>
         </details>
       </div>
@@ -3801,6 +3803,29 @@ function bindVisitorBadge() {
 
 function bindSheet() {
   bindVisitorBadge();
+  const rh = $("#runHarvest");
+  if (rh) rh.onclick = async () => {
+    const tok = syncToken();
+    if (!tok) { showToast("Add the sync token first"); return; }
+    rh.disabled = true; rh.textContent = "Starting…";
+    try {
+      const r = await fetch("https://api.github.com/repos/akshaybangalorekar/green-ball-1/actions/workflows/harvest.yml/dispatches", {
+        method: "POST",
+        headers: { Authorization: "Bearer " + tok, Accept: "application/vnd.github+json", "Content-Type": "application/json" },
+        body: JSON.stringify({ ref: "main" }),
+      });
+      if (r.status === 204) {
+        window.__harvest = { status: "in_progress", started: new Date().toISOString() };
+        showToast("Harvest started — the list updates in a few minutes");
+        renderAll();
+      } else if (r.status === 403 || r.status === 404) {
+        showToast("Token needs Actions read and write");
+      } else {
+        showToast("Could not start the harvest (" + r.status + ")");
+      }
+    } catch (e) { showToast("Could not reach GitHub"); }
+    rh.disabled = false; rh.textContent = "Run harvest now";
+  };
   const pc = $("#pickClubs");
   if (pc) pc.onclick = () => {
     const clubs = (window.__clubs || []).slice().sort((a, b) => a.name.localeCompare(b.name));
