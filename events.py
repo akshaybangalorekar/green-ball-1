@@ -5,7 +5,8 @@ import pathlib, re, math, datetime, zoneinfo, urllib.request, urllib.parse, time
 DEFAULT_HOME = (-37.8447, 145.0694)   # Carnegie 3163
 HOME = DEFAULT_HOME
 HOME_CLUBS = []
-UTR_CLUBS = {}   # chosen in the app; their events always show, whatever the registration state
+UTR_CLUBS = {}
+REJECTED = []   # what never reaches the app, and why   # chosen in the app; their events always show, whatever the registration state
 
 
 def load_home():
@@ -186,6 +187,8 @@ def utr_events():
             continue
         d = km(HOME, (lat, lng))
         if d > RADIUS_KM:
+            REJECTED.append({"name": (src.get("name") or "").strip(),
+                             "reason": f"{round(d)} km away — outside {RADIUS_KM} km"})
             continue
         _b = find_band(src)
         sch = src.get("eventSchedule") or {}
@@ -509,6 +512,7 @@ with sync_playwright() as _pw:
         if why:
             if "adaptive" in str(why):
                 print(f"HIDE adaptive: {e['name'][:50]}")
+                REJECTED.append({"name": e["name"], "reason": "disability or adaptive category"})
                 continue
             e["dropped"] = why
             print(f"TAGGED dropped ({why}):", e["name"][:48])
@@ -547,6 +551,11 @@ club_index = dict(UTR_CLUBS)
 for c in HOME_CLUBS:
     club_index[c["id"]] = c["name"]
 
+today_iso = datetime.datetime.now(zoneinfo.ZoneInfo("Australia/Melbourne")).date().isoformat()
+for e in events:
+    if (e.get("date") or "") < today_iso:
+        REJECTED.append({"name": e["name"], "reason": "already played — kept for the record"})
+
 run_report = {
     "added": sorted(cur_names - prev_names)[:60],
     "gone": sorted(prev_names - cur_names)[:60],
@@ -558,6 +567,7 @@ out = {"generated": datetime.datetime.utcnow().isoformat(timespec="seconds") + "
        "count": len(events),
        "dropped": sum(1 for e in events if e.get("dropped")),
        "run": run_report,
+       "rejected": REJECTED[:200],
        "clubs": [{"id": k, "name": v} for k, v in club_index.items() if v],
        "utr": sum(1 for e in events if e["src"] == "utr"),
        "ta": sum(1 for e in events if e["src"] == "ta"),

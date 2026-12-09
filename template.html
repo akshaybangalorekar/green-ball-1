@@ -2369,6 +2369,7 @@ async function loadLive() {
       window.__clubs = Array.isArray(d.clubs) ? d.clubs : [];
       window.__eventsStamp = d.generated;
       window.__eventsRun = d.run || null;
+      window.__rejected = Array.isArray(d.rejected) ? d.rejected : [];
       renderAll();
     }
   } catch (e) {}
@@ -3757,12 +3758,38 @@ function settingsSheet() {
                   <i>${esc(f.reason || "")}</i></td></tr>`),
                 ...(r.gone || []).map((n) => `<tr><td class="no">gone</td><td>${esc(n)}</td></tr>`),
               ].join("");
+              const rej = (window.__rejected || []);
+              const taggedRows = (r.tagged || r.filtered || []).map((f) => `<tr><td class="no">tagged</td>
+                <td>${esc(f.name)}<i>${esc(f.reason || "")}</i></td></tr>`).join("");
+              const rejRows = rej.map((f) => `<tr><td class="no">removed</td>
+                <td>${esc(f.name)}<i>${esc(f.reason || "")}</i></td></tr>`).join("");
+              const moved = (r.added || []).length + (r.gone || []).length;
               return `<p style="margin-top:14px"><b>Harvester snapshot</b> · last run ${esc(when)} ·
                 ${(r.added || []).length} added · ${(r.tagged || r.filtered || []).length} tagged ·
-                ${(r.gone || []).length} gone</p>
+                ${rej.length} removed · ${(r.gone || []).length} gone</p>
                 <p class="caption" style="margin:0 0 6px">Added = new to the list. Tagged = kept, with the
-                  reason shown on the card. Gone = no longer on the source.</p>
-                <table class="tagtable"><tbody>${rows || `<tr><td colspan="2">No changes.</td></tr>`}</tbody></table>`;
+                  reason on the card. Removed = never shown. Gone = no longer on the source.</p>
+
+                <details class="ios-det" style="border-top:1px solid var(--line-soft)">
+                  <summary>Tagged and still shown — ${(r.tagged || r.filtered || []).length}</summary>
+                  <div class="ios-detbody"><table class="tagtable"><tbody>
+                    ${taggedRows || `<tr><td colspan="2">Nothing tagged.</td></tr>`}</tbody></table></div>
+                </details>
+
+                <details class="ios-det" style="border-top:1px solid var(--line-soft)">
+                  <summary>Removed and never shown — ${rej.length}</summary>
+                  <div class="ios-detbody"><table class="tagtable"><tbody>
+                    ${rejRows || `<tr><td colspan="2">Nothing removed.</td></tr>`}</tbody></table></div>
+                </details>
+
+                <details class="ios-det" style="border-top:1px solid var(--line-soft)">
+                  <summary>Added or gone — ${moved}</summary>
+                  <div class="ios-detbody"><table class="tagtable"><tbody>
+                    ${(r.added || []).map((n) => `<tr><td class="yes">added</td><td>${esc(n)}</td></tr>`).join("")}
+                    ${(r.gone || []).map((n) => `<tr><td class="no">gone</td><td>${esc(n)}</td></tr>`).join("")}
+                    ${moved ? "" : `<tr><td colspan="2">Nothing moved.</td></tr>`}
+                  </tbody></table></div>
+                </details>`;
             })()}
             <button class="btn ghost small" id="runHarvest" style="margin-top:12px">Run harvest now</button>
             <p style="margin-top:6px" class="dimtext">Needs the saved token to have Actions read and write.</p>
