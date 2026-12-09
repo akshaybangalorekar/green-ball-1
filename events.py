@@ -1,6 +1,6 @@
 """Harvest junior tournaments near Carnegie 3163 from UTR and Tennis Australia."""
 import json
-import pathlib, re, math, datetime, urllib.request, urllib.parse, time
+import pathlib, re, math, datetime, zoneinfo, urllib.request, urllib.parse, time
 
 DEFAULT_HOME = (-37.8447, 145.0694)   # Carnegie 3163
 HOME = DEFAULT_HOME
@@ -47,6 +47,20 @@ def jget(url):
         return None
 
 # ---------- UTR (public JSON API) ----------
+def mel_date(utc):
+    """UTR gives eventStartUtc; the date a family cares about is the Melbourne one.
+    2026-12-11T23:00:00Z is 12 December in Melbourne, not the 11th."""
+    if not utc:
+        return None
+    try:
+        t = datetime.datetime.fromisoformat(utc.replace("Z", "+00:00"))
+        if t.tzinfo is None:
+            t = t.replace(tzinfo=datetime.timezone.utc)
+        return t.astimezone(zoneinfo.ZoneInfo("Australia/Melbourne")).date().isoformat()
+    except Exception:
+        return (utc or "")[:10] or None
+
+
 def find_band(obj):
     """Any numeric utrMin/utrMax anywhere in the event, including inside divisions."""
     lo = hi = None
@@ -125,7 +139,7 @@ def utr_club_events(clubs):
             if words and not all(w in blob for w in words):
                 continue
             sch = src.get("eventSchedule") or {}
-            start_d = (sch.get("eventStartUtc") or "")[:10] or None
+            start_d = mel_date(sch.get("eventStartUtc"))
             if not start_d or not name or name.lower() in seen:
                 continue
             seen.add(name.lower())
@@ -167,7 +181,7 @@ def utr_events():
             continue
         _b = find_band(src)
         sch = src.get("eventSchedule") or {}
-        start = (sch.get("eventStartUtc") or "")[:10] or None
+        start = mel_date(sch.get("eventStartUtc"))
         details = src.get("details") or ""
         info = {}
         m = re.search(r"number of matches\s*:?\s*([^\n]{3,60})", details, re.I)
