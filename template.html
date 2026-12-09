@@ -3664,16 +3664,6 @@ function settingsSheet() {
 
     ${pathUnlocked() ? `<details class="ios-det" id="roadmapSettings"${window.__roadmapOpen ? " open" : ""}><summary>Roadmap settings</summary>
       <div class="ios-detbody">
-        <div class="ios-row col"><b>Sync across devices</b>
-          <small>Paste a fine-grained GitHub token with Contents read and write on this repository.
-            It is stored on this device only.</small>
-          <div class="syncrow">
-            <input id="syncToken" class="pin-input" type="password" placeholder="github_pat_…"
-              value="${syncToken() ? "\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022" : ""}">
-            <button class="ios-btn" id="syncSave">Save</button>
-          </div>
-          <span id="syncStatus" class="dimtext" style="margin-top:6px;display:block">${esc(syncState)}</span>
-        </div>
         <div class="ios-row"><span class="ios-label">Age</span>
           <input class="ios-input" id="ageInput" type="number" min="4" max="18" step="1" inputmode="numeric"
                  value="${MY_AGE()}" placeholder="11">
@@ -3704,6 +3694,18 @@ function settingsSheet() {
         <div class="ios-row"><span class="ios-label">Sync</span>
           <span class="ios-value syncwhen">${window.__eventsStamp ? melTime(window.__eventsStamp) : "—"}
             → ${esc(nextSync())}</span></div>
+        <div class="ios-row col" style="border-top:1px solid var(--line-soft)"><b>Settings sync across devices</b>
+          <small>Carries your entered events, passed list, UTR history, code and postcode between your
+            devices. It does not fetch events — the harvester does that. Paste a fine-grained GitHub token
+            with Contents read and write; it stays on this device only.</small>
+          <div class="syncrow">
+            <input id="syncToken" class="pin-input" type="password" placeholder="github_pat_…"
+              value="${syncToken() ? "\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022" : ""}">
+            <button class="ios-btn" id="syncSave">Save</button>
+          </div>
+          <span id="syncStatus" class="dimtext" style="margin-top:6px;display:block">${esc(syncState)}</span>
+        </div>
+
         <details class="ios-det" style="border-top:1px solid var(--line-soft)">
           <summary>How this list is built</summary>
           <div class="ios-detbody">
