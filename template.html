@@ -618,6 +618,9 @@
   .typefilter { max-width: 100%; }
   .evmeta { overflow-wrap: anywhere; }
   .ev:last-of-type { border-bottom: 0; }
+  .clubtag { display: inline-block; background: #6b3fa0; color: #fff; border-radius: 6px;
+    padding: 2px 8px; font-family: var(--mono); font-size: 9px; font-weight: 700; letter-spacing: .06em;
+    text-transform: uppercase; margin-bottom: 6px; }
   .evtop { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
   .evdate { font-family: var(--display); font-weight: 800; font-size: 15px; white-space: nowrap; }
   .evtier { font-family: var(--mono); font-size: 9.5px; font-weight: 700; letter-spacing: .07em;
@@ -2269,7 +2272,7 @@ let LIVE = null;
 function liveEvents() {
   if (!LIVE) return null;
   return LIVE.map((e) => ({
-    n: e.name, d: e.date, u: e.url, src: e.src,
+    n: e.name, d: e.date, u: e.url, src: e.src, club: !!e.club,
     s: e.where || "", dr: e.km != null ? `${e.km} km` : "",
     e: e.src === "utr" ? "UTR event" : "Tennis Australia",
     t: /jds/i.test(e.name) ? "JDS" : /j?250/i.test(e.name) ? "J250"
@@ -2773,6 +2776,7 @@ function viewPathway() {
     ? `<p class="fresh running">Harvester running — the list below is the last completed one. Check back in a few minutes.</p>`
     : "";
   const shown = up.filter((e) => {
+    if (e.club) return true;                    // his own club always shows
     if (typeSel !== "all" && e.t !== typeSel) return false;
     if (HIDE.closed && e.closed) return false;
     if (HIDE.ineligible && (e.dropped || e.note)) return false;
@@ -2816,6 +2820,7 @@ function viewPathway() {
       : e.note ? { label: "Members only", cls: "no" }
       : (PRIORITY[e.p] || { label: e.p, cls: "" });
     return `<div class="ev${PICKED_DAY && e.d === PICKED_DAY ? " dayhit" : ""}" data-evname="${esc(e.n)}" data-evdate="${esc(e.d)}">
+    ${e.club ? `<span class="clubtag">Your club</span>` : ""}
       <div class="evtop"><span class="evdate">${fmtShort(e.d)}<i class="dow">${fmtDay(e.d)}</i></span><span class="evtier">${esc(e.t)}</span>
         ${srcChip(e)}
         <button class="whybtn" data-whybtn="1">Why</button>

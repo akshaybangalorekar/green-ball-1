@@ -4,6 +4,7 @@ import pathlib, re, math, datetime, urllib.request, urllib.parse, time
 
 DEFAULT_HOME = (-37.8447, 145.0694)   # Carnegie 3163
 HOME = DEFAULT_HOME
+HOME_CLUB = "East Malvern Tennis Club"   # his club — always shown, whatever the registration state
 
 
 def load_home():
@@ -64,6 +65,42 @@ def find_band(obj):
         elif isinstance(o, list):
             stack.extend(o)
     return lo, hi
+
+
+def utr_club_events():
+    """Events at his own club — these are usually members-only, so the open-registration
+    search never returns them."""
+    out = []
+    url = ("https://api.utrsports.net/v2/search/events?top=100&searchOrigin=searchPage"
+           "&showTennisContent=true&showPickleballContent=false"
+           f"&utrType=verified&utrTeamType=singles"
+           f"&latitude={HOME[0]}&longitude={HOME[1]}&distance=50")
+    data = jget(url)
+    if not data:
+        return out
+    needle = HOME_CLUB.lower()
+    for h in data.get("hits", []):
+        src = h.get("source") or {}
+        blob = " ".join(str(src.get(k) or "") for k in ("name", "venueName", "clubName", "locationName")).lower()
+        if needle not in blob:
+            continue
+        loc = (src.get("eventLocations") or [{}])[0]
+        lat, lng = loc.get("lat"), loc.get("lng")
+        d = km(HOME, (lat, lng)) if lat is not None and lng is not None else None
+        sch = src.get("eventSchedule") or {}
+        start = (sch.get("eventStartUtc") or "")[:10] or None
+        if not start:
+            continue
+        out.append({
+            "name": (src.get("name") or "").strip(),
+            "d": start,
+            "src": "UTR",
+            "t": "CLUB",
+            "club": True,
+            "km": round(d, 1) if d is not None else None,
+            "id": src.get("id"),
+        })
+    return out
 
 
 def utr_events():
@@ -385,6 +422,8 @@ def dedupe_key(e):
 
 load_home()
 raw_utr = utr_events()
+club_events = utr_club_events()
+print(f"Club events at {HOME_CLUB}: {len(club_events)}")
 raw_ta = ta_events()
 pool = []
 for e in raw_utr + raw_ta:
@@ -409,6 +448,17 @@ with sync_playwright() as _pw:
         kept.setdefault(dedupe_key(e), e)
     _b.close()
 events = list(kept.values())
+
+# his own club's events are never dropped and never hidden, whatever their state
+have = {(e.get("name") or "").strip().lower() for e in events}
+for ce in club_events:
+    key = (ce.get("name") or "").strip().lower()
+    if not key or key in have:
+        continue
+    ce["note"] = "Your club — members-only or internal entry"
+    events.append(ce)
+    have.add(key)
+
 events.sort(key=lambda e: (e["date"], e["src"] != "utr", e["name"]))  # by date, merged
 print("after eligibility + dedupe:", len(events), "of", len(pool))
 
