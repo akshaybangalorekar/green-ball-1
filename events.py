@@ -132,7 +132,7 @@ def utr_club_events(clubs):
             lat, lng = loc.get("lat"), loc.get("lng")
             d = km(HOME, (lat, lng)) if lat is not None and lng is not None else None
             out.append({
-                "name": name, "d": start_d, "src": "UTR", "t": "CLUB", "club": True,
+                "name": name, "date": start_d, "src": "utr", "t": "CLUB", "club": True,
                 "clubId": (src.get("club") or {}).get("id"),
                 "clubName": (src.get("club") or {}).get("name"),
                 "km": round(d, 1) if d is not None else None,
