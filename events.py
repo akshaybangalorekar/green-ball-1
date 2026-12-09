@@ -4,7 +4,7 @@ import pathlib, re, math, datetime, urllib.request, urllib.parse, time
 
 DEFAULT_HOME = (-37.8447, 145.0694)   # Carnegie 3163
 HOME = DEFAULT_HOME
-HOME_CLUB = "East Malvern Tennis Club"   # his club — always shown, whatever the registration state
+HOME_CLUBS = []   # chosen in the app; their events always show, whatever the registration state
 
 
 def load_home():
@@ -67,6 +67,17 @@ def find_band(obj):
     return lo, hi
 
 
+def load_clubs():
+    """The clubs picked in the app — never hardcoded."""
+    global HOME_CLUBS
+    try:
+        state = json.loads(pathlib.Path("state.json").read_text())
+        HOME_CLUBS = [c.strip().lower() for c in (state.get("clubs") or []) if c and c.strip()]
+    except Exception:
+        HOME_CLUBS = []
+    print(f"Home clubs: {len(HOME_CLUBS)} {HOME_CLUBS[:4]}")
+
+
 def utr_club_events():
     """Events at his own club — these are usually members-only, so the open-registration
     search never returns them."""
@@ -78,11 +89,12 @@ def utr_club_events():
     data = jget(url)
     if not data:
         return out
-    needle = HOME_CLUB.lower()
+    if not HOME_CLUBS:
+        return out
     for h in data.get("hits", []):
         src = h.get("source") or {}
         blob = " ".join(str(src.get(k) or "") for k in ("name", "venueName", "clubName", "locationName")).lower()
-        if needle not in blob:
+        if not any(c in blob for c in HOME_CLUBS):
             continue
         loc = (src.get("eventLocations") or [{}])[0]
         lat, lng = loc.get("lat"), loc.get("lng")
@@ -421,9 +433,10 @@ def dedupe_key(e):
 
 
 load_home()
+load_clubs()
 raw_utr = utr_events()
 club_events = utr_club_events()
-print(f"Club events at {HOME_CLUB}: {len(club_events)}")
+print(f"Club events at your clubs: {len(club_events)}")
 raw_ta = ta_events()
 pool = []
 for e in raw_utr + raw_ta:
