@@ -144,18 +144,22 @@ def utr_club_events(clubs):
                 continue
             seen.add(name.lower())
             lat, lng = loc.get("lat"), loc.get("lng")
-            if lat is None or lng is None:
-                continue                      # no location, no way to judge the distance
-            d = km(HOME, (lat, lng))
-            if d > RADIUS_KM:
-                continue                      # your keywords do not override the radius
+            d = km(HOME, (lat, lng)) if lat is not None and lng is not None else None
+            name_hit = bool(words) and all(w in name.lower() for w in words)
+            if d is None or d > RADIUS_KM:
+                # UTR sometimes carries the club's billing address, not the courts
+                # (East Malvern's championships read 178 km). Only trust a far-away
+                # distance against an event that does NOT name the club in its title.
+                if not name_hit:
+                    continue
+                d = None                       # keep it, but claim no distance
             out.append({
                 "name": name, "date": start_d, "src": "utr", "t": "CLUB", "club": True,
                 "clubId": (src.get("club") or {}).get("id"),
                 "clubName": (src.get("club") or {}).get("name"),
-                "km": round(d, 1),
+                "km": round(d, 1) if d is not None else None,
                 "id": src.get("id"),
-                "note": "Your club",
+
             })
             kept += 1
         print(f"club '{term}' (searched '{search_term}'): {len(hits)} hits, {kept} kept")
