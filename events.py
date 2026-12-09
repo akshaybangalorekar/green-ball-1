@@ -144,12 +144,16 @@ def utr_club_events(clubs):
                 continue
             seen.add(name.lower())
             lat, lng = loc.get("lat"), loc.get("lng")
-            d = km(HOME, (lat, lng)) if lat is not None and lng is not None else None
+            if lat is None or lng is None:
+                continue                      # no location, no way to judge the distance
+            d = km(HOME, (lat, lng))
+            if d > RADIUS_KM:
+                continue                      # your keywords do not override the radius
             out.append({
                 "name": name, "date": start_d, "src": "utr", "t": "CLUB", "club": True,
                 "clubId": (src.get("club") or {}).get("id"),
                 "clubName": (src.get("club") or {}).get("name"),
-                "km": round(d, 1) if d is not None else None,
+                "km": round(d, 1),
                 "id": src.get("id"),
                 "note": "Your club",
             })
