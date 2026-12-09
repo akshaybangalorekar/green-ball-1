@@ -88,7 +88,15 @@ def utr_club_events():
            f"&latitude={HOME[0]}&longitude={HOME[1]}&distance=50")
     data = jget(url)
     if not data:
+        print("club search: no response")
         return out
+    hits = data.get("hits", [])
+    print(f"club search: {len(hits)} unfiltered hits")
+    for h in hits[:60]:
+        src = h.get("source") or {}
+        blob = " ".join(str(src.get(k) or "") for k in ("name", "venueName", "clubName", "locationName"))
+        if "malvern" in blob.lower():
+            print("  MALVERN HIT:", blob[:110])
     if not HOME_CLUBS:
         return out
     for h in data.get("hits", []):
