@@ -622,7 +622,9 @@
   .typefilter { max-width: 100%; }
   .evmeta { overflow-wrap: anywhere; }
   .ev:last-of-type { border-bottom: 0; }
-  .clubtag { display: inline-block; background: #6b3fa0; color: #fff; border-radius: 6px;
+  .ev.fromclub { background: rgba(107,63,160,.06); border-left: 3px solid #6b3fa0;
+    padding-left: 11px; margin-left: -11px; border-radius: 0 10px 10px 0; }
+  .clubtag { display: inline-block; background: rgba(107,63,160,.16); color: #6b3fa0; border-radius: 6px;
     padding: 2px 8px; font-family: var(--mono); font-size: 9px; font-weight: 700; letter-spacing: .06em;
     text-transform: uppercase; margin-bottom: 6px; }
   .evtop { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
@@ -632,13 +634,14 @@
   .evpri { margin-left: auto; flex: 0 0 auto; font-family: var(--mono); font-size: 10.5px;
     font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-dim);
     padding: 5px 9px; border-radius: 6px; line-height: 1; white-space: nowrap; }
-  .evpri.go  { background: #d9722f; color: #fff; }
-  .evpri.reg { background: #6b3fa0; color: #fff; }
-  .evpri.no  { background: rgba(196,57,43,.10); color: #a5564b; border: 1px solid rgba(196,57,43,.22); }
-  .evpri.tg  { background: rgba(217,114,47,.16); color: #b45a1e; }
-  .evpri.lnp { background: rgba(61,103,86,.13); color: #4b6b5c; }
-  .evpri.cf  { background: rgba(46,158,91,.16); color: #1f7a48; }
+  /* one chip family — same weight, same saturation, only the hue changes */
+  .evpri.go  { background: rgba(46,158,91,.16);  color: #1f7a48; }   /* Book now   — green  */
+  .evpri.tg  { background: rgba(217,114,47,.16); color: #b45a1e; }   /* Good target — orange */
+  .evpri.no  { background: rgba(90,102,96,.13);  color: #5d6f64; }   /* grey: 10U only, members, invitational */
+  .evpri.cf  { background: rgba(46,158,91,.10);  color: #1f7a48; }   /* Comfortable — paler green */
+  .evpri.lnp { background: rgba(90,102,96,.13);  color: #5d6f64; }
   .evpri.nm  { background: rgba(47,111,181,.15); color: #245d9b; }
+  .evpri.reg { background: rgba(107,63,160,.16); color: #6b3fa0; }
   .evname { margin-top: 7px; font-size: 15.5px; font-weight: 500; line-height: 1.35; text-wrap: pretty; }
   .evmeta { margin-top: 3px; font-size: 12.5px; color: var(--ink-dim); line-height: 1.45; }
   .evfoot { margin-top: 7px; }
@@ -2734,6 +2737,8 @@ function viewPathway() {
           <span>Hide entries closed</span></label>
         <label class="enrol"><input type="checkbox" data-hide="ineligible" ${HIDE.ineligible ? "checked" : ""}>
           <span>Hide events he cannot enter</span></label>
+        <label class="enrol"><input type="checkbox" data-hide="members" ${HIDE.members ? "checked" : ""}>
+          <span>Hide members only and invitational</span></label>
       </div>
       <table class="tagtable">
         <tbody>
@@ -2742,8 +2747,8 @@ function viewPathway() {
           <tr><td><span class="evpri lnp">Level not published</span></td><td>Neither site states the standard. Check the divisions before entering.</td></tr>
           <tr><td><span class="evpri cf">Comfortable</span></td><td>Below his level — hot shots, red or orange ball, or a band well under him.</td></tr>
           <tr><td><span class="evpri nm">Need more time</span></td><td>A published band more than 1.0 above him.</td></tr>
-          <tr><td><span class="evpri no">Not eligible</span></td><td>He cannot enter, and the reason is shown underneath.</td></tr>
-          <tr><td><span class="evpri no">Members only</span></td><td>A junior event, but only for club members.</td></tr>
+          <tr><td><span class="evpri no">Not eligible</span></td><td>He cannot enter — "10U only", "15U only" and similar. Shown with the reason.</td></tr>
+          <tr><td><span class="evpri no">Members only</span></td><td>A junior event, but only for club members or by invitation.</td></tr>
         </tbody>
       </table>
       <p class="evkey"><b>Book now</b> — enter these · <b>Good target</b> — a stretch worth taking ·
@@ -2790,7 +2795,8 @@ function viewPathway() {
     if (e.club) return true;                    // his own club always shows
     if (typeSel !== "all" && e.t !== typeSel) return false;
     if (HIDE.closed && e.closed) return false;
-    if (HIDE.ineligible && (e.dropped || e.note)) return false;
+    if (HIDE.ineligible && e.dropped && !/member|invitation/i.test(String(e.dropped))) return false;
+    if (HIDE.members && /member|invitation/i.test(String(e.dropped || "") + " " + String(e.note || ""))) return false;
     return true;
   });
   const hiddenNote = (up.length !== shown.length)
@@ -2830,7 +2836,7 @@ function viewPathway() {
       : e.dropped ? (whyLabel(e.dropped) || { label: "Not eligible", cls: "no" })
       : e.note ? { label: "Members only", cls: "no" }
       : (PRIORITY[e.p] || { label: e.p, cls: "" });
-    return `<div class="ev${PICKED_DAY && e.d === PICKED_DAY ? " dayhit" : ""}" data-evname="${esc(e.n)}" data-evdate="${esc(e.d)}">
+    return `<div class="ev${PICKED_DAY && e.d === PICKED_DAY ? " dayhit" : ""}${e.club ? " fromclub" : ""}" data-evname="${esc(e.n)}" data-evdate="${esc(e.d)}">
     ${e.club ? `<span class="clubtag">Your club</span>` : ""}
       <div class="evtop"><span class="evdate">${fmtShort(e.d)}<i class="dow">${fmtDay(e.d)}</i></span><span class="evtier">${esc(e.t)}</span>
         ${srcChip(e)}
@@ -2906,8 +2912,6 @@ function viewPathway() {
     + fold("matches", "My Score Card", `${t.w}W · ${t.l}L`,
         `<p class="label">His UTR over time</p>
         ${historySVG()}
-        <p class="projnote">Since his birthday, ${fmtShort(BIRTHDAY)}. The line holds his last saved
-          rating on every day between entries — ${utrHistory().length} change${utrHistory().length === 1 ? "" : "s"} recorded.</p>
         <p class="label" style="margin-top:18px">His record</p>
         ${matchBody}
 `, false)
