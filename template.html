@@ -3838,8 +3838,14 @@ function bindSheet() {
   };
   const pc = $("#pickClubs");
   if (pc) pc.onclick = () => {
-    const clubs = (window.__clubs || []).slice().sort((a, b) => a.name.localeCompare(b.name));
-    const chosen = new Set(getClubs().map((c) => String(c.id != null ? c.id : c.name)));
+    const known = (window.__clubs || []).slice();
+    const knownNames = new Set(known.map((c) => (c.name || "").toLowerCase()));
+    getClubs().forEach((c) => {
+      const nm = c.name || String(c);
+      if (nm && !knownNames.has(nm.toLowerCase())) { known.push({ id: c.id || null, name: nm }); knownNames.add(nm.toLowerCase()); }
+    });
+    const clubs = known.sort((a, b) => a.name.localeCompare(b.name));
+    const chosen = new Set(getClubs().map((c) => String(c.id != null ? c.id : (c.name || c))));
     openSheet(`<div class="grab"></div>
       <button class="ovclose" data-close="1" aria-label="Close">×</button>
       <h3>Home clubs</h3>
@@ -3850,8 +3856,8 @@ function bindSheet() {
       <input class="pin-input" id="clubAdd" placeholder="Or type names, comma separated"
         style="width:100%;margin-bottom:10px">
       <div class="clublist">
-        ${clubs.map((c) => `<label class="clubpick"><input type="checkbox" value="${esc(String(c.id))}"
-          data-name="${esc(c.name)}" ${chosen.has(String(c.id)) ? "checked" : ""}><span>${esc(c.name)}</span></label>`).join("")
+        ${clubs.map((c) => `<label class="clubpick"><input type="checkbox" value="${esc(String(c.id != null ? c.id : c.name))}"
+          data-name="${esc(c.name)}" ${chosen.has(String(c.id != null ? c.id : c.name)) ? "checked" : ""}><span>${esc(c.name)}</span></label>`).join("")
           || "<p>No clubs yet — they appear after the next harvest.</p>"}
       </div>
       <button class="btn" id="clubDone" style="margin-top:14px;width:100%">Done</button>`);
@@ -3874,7 +3880,7 @@ function bindSheet() {
           picked.push({ id: null, name });
         }
       });
-      setClubs(picked); schedulePush(); closeSheet(); renderAll(); openSettings();
+      setClubs(picked); schedulePush(); window.__roadmapOpen = true; closeSheet(); renderAll(); openSettings();
       showToast(picked.length + " home club" + (picked.length === 1 ? "" : "s") + " saved");
     };
   };
