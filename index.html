@@ -3701,7 +3701,7 @@ function settingsSheet() {
           <button class="ios-btn" id="resetPass">Reset</button></div>
         <div class="ios-row"><span class="ios-label">Home club</span>
           <span class="ios-value" style="font-size:11px">${getClubs().length
-            ? esc(getClubs().map((c) => c.name).join(", ").slice(0, 28) + (getClubs().length > 1 ? " +" : ""))
+            ? esc(getClubs().map((c) => c.name || c).join(", ").slice(0, 26) + (getClubs().length > 1 ? " +" : ""))
             : "none"}</span>
           <button class="ios-btn" id="pickClubs">Choose</button></div>
         <div class="ios-row"><span class="ios-label">Roadmap code</span>
@@ -3836,13 +3836,15 @@ function bindSheet() {
   const pc = $("#pickClubs");
   if (pc) pc.onclick = () => {
     const clubs = (window.__clubs || []).slice().sort((a, b) => a.name.localeCompare(b.name));
-    const chosen = new Set(getClubs().map((c) => String(c.id)));
+    const chosen = new Set(getClubs().map((c) => String(c.id != null ? c.id : c.name)));
     openSheet(`<div class="grab"></div>
       <button class="ovclose" data-close="1" aria-label="Close">×</button>
       <h3>Home clubs</h3>
-      <p class="caption" style="margin:0 0 10px">These are UTR's own club names. Their events always
-        appear, even when entry is members-only or already closed.</p>
+      <p class="caption" style="margin:0 0 10px">Tick any club, or type a name. Whatever you choose is
+        searched on UTR each run, so its events appear even when entry is members-only or closed.</p>
       <input class="pin-input" id="clubSearch" placeholder="Search a club…" style="width:100%;margin-bottom:10px">
+      <input class="pin-input" id="clubAdd" placeholder="Or type a name, e.g. East Malvern"
+        style="width:100%;margin-bottom:10px">
       <div class="clublist">
         ${clubs.map((c) => `<label class="clubrow"><input type="checkbox" value="${esc(String(c.id))}"
           data-name="${esc(c.name)}" ${chosen.has(String(c.id)) ? "checked" : ""}><span>${esc(c.name)}</span></label>`).join("")
@@ -3859,8 +3861,12 @@ function bindSheet() {
     };
     const done = $("#clubDone");
     if (done) done.onclick = () => {
+      const typed = (($("#clubAdd") || {}).value || "").trim();
       const picked = [...document.querySelectorAll(".clubrow input:checked")]
-        .map((i) => ({ id: Number(i.value), name: i.dataset.name || "" }));
+        .map((i) => ({ id: Number(i.value) || null, name: i.dataset.name || "" }));
+      if (typed.length > 2 && !picked.some((c) => c.name.toLowerCase() === typed.toLowerCase())) {
+        picked.push({ id: null, name: typed });
+      }
       setClubs(picked); schedulePush(); closeSheet(); renderAll(); openSettings();
       showToast(picked.length + " home club" + (picked.length === 1 ? "" : "s") + " saved");
     };
