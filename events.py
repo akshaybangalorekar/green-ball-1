@@ -100,9 +100,16 @@ def utr_club_events(clubs):
         term = term.strip()
         if len(term) < 3:
             continue
+        # UTR's search is phrase based, so "Malvern East" returns nothing even though
+        # "East Malvern Tennis Club" exists. Query on the most distinctive word and do
+        # the word matching ourselves, so word order never matters.
+        words = [w for w in re.split(r"[^A-Za-z0-9]+", term.lower()) if len(w) > 2]
+        if not words:
+            continue
+        search_term = sorted(words, key=len, reverse=True)[0]
         q = urllib.parse.urlencode({"top": 20, "searchOrigin": "searchPage",
                                     "showTennisContent": "true", "showPickleballContent": "false",
-                                    "query": term})
+                                    "query": search_term})
         data = jget(f"https://api.utrsports.net/v2/search/events?{q}")
         if not data:
             print(f"club '{term}': no response")
@@ -115,7 +122,6 @@ def utr_club_events(clubs):
             loc = (src.get("eventLocations") or [{}])[0]
             blob = " ".join([name, str(loc.get("name") or ""),
                              str((src.get("club") or {}).get("name") or "")]).lower()
-            words = [w for w in re.split(r"[^a-z0-9]+", term.lower()) if len(w) > 2]
             if words and not all(w in blob for w in words):
                 continue
             sch = src.get("eventSchedule") or {}
@@ -134,7 +140,7 @@ def utr_club_events(clubs):
                 "note": "Your club",
             })
             kept += 1
-        print(f"club '{term}': {len(hits)} hits, {kept} kept")
+        print(f"club '{term}' (searched '{search_term}'): {len(hits)} hits, {kept} kept")
     return out
 
 
