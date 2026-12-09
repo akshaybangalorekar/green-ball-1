@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-09T18:04:41Z",
+ "generated": "2026-12-09T21:27:35Z",
  "count": 123,
  "dropped": 16,
  "run": {
@@ -72,6 +72,500 @@
    }
   ]
  },
+ "rejected": [
+  {
+   "name": "ST Catherine's closed utr Thursday 10th December 8am-12pm match play",
+   "reason": "713 km away — outside 60 km"
+  },
+  {
+   "name": "Washington DC Holiday Flex Matches: Dec 9th-Jan 20th, 12 Days of Giveaways",
+   "reason": "16378 km away — outside 60 km"
+  },
+  {
+   "name": "Fairfield/New Haven Holiday Flex Matches: Dec 9-Jan 20, 12 Days Giveaways",
+   "reason": "16765 km away — outside 60 km"
+  },
+  {
+   "name": "Tallahassee Holiday Flex Matches: Dec 9th-Jan 20th, 12 Days of Giveaways",
+   "reason": "15454 km away — outside 60 km"
+  },
+  {
+   "name": "Charlotte Holiday Flex Matches: Dec 9th-Jan 20th, 12 Days of Giveaways",
+   "reason": "15946 km away — outside 60 km"
+  },
+  {
+   "name": "Jacksonville Holiday Flex Matches: Dec 9th-Jan 20th, 12 Days of Giveaways",
+   "reason": "15678 km away — outside 60 km"
+  },
+  {
+   "name": "Albany Holiday Flex Matches: Dec 9th-Jan 20th, 12 Days of Giveaways",
+   "reason": "16710 km away — outside 60 km"
+  },
+  {
+   "name": "Athens Holiday Flex Matches: Dec 9th-Jan 20th, 12 Days of Giveaways",
+   "reason": "15681 km away — outside 60 km"
+  },
+  {
+   "name": "Orlando Holiday Flex Matches: Dec 9th-Jan 20th, 12 Days of Giveaways",
+   "reason": "15619 km away — outside 60 km"
+  },
+  {
+   "name": "Baltimore Holiday Flex Matches: Dec 9th-Jan 20th, 12 Days of Giveaways",
+   "reason": "16422 km away — outside 60 km"
+  },
+  {
+   "name": "Wake County Holiday Flex Matches: Dec 9th-Jan 20th, 12 Days of Giveaways",
+   "reason": "16155 km away — outside 60 km"
+  },
+  {
+   "name": "Dalton Holiday Flex Matches: Dec 9th-Jan 20th, 12 Days of Giveaways",
+   "reason": "15574 km away — outside 60 km"
+  },
+  {
+   "name": "San Miguel de Allende Holiday Flex Matches: Dec 9th-Jan 20th",
+   "reason": "13502 km away — outside 60 km"
+  },
+  {
+   "name": "Wilmington Holiday Flex Matches: Dec 9th-Jan 20th, 12 Days of Giveaways",
+   "reason": "16167 km away — outside 60 km"
+  },
+  {
+   "name": "Charlottesville Holiday Flex Matches: Dec 9th-Jan 20th, 12 Days of Giveaway",
+   "reason": "16234 km away — outside 60 km"
+  },
+  {
+   "name": "Pinellas County Holiday Flex Matches: Dec 9th-Jan 20th, 12 Days of Giveaway",
+   "reason": "15463 km away — outside 60 km"
+  },
+  {
+   "name": "Ottawa Holiday Flex Matches: Dec 9th-Jan 20th, 12 Days of Giveaways",
+   "reason": "16566 km away — outside 60 km"
+  },
+  {
+   "name": "Lexington Holiday Flex Matches: Dec 9th-Jan 20th, 12 Days of Giveaways",
+   "reason": "15723 km away — outside 60 km"
+  },
+  {
+   "name": "Richmond Holiday Flex Matches: Dec 9th-Jan 20th, 12 Days of Giveaways",
+   "reason": "16310 km away — outside 60 km"
+  },
+  {
+   "name": "Westchester County Holiday Flex Matches: Dec 9-Jan 20, 12 Days of Giveaways",
+   "reason": "16690 km away — outside 60 km"
+  },
+  {
+   "name": "Toronto Holiday Flex Matches: Dec 9th-Jan 20th",
+   "reason": "16283 km away — outside 60 km"
+  },
+  {
+   "name": "Philadelphia Holiday Flex Matches: Dec 9th-Jan 20th, 12 Days of Giveaways",
+   "reason": "16557 km away — outside 60 km"
+  },
+  {
+   "name": "Queens & Long Island Holiday Flex Matches: Dec 9-Jan 20",
+   "reason": "16680 km away — outside 60 km"
+  },
+  {
+   "name": "Massachusetts Holiday Flex Matches: Dec 9th-Jan 20th, 12 Days of Giveaways",
+   "reason": "16928 km away — outside 60 km"
+  },
+  {
+   "name": "Sarasota & Bradenton Holiday Flex Matches: Dec 9-Jan 20, 12 Days Giveaways",
+   "reason": "15457 km away — outside 60 km"
+  },
+  {
+   "name": "Manhattan Holiday Flex Matches: Dec 9th-Jan 20th, 12 Days of Giveaways",
+   "reason": "16670 km away — outside 60 km"
+  },
+  {
+   "name": "Ann Arbor Holiday Flex Matches: Dec 9th-Jan 20th, 12 Days of Giveaways",
+   "reason": "15892 km away — outside 60 km"
+  },
+  {
+   "name": "Tampa Holiday Flex Matches: Dec 9th-Jan 20th, 12 Days of Giveaways",
+   "reason": "15495 km away — outside 60 km"
+  },
+  {
+   "name": "Baton Rouge Holiday Flex Matches: Dec 9th-Jan 20th, 12 Days of Giveaways",
+   "reason": "14853 km away — outside 60 km"
+  },
+  {
+   "name": "Chicago Holiday Flex Matches: Dec 9th-Jan 20th, 12 Days of Giveaways",
+   "reason": "15568 km away — outside 60 km"
+  },
+  {
+   "name": "San Antonio Holiday Flex Matches: Dec 9th-Jan 20th, 12 Days of Giveaways",
+   "reason": "14170 km away — outside 60 km"
+  },
+  {
+   "name": "Houston Holiday Flex Matches: Dec 9th-Jan 20th, 12 Days of Giveaways",
+   "reason": "14457 km away — outside 60 km"
+  },
+  {
+   "name": "River/Bayou Parishes Holiday Flex Matches: Dec 9-Jan 20, 12 Days Giveaways",
+   "reason": "14902 km away — outside 60 km"
+  },
+  {
+   "name": "New Orleans Holiday Flex Matches: Dec 9th-Jan 20th, 12 Days of Giveaways",
+   "reason": "14925 km away — outside 60 km"
+  },
+  {
+   "name": "Fort Worth Holiday Flex Matches: Dec 9th-Jan 20th, 12 Days of Giveaways",
+   "reason": "14464 km away — outside 60 km"
+  },
+  {
+   "name": "Nashville Holiday Flex Matches: Dec 9th-Jan 20th, 12 Days of Giveaways",
+   "reason": "15469 km away — outside 60 km"
+  },
+  {
+   "name": "Austin Holiday Flex Matches: Dec 9th-Jan 20th, 12 Days of Giveaways",
+   "reason": "14277 km away — outside 60 km"
+  },
+  {
+   "name": "Dallas Holiday Flex Matches: Dec 9th-Jan 20th, 12 Days of Giveaways",
+   "reason": "14464 km away — outside 60 km"
+  },
+  {
+   "name": "Pensacola Holiday Flex Matches: Dec 9th-Jan 20th, 12 Days of Giveaways",
+   "reason": "15196 km away — outside 60 km"
+  },
+  {
+   "name": "NW Arkansas Holiday Flex Matches: Dec 9th-Jan 20th, 12 Days of Giveaways",
+   "reason": "14842 km away — outside 60 km"
+  },
+  {
+   "name": "Lance Vodicka Paid Hit",
+   "reason": "15678 km away — outside 60 km"
+  },
+  {
+   "name": "Denver Holiday Flex Matches: Dec 9th-Jan 20th, 12 Days of Giveaways",
+   "reason": "14105 km away — outside 60 km"
+  },
+  {
+   "name": "Southern Utah Holiday Flex Matches: Dec 9th-Jan 20th, 12 Days of Giveaways",
+   "reason": "13304 km away — outside 60 km"
+  },
+  {
+   "name": "Calgary Holiday Flex Matches: Dec 9th-Jan 20th",
+   "reason": "13881 km away — outside 60 km"
+  },
+  {
+   "name": "Utah County Holiday Flex Matches: Dec 9th-Jan 20th, 12 Days of Giveaways",
+   "reason": "13605 km away — outside 60 km"
+  },
+  {
+   "name": "Salt Lake City Holiday Flex Matches: Dec 9th-Jan 20th, 12 Days of Giveaways",
+   "reason": "13613 km away — outside 60 km"
+  },
+  {
+   "name": "Vancouver Holiday Flex Matches: Dec 9th-Jan 20th",
+   "reason": "13211 km away — outside 60 km"
+  },
+  {
+   "name": "CA Central Valley Holiday Flex Matches: Dec 9-Jan 20, 12 Days of giveaways",
+   "reason": "12751 km away — outside 60 km"
+  },
+  {
+   "name": "Portland Holiday Flex Matches: Dec 9th-Jan 20th, 12 Days of Giveaways",
+   "reason": "13052 km away — outside 60 km"
+  },
+  {
+   "name": "North County Holiday Flex Matches: Dec 9th-Jan 20th, 12 Days of Giveaways",
+   "reason": "12794 km away — outside 60 km"
+  },
+  {
+   "name": "Imperial County Holiday Flex Matches: Dec 9th-Jan 20th, 12 Days of Giveaway",
+   "reason": "12935 km away — outside 60 km"
+  },
+  {
+   "name": "Orange County Holiday Flex Matches: Dec 9th-Jan 20th, 12 Days of Giveaways",
+   "reason": "12784 km away — outside 60 km"
+  },
+  {
+   "name": "Riverside Holiday Flex Matches: Dec 9th-Jan 20th, 12 Days of Giveaways",
+   "reason": "12836 km away — outside 60 km"
+  },
+  {
+   "name": "Phoenix Holiday Flex Matches: Dec 9th-Jan 20th, 12 Days of Giveaway",
+   "reason": "13235 km away — outside 60 km"
+  },
+  {
+   "name": "East Bay Holiday Flex Matches: Dec 9th-Jan 20th, 12 Days of Giveaways",
+   "reason": "12668 km away — outside 60 km"
+  },
+  {
+   "name": "South Bay LA Holiday Flex Matches: Dec 9th-Jan 20th, 12 Days of Giveaways",
+   "reason": "12750 km away — outside 60 km"
+  },
+  {
+   "name": "Central Oregon Holiday Flex Matches: Dec 9th-Jan 20th, 12 Days of Giveaways",
+   "reason": "13067 km away — outside 60 km"
+  },
+  {
+   "name": "Seattle Holiday Flex Matches: Dec 9th-Jan 20th, 12 Days of Giveaways",
+   "reason": "13181 km away — outside 60 km"
+  },
+  {
+   "name": "Los Angeles Holiday Flex Matches: Dec 9th-Jan 20th, 12 Days of Giveaways",
+   "reason": "12770 km away — outside 60 km"
+  },
+  {
+   "name": "Palo Alto & South Bay Holiday Flex Matches Dec 9-Jan 20, 12 Days Giveaways",
+   "reason": "12657 km away — outside 60 km"
+  },
+  {
+   "name": "Las Vegas Holiday Flex Matches: Dec 9th-Jan 20th, 12 Days of Giveaways",
+   "reason": "13132 km away — outside 60 km"
+  },
+  {
+   "name": "Ventura County Holiday Flex Matches: Dec 9th-Jan 20th, 12 Days of Giveaways",
+   "reason": "12716 km away — outside 60 km"
+  },
+  {
+   "name": "Matchplay at TTC Hosted by Kareem",
+   "reason": "12775 km away — outside 60 km"
+  },
+  {
+   "name": "San Francisco Holiday Flex Matches: Dec 9th-Jan 20th, 12 Days of Giveaways",
+   "reason": "12655 km away — outside 60 km"
+  },
+  {
+   "name": "Twin Cities Holiday Flex Matches: Dec 9th-Jan 20th, 12 Days of Giveaways",
+   "reason": "15196 km away — outside 60 km"
+  },
+  {
+   "name": "#3 DETA INTERNATIONAL TOURNAMENT OPEN DIVISION",
+   "reason": "15563 km away — outside 60 km"
+  },
+  {
+   "name": "Lance Vodicka Paid Hit",
+   "reason": "15678 km away — outside 60 km"
+  },
+  {
+   "name": "Matchplay at TTC Hosted by Kareem",
+   "reason": "12775 km away — outside 60 km"
+  },
+  {
+   "name": "Indoor Live-ball Clinic @Woburn 9pm (Age 14+ All Levels)",
+   "reason": "16920 km away — outside 60 km"
+  },
+  {
+   "name": "Pine Lake $ Doubles Tournament w Electronic Line Calling Dec 11-13",
+   "reason": "15930 km away — outside 60 km"
+  },
+  {
+   "name": "SINGLES TOURNAMENT & MATCHPLAY - MULTIPLE DIVISIONS - PlayReplay ELC",
+   "reason": "16995 km away — outside 60 km"
+  },
+  {
+   "name": "Heffron Park - Friday Matchplay",
+   "reason": "708 km away — outside 60 km"
+  },
+  {
+   "name": "Barclay Academy Friday Match Play (UTR5+and UTR 3+) Dec 11, 2026",
+   "reason": "713 km away — outside 60 km"
+  },
+  {
+   "name": "KTP Sports Friday night PRIZE MONEY UTR",
+   "reason": "690 km away — outside 60 km"
+  },
+  {
+   "name": "Tennis Temple UTR YEAR END MASTERS CUP SERIES - Edition 110",
+   "reason": "9008 km away — outside 60 km"
+  },
+  {
+   "name": "Bangkok Holiday Flex Matches: Dec 11th-Jan 20th",
+   "reason": "7385 km away — outside 60 km"
+  },
+  {
+   "name": "TD Tennis UTR积分赛 超新星站",
+   "reason": "8847 km away — outside 60 km"
+  },
+  {
+   "name": "Los Molinos de Don Quijote MASTER 2026",
+   "reason": "11272 km away — outside 60 km"
+  },
+  {
+   "name": "ETAPA WINNER - DEZEMBRO - CIRCUITO ROBIN SODERLING TENNIS TOUR BRASIL",
+   "reason": "13146 km away — outside 60 km"
+  },
+  {
+   "name": "CENTRAL COURT X PROVINCIA | PRIMER TORNEO NAVIDAD 2026",
+   "reason": "14489 km away — outside 60 km"
+  },
+  {
+   "name": "Torneo Navideño Altozano 2026 by INTEGRACE",
+   "reason": "13140 km away — outside 60 km"
+  },
+  {
+   "name": "Premium Power Subscriptions are available at a discount. $100 for 1 year.",
+   "reason": "13613 km away — outside 60 km"
+  },
+  {
+   "name": "Corey Craig Paid Hit",
+   "reason": "15607 km away — outside 60 km"
+  },
+  {
+   "name": "Yellow Champions U12 Tournament",
+   "reason": "12206 km away — outside 60 km"
+  },
+  {
+   "name": "CASELY FRIDAY MORNING ONE DAY UTR VERIFIED MATCHPLAY 8AM-4PM FOR UTR 1 to 12 - MAXIMUM FIRST 144 PLAYERS THAT REGISTER - DEC 11",
+   "reason": "15586 km away — outside 60 km"
+  },
+  {
+   "name": "ETAPA 66 - CSA CIRCUITO ROBIN SODERLING TENNIS TOUR BRASIL",
+   "reason": "13092 km away — outside 60 km"
+  },
+  {
+   "name": "League Matchplay December",
+   "reason": "11309 km away — outside 60 km"
+  },
+  {
+   "name": "Saturday Morning Junior UTR @ Camden.",
+   "reason": "662 km away — outside 60 km"
+  },
+  {
+   "name": "North River Shores UTR Matchplay Orange/Green + Yellow 14U (2 Matches in 2 Hours)",
+   "reason": "15649 km away — outside 60 km"
+  },
+  {
+   "name": "2026 Term 4 Saturday Green Ball Play",
+   "reason": "673 km away — outside 60 km"
+  },
+  {
+   "name": "Eastside Tennis Centre Saturday 12th December 8-11am match play",
+   "reason": "709 km away — outside 60 km"
+  },
+  {
+   "name": "Riverview verified Match Play Saturday 12th December",
+   "reason": "711 km away — outside 60 km"
+  },
+  {
+   "name": "(Prize Money) Pennant Hills Junior Green & Yellow Ball (12/12/26-13/12/26)",
+   "reason": "712 km away — outside 60 km"
+  },
+  {
+   "name": "Barclay Academy UTR Junior Match Play UTR 5.5+ and UTR 1-5 on hard & clay courts - Saturday Dec 12, 2026 (Senko Cup Series)",
+   "reason": "713 km away — outside 60 km"
+  },
+  {
+   "name": "Mouratoglou Tennis Center -Tiburon Verified Matchplay (2 matches in 2 hours) - $60 per Player Paid via Credit Card Authorization",
+   "reason": "15468 km away — outside 60 km"
+  },
+  {
+   "name": "CASELY FRIDAY AFTERNOON UTR VERIFIED MATCHPLAY 4:30PM-7:30PM FOR UTR 1 to 12 - MAXIMUM FIRST 48 PLAYERS THAT REGISTER - DEC 11",
+   "reason": "15586 km away — outside 60 km"
+  },
+  {
+   "name": "PACC Junior Friday Night Match Play",
+   "reason": "16416 km away — outside 60 km"
+  },
+  {
+   "name": "Matt Melosch Paid Hit",
+   "reason": "12781 km away — outside 60 km"
+  },
+  {
+   "name": "Elite Masters – One Match Challenge",
+   "reason": "disability or adaptive category"
+  },
+  {
+   "name": "2026 JC 360Q Bellarine Masters Point Lonsdale Dec 2026",
+   "reason": "disability or adaptive category"
+  },
+  {
+   "name": "2027 JC Bellarine Masters",
+   "reason": "disability or adaptive category"
+  },
+  {
+   "name": "2027 Oceania Para Standing Tennis Championships",
+   "reason": "disability or adaptive category"
+  },
+  {
+   "name": "2027 JC Bellarine Masters",
+   "reason": "disability or adaptive category"
+  },
+  {
+   "name": "2027 JC Bellarine Masters Point Lonsdale",
+   "reason": "disability or adaptive category"
+  },
+  {
+   "name": "Futures Tennis UTR Camp and Verified Matchplay Tues 6th Jan 2026",
+   "reason": "already played — kept for the record"
+  },
+  {
+   "name": "Futures Tennis UTR Camp and Verified Matchplay Tues 13th Jan 2026",
+   "reason": "already played — kept for the record"
+  },
+  {
+   "name": "Futures Tennis UTR Camp and Verified Matchplay Wed 21st Jan 2026",
+   "reason": "already played — kept for the record"
+  },
+  {
+   "name": "Futures Tennis UTR Camp and Verified Matchplay Thurs 22nd Jan 2026",
+   "reason": "already played — kept for the record"
+  },
+  {
+   "name": "Futures Tennis Sunday Junior Matchplay Sunday 12th April",
+   "reason": "already played — kept for the record"
+  },
+  {
+   "name": "Futures Tennis Sunday Junior Matchplay 24th May",
+   "reason": "already played — kept for the record"
+  },
+  {
+   "name": "Futures Tennis Sunday Junior Matchplay 14th June",
+   "reason": "already played — kept for the record"
+  },
+  {
+   "name": "Futures Tennis UTR Camp and Verified Matchplay Tues 30th June 2026",
+   "reason": "already played — kept for the record"
+  },
+  {
+   "name": "Futures Tennis Sunday Junior Matchplay 26th July",
+   "reason": "already played — kept for the record"
+  },
+  {
+   "name": "Futures Tennis Sunday Junior Matchplay 16th August",
+   "reason": "already played — kept for the record"
+  },
+  {
+   "name": "Futures Tennis Sunday Junior Matchplay 23rd August",
+   "reason": "already played — kept for the record"
+  },
+  {
+   "name": "Futures Tennis Sunday Junior Matchplay 6th September",
+   "reason": "already played — kept for the record"
+  },
+  {
+   "name": "Futures Tennis Sunday Junior Matchplay 20th September",
+   "reason": "already played — kept for the record"
+  },
+  {
+   "name": "Futures Tennis UTR Camp and Verified Matchplay 21st September 2026",
+   "reason": "already played — kept for the record"
+  },
+  {
+   "name": "Futures Tennis UTR Camp and Verified Matchplay 23rd September 2026",
+   "reason": "already played — kept for the record"
+  },
+  {
+   "name": "Futures Tennis UTR Camp and Verified Matchplay 24th September 2026",
+   "reason": "already played — kept for the record"
+  },
+  {
+   "name": "Futures Tennis UTR Camp and Verified Matchplay 28th September 2026",
+   "reason": "already played — kept for the record"
+  },
+  {
+   "name": "Futures Tennis UTR Camp and Verified Matchplay 1st October 2026",
+   "reason": "already played — kept for the record"
+  },
+  {
+   "name": "East Malvern Tennis Club AO 1 Point Slam Community Event",
+   "reason": "already played — kept for the record"
+  }
+ ],
  "clubs": [
   {
    "id": 681680,
@@ -102,16 +596,8 @@
    "name": "Albany Tennis Flex Leagues"
   },
   {
-   "id": 550274,
-   "name": "Queens & Long Island Tennis Flex Leagues"
-  },
-  {
    "id": 908578,
    "name": "Athens Tennis Flex Leagues"
-  },
-  {
-   "id": 1898090,
-   "name": "Dalton Tennis Flex Leagues"
   },
   {
    "id": 12600,
@@ -124,6 +610,10 @@
   {
    "id": 11063,
    "name": "Wake County Tennis Flex Leagues"
+  },
+  {
+   "id": 1898090,
+   "name": "Dalton Tennis Flex Leagues"
   },
   {
    "id": 1818852,
@@ -142,10 +632,6 @@
    "name": "Pinellas County Tennis Flex Leagues"
   },
   {
-   "id": 11064,
-   "name": "Massachusetts Tennis Flex Leagues"
-  },
-  {
    "id": 1767511,
    "name": "Ottawa Tennis Flex League"
   },
@@ -162,36 +648,36 @@
    "name": "Westchester County Tennis Flex Leagues"
   },
   {
-   "id": 681760,
-   "name": "Ann Arbor Tennis Flex Leagues"
-  },
-  {
-   "id": 815583,
-   "name": "Miami Tennis Flex Leagues"
-  },
-  {
-   "id": 11066,
-   "name": "Tampa Tennis Flex Leagues"
-  },
-  {
    "id": 679486,
    "name": "Toronto Tennis Flex Leagues"
-  },
-  {
-   "id": 11155,
-   "name": "Atlanta Tennis Flex Leagues"
-  },
-  {
-   "id": 654185,
-   "name": "Sarasota & Bradenton Tennis Flex Leagues"
   },
   {
    "id": 12076,
    "name": "Philadelphia Tennis Flex Leagues"
   },
   {
+   "id": 550274,
+   "name": "Queens & Long Island Tennis Flex Leagues"
+  },
+  {
+   "id": 11064,
+   "name": "Massachusetts Tennis Flex Leagues"
+  },
+  {
+   "id": 654185,
+   "name": "Sarasota & Bradenton Tennis Flex Leagues"
+  },
+  {
    "id": 911109,
    "name": "Manhattan Tennis Flex Leagues"
+  },
+  {
+   "id": 681760,
+   "name": "Ann Arbor Tennis Flex Leagues"
+  },
+  {
+   "id": 11066,
+   "name": "Tampa Tennis Flex Leagues"
   },
   {
    "id": 11933,
@@ -204,10 +690,6 @@
   {
    "id": 12771,
    "name": "San Antonio Tennis Flex Leagues"
-  },
-  {
-   "id": 13777,
-   "name": "Northwest Arkansas Flex Leagues"
   },
   {
    "id": 11442,
@@ -230,10 +712,6 @@
    "name": "Nashville Tennis Flex Leagues"
   },
   {
-   "id": 13118,
-   "name": "Frisco Tennis Flex Leagues"
-  },
-  {
    "id": 11466,
    "name": "Austin Tennis Flex Leagues"
   },
@@ -242,12 +720,12 @@
    "name": "Pensacola Tennis Flex Leagues"
   },
   {
-   "id": 616832,
-   "name": "Lance Vodicka Paid Hit"
+   "id": 13777,
+   "name": "Northwest Arkansas Flex Leagues"
   },
   {
-   "id": 13068,
-   "name": "Salt Lake City Tennis Flex Leagues"
+   "id": 616832,
+   "name": "Lance Vodicka Paid Hit"
   },
   {
    "id": 12869,
@@ -264,6 +742,10 @@
   {
    "id": 1525136,
    "name": "Utah County Tennis Flex Leagues"
+  },
+  {
+   "id": 13068,
+   "name": "Salt Lake City Tennis Flex Leagues"
   },
   {
    "id": 775672,
@@ -290,14 +772,6 @@
    "name": "Orange County Tennis Flex Leagues"
   },
   {
-   "id": 11899,
-   "name": "Ventura County Tennis Flex Leagues"
-  },
-  {
-   "id": 12772,
-   "name": "Las Vegas Tennis Flex Leagues"
-  },
-  {
    "id": 1876481,
    "name": "Riverside Tennis Flex Leagues"
   },
@@ -310,28 +784,40 @@
    "name": "East Bay Tennis Flex Leagues"
   },
   {
-   "id": 12204,
-   "name": "Los Angeles Tennis Flex Leagues"
-  },
-  {
    "id": 1635542,
    "name": "South Bay Los Angeles Flex Leagues"
-  },
-  {
-   "id": 10754,
-   "name": "South Bay Tennis Flex Leagues"
-  },
-  {
-   "id": 14019,
-   "name": "Seattle Tennis Flex Leagues"
   },
   {
    "id": 982348,
    "name": "Central Oregon Tennis Flex Leagues"
   },
   {
+   "id": 14019,
+   "name": "Seattle Tennis Flex Leagues"
+  },
+  {
+   "id": 12204,
+   "name": "Los Angeles Tennis Flex Leagues"
+  },
+  {
+   "id": 10754,
+   "name": "South Bay Tennis Flex Leagues"
+  },
+  {
+   "id": 12772,
+   "name": "Las Vegas Tennis Flex Leagues"
+  },
+  {
+   "id": 11899,
+   "name": "Ventura County Tennis Flex Leagues"
+  },
+  {
    "id": 12065,
    "name": "Kareem Gobran - Tennis Newport Beach"
+  },
+  {
+   "id": 12594,
+   "name": "San Francisco Tennis Flex Leagues"
   },
   {
    "id": 14020,
@@ -340,10 +826,6 @@
   {
    "id": 15269,
    "name": "David Ensignia Tennis Academy"
-  },
-  {
-   "id": 1521180,
-   "name": "Club de Tenis La Paz"
   },
   {
    "id": 1615052,
@@ -374,6 +856,10 @@
    "name": "Tennis Temple"
   },
   {
+   "id": 1811078,
+   "name": "Bangkok Tennis Flex Leagues"
+  },
+  {
    "id": 1919737,
    "name": "TD Tennis Club"
   },
@@ -402,24 +888,20 @@
    "name": "Corey Craig Paid Hit Club"
   },
   {
-   "id": 857826,
-   "name": "Lotus Academy"
+   "id": 1671262,
+   "name": "Strategy Sports Club"
   },
   {
    "id": 226,
    "name": "Casely Tennis Academy USA"
   },
   {
-   "id": 1671262,
-   "name": "Strategy Sports Club"
+   "id": 857826,
+   "name": "Lotus Academy"
   },
   {
    "id": 1643009,
    "name": "Ras Al Hamra Recreation Centre Tennis Tournaments"
-  },
-  {
-   "id": 1706396,
-   "name": "Saltillo Challenge Tour"
   },
   {
    "id": 12095,
@@ -434,12 +916,12 @@
    "name": "Tennis Macarthur"
   },
   {
-   "id": 8720,
-   "name": "Saint Ignatius' College Riverview"
-  },
-  {
    "id": 892120,
    "name": "Northcote Tennis"
+  },
+  {
+   "id": 8720,
+   "name": "Saint Ignatius' College Riverview"
   },
   {
    "id": 823357,
@@ -448,6 +930,18 @@
   {
    "id": 1093175,
    "name": "North West Sydney Tennis"
+  },
+  {
+   "id": 1430418,
+   "name": "Mouratoglou Tennis Center - Tiburón"
+  },
+  {
+   "id": 841698,
+   "name": "Princess Anne Country Club"
+  },
+  {
+   "id": 930564,
+   "name": "Matt Melosch Paid Hit Club"
   },
   {
    "id": null,
