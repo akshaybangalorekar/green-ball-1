@@ -148,12 +148,18 @@ def utr_club_events(clubs):
             d = km(HOME, (lat, lng)) if lat is not None and lng is not None else None
             name_hit = bool(words) and all(w in name.lower() for w in words)
             if d is None or d > RADIUS_KM:
+                # the stored coordinate is often the club's billing address; measure
+                # from the suburb in the club name instead of dropping the distance
+                guess = geocode(term + ", Victoria, Australia")
+                if guess:
+                    d = km(HOME, guess)
                 # UTR sometimes carries the club's billing address, not the courts
                 # (East Malvern's championships read 178 km). Only trust a far-away
                 # distance against an event that does NOT name the club in its title.
                 if not name_hit:
                     continue
-                d = None                       # keep it, but claim no distance
+                if d is not None and d > RADIUS_KM:
+                    d = None                   # still implausible, claim no distance
             out.append({
                 "name": name, "date": start_d, "src": "utr", "t": "CLUB", "club": True,
                 "clubId": (src.get("club") or {}).get("id"),
@@ -164,6 +170,17 @@ def utr_club_events(clubs):
             })
             kept += 1
         print(f"club '{term}' (searched '{search_term}'): {len(hits)} hits, {kept} kept")
+
+    # any event whose own coordinate was unusable borrows the club's other distances
+    by_club = {}
+    for e in out:
+        if e.get("km") is not None and e.get("clubId") is not None:
+            by_club.setdefault(e["clubId"], []).append(e["km"])
+    for e in out:
+        if e.get("km") is None and e.get("clubId") in by_club:
+            known = sorted(by_club[e["clubId"]])
+            e["km"] = known[len(known) // 2]
+            e["kmNote"] = "from your other events at this club"
     return out
 
 

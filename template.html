@@ -2836,8 +2836,8 @@ function viewPathway() {
       if (/no 12U|no age groups|no 1[02468]U/.test(r)) return { label: "Adults", cls: "no" };
       return { label: "Not eligible", cls: "no" };
     };
-    const pr = e.club ? { label: "Your club", cls: "club" }
-      : isEntered(e.n) ? { label: "Registered", cls: "reg" }
+    const pr = isEntered(e.n) ? { label: "Registered", cls: "reg" }
+      : e.club ? { label: "Your club", cls: "club" }
       : e.closed ? { label: "Entries closed", cls: "no" }
       : e.dropped ? (whyLabel(e.dropped) || { label: "Not eligible", cls: "no" })
       : e.note ? { label: "Members only", cls: "no" }
