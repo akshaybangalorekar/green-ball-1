@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T05:28:17.533Z",
+ "updated": "2026-12-09T05:28:37.973Z",
  "entered": {
   "2026 OC JC Bulleen Tennis Club Summer Tournament": "2026-12-08",
   "2026 J125 Dingley Tournament": "2026-12-08"
@@ -42,7 +42,11 @@
  "clubs": [
   {
    "id": null,
-   "name": "East Malvern, Future Tennis"
+   "name": "East Malvern"
+  },
+  {
+   "id": null,
+   "name": "Future Tennis"
   }
  ]
 }
