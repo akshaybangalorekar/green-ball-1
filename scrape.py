@@ -19,6 +19,8 @@ so a bad scrape never replaces good data.
 """
 
 import json
+import pathlib
+import re
 import re
 import sys
 import time
@@ -682,6 +684,77 @@ def debug_pages(daytime, section):
             pass
 
 
+# ---------- roster: who plays which round, who sits out ----------
+def parse_roster():
+    """Read roster.xlsx or roster.pdf from the repo root.
+
+    The manager's template is a header block, then a table whose columns are
+    Round | Date | Player 1 | Player 2 | Player 3 | Bye / Unavailable | Home | Away.
+    Columns are located from the header row, so team names are never mistaken
+    for players.
+    """
+    xlsx, pdf = pathlib.Path("roster.xlsx"), pathlib.Path("roster.pdf")
+    try:
+        if xlsx.exists():
+            import openpyxl
+            wb = openpyxl.load_workbook(xlsx, data_only=True)
+            grid = [list(r) for r in wb[wb.sheetnames[0]].iter_rows(values_only=True)]
+        elif pdf.exists():
+            import fitz
+            grid = [[line] for page in fitz.open(pdf) for line in page.get_text().splitlines()]
+        else:
+            return None
+    except Exception as exc:
+        print("roster: could not read (%s)" % exc)
+        return None
+
+    clean = [[("" if c is None else str(c)).strip() for c in r] for r in grid]
+
+    season = competition = None
+    for r in clean:
+        low = " ".join(c for c in r if c).lower()
+        if season is None and low.startswith("season"):
+            season = next((c for c in r if c and not c.lower().startswith("season")
+                           and c.lower() not in ("club", "team manager")), None)
+        if competition is None and low.startswith("competition"):
+            competition = next((c for c in r if c and not c.lower().startswith("competition")
+                                and c.lower() not in ("home venue", "club")), None)
+
+    cols, header_at = None, None
+    for i, r in enumerate(clean):
+        heads = [c.lower() for c in r]
+        if any(h == "round" for h in heads):
+            cols = {}
+            for j, h in enumerate(heads):
+                if h == "round":
+                    cols["round"] = j
+                elif h.startswith("date"):
+                    cols["date"] = j
+                elif h.startswith("player"):
+                    cols.setdefault("players", []).append(j)
+                elif "bye" in h or "unavailable" in h:
+                    cols["bye"] = j
+            header_at = i
+            break
+    if not cols or "round" not in cols:
+        print("roster: no Round header found")
+        return None
+
+    rows = []
+    for r in clean[header_at + 1:]:
+        rd = r[cols["round"]] if cols["round"] < len(r) else ""
+        if not rd.strip().isdigit():
+            continue
+        playing = [r[j] for j in cols.get("players", []) if j < len(r) and r[j] and r[j] != "??"]
+        bye = r[cols["bye"]] if "bye" in cols and cols["bye"] < len(r) else ""
+        out = [x.strip() for x in re.split(r"[&,]", bye) if x.strip()]
+        rows.append({"round": int(rd), "in": playing[:3], "out": out})
+    if not rows:
+        return None
+    print("roster: %d rounds, season %s, competition %s" % (len(rows), season, competition))
+    return {"season": season, "competition": competition, "rounds": rows}
+
+
 def main():
     print(f"Scraping {CLUB} — {COMPETITION_LABEL} / {SECTION_LABEL}")
     daytime, section = resolve_codes()
@@ -782,6 +855,14 @@ def main():
         "match_details": our_matches or old.get("match_details", []),
         "ratings": ratings or old.get("ratings", {}),
     }
+
+    lineup = parse_roster()
+    if lineup:
+        out.setdefault("roster", {})
+        out["roster"]["rounds"] = lineup["rounds"]
+        out["roster"]["source"] = "Roster uploaded for %s" % (lineup.get("season") or "this season")
+        out["roster"]["uploaded_season"] = lineup.get("season")
+        out["roster"]["uploaded_competition"] = lineup.get("competition")
 
     DATA_FILE.write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n")
     print(f"Wrote {DATA_FILE} — {len(ladder)} teams, {len(results)} rounds, {len(out['draw'])} draw rows")

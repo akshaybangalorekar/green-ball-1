@@ -3704,6 +3704,15 @@ function settingsSheet() {
           <span class="ios-value">${PASSED.length}</span>
           <button class="ios-btn" id="undoPassSettings">Undo</button>
           <button class="ios-btn" id="resetPass">Reset</button></div>
+        <div class="ios-row col"><b>Roster</b>
+          <small>Upload the manager's roster — .xlsx or .pdf. It is stored in the repository and
+            read at the next data refresh. Three players a round, one sitting out.</small>
+          <div class="syncrow">
+            <input type="file" id="rosterFile" accept=".xlsx,.pdf" style="flex:1 1 auto;min-width:0;font-size:11px">
+            <button class="ios-btn" id="rosterUp">Upload</button>
+          </div>
+          <span class="dimtext" id="rosterStatus" style="margin-top:6px;display:block">${esc(DATA.roster && DATA.roster.source ? DATA.roster.source : "No roster uploaded")}</span>
+        </div>
         <div class="ios-row"><span class="ios-label">Home club</span>
           <span class="ios-value" style="font-size:11px">${getClubs().length
             ? esc(getClubs().map((c) => c.name || c).join(", ").slice(0, 26) + (getClubs().length > 1 ? " +" : ""))
@@ -3841,6 +3850,31 @@ function bindVisitorBadge() {
 
 function bindSheet() {
   bindVisitorBadge();
+  const ru = $("#rosterUp");
+  if (ru) ru.onclick = async () => {
+    const f = ($("#rosterFile") || {}).files && $("#rosterFile").files[0];
+    if (!f) { showToast("Choose a file first"); return; }
+    const tok = syncToken();
+    if (!tok) { showToast("Add the sync token first"); return; }
+    ru.disabled = true; ru.textContent = "Uploading…";
+    try {
+      const buf = await f.arrayBuffer();
+      let bin = ""; const bytes = new Uint8Array(buf);
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      const name = f.name.toLowerCase().endsWith(".pdf") ? "roster.pdf" : "roster.xlsx";
+      const put = await fetch(`https://api.github.com/repos/akshaybangalorekar/green-ball-1/contents/${name}`, {
+        headers: { Authorization: "Bearer " + tok, Accept: "application/vnd.github+json" },
+      });
+      const sha = put.ok ? (await put.json()).sha : undefined;
+      const r = await fetch(`https://api.github.com/repos/akshaybangalorekar/green-ball-1/contents/${name}`, {
+        method: "PUT",
+        headers: { Authorization: "Bearer " + tok, Accept: "application/vnd.github+json", "Content-Type": "application/json" },
+        body: JSON.stringify({ message: "roster: upload " + name, content: btoa(bin), sha }),
+      });
+      showToast(r.ok || r.status === 201 ? "Roster uploaded — read at the next refresh" : "Upload failed (" + r.status + ")");
+    } catch (e) { showToast("Upload failed"); }
+    ru.disabled = false; ru.textContent = "Upload";
+  };
   const rh = $("#runHarvest");
   if (rh) rh.onclick = async () => {
     const tok = syncToken();
