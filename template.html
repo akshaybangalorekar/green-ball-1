@@ -3854,6 +3854,7 @@ function bindSheet() {
         In the text box, commas separate clubs — "East Malvern, Futures Tennis".</p>
       <input class="pin-input" id="clubSearch" placeholder="Search a club…" style="width:100%;margin-bottom:10px">
       <input class="pin-input" id="clubAdd" placeholder="Or type names, comma separated"
+        value="${esc(getClubs().filter((c) => c && c.id == null).map((c) => c.name || c).join(", "))}"
         style="width:100%;margin-bottom:10px">
       <div class="clublist">
         ${clubs.map((c) => `<label class="clubpick"><input type="checkbox" value="${esc(String(c.id != null ? c.id : c.name))}"
