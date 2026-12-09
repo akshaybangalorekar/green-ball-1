@@ -286,11 +286,13 @@
     height: 34px; display: inline-flex; align-items: center; }
   .tchip.on { background: var(--brand); color: #fff; border-color: var(--brand); }
   .ios-label em { font-style: normal; font-size: 11.5px; color: var(--ink-dim); font-weight: 400; }
-  .utrrow { gap: 5px; flex-wrap: nowrap; padding-left: 0; padding-right: 0; }
-  .utrrow .ios-label { font-size: 10.5px; min-width: 0; flex: 0 0 auto; letter-spacing: .02em; }
-  .utrval { width: 60px !important; min-width: 0 !important; padding: 6px 2px !important; text-align: center; }
-  .utrdate { width: 114px !important; min-width: 0 !important; font-size: 10px !important; padding: 6px 1px !important; }
-  .utrrow .ios-btn { padding: 6px 7px; font-size: 11px; flex: 0 0 auto; }
+  .utrrow { gap: 4px; flex-wrap: nowrap; padding-left: 0; padding-right: 0; }
+  .utrrow .ios-label { flex: 0 0 auto; }
+  .utrval { width: 64px !important; min-width: 0 !important; padding: 6px 2px !important; text-align: center;
+    appearance: textfield; -moz-appearance: textfield; }
+  .utrval::-webkit-outer-spin-button, .utrval::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .utrdate { width: 108px !important; min-width: 0 !important; font-size: 9.5px !important; padding: 6px 0 !important; }
+  .utrrow .ios-btn { padding: 6px 6px; font-size: 11px; flex: 0 0 auto; }
   .ios-btn[disabled] { opacity: .4; }
   .tog { position: relative; width: 46px; height: 28px; flex: 0 0 46px; display: inline-block; }
   .tog input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; z-index: 2; }
@@ -3669,11 +3671,11 @@ function settingsSheet() {
           <span class="ios-value">${nextSync()}</span></div>
         <div class="ios-row"><span class="ios-label">Code</span>
           <input class="ios-input" id="pinField" type="text" inputmode="numeric" value="${esc(getPin())}">
-          <label class="tog"><input type="checkbox" data-save="pin"><i></i></label></div>
-        <div class="ios-row"><span class="ios-label">Postcode <em>(from here)</em></span>
+          <button class="ios-btn" data-savebtn="pin" disabled>Save</button></div>
+        <div class="ios-row"><span class="ios-label">Postcode <em>(here)</em></span>
           <input class="ios-input" id="homeField" type="text" inputmode="numeric"
             value="${esc(getHome())}" placeholder="3163">
-          <label class="tog"><input type="checkbox" data-save="home"><i></i></label></div>
+          <button class="ios-btn" data-savebtn="home" disabled>Save</button></div>
         ${homePending() ? `<div class="ios-row col" style="border-top:0;padding-top:0"><small
           style="color:#9c4d18">Distances still measured from the previous postcode — they update at the
           next harvest, ${esc(nextSync())}.</small></div>` : ""}
@@ -3687,7 +3689,7 @@ function settingsSheet() {
         <div class="ios-row"><span class="ios-label">His age</span>
           <input class="ios-input" id="ageInput" type="number" min="4" max="18" step="1" inputmode="numeric"
                  value="${MY_AGE()}" placeholder="11">
-          <label class="tog"><input type="checkbox" data-save="age"><i></i></label></div>
+          <button class="ios-btn" data-savebtn="age" disabled>Save</button></div>
         <div class="ios-row"><span class="ios-label">Passed <em>(undo)</em></span>
           <span class="ios-value">${PASSED.length}</span>
           <button class="ios-btn" id="undoPassSettings">Undo</button>
@@ -3787,7 +3789,6 @@ function bindSheet() {
     await checkSync();
   };
 
-  // a switch turns on when a field changes; sliding it back saves
   const SAVERS = {
     pin: () => {
       const v = (($("#pinField") || {}).value || "").trim();
@@ -3809,20 +3810,18 @@ function bindSheet() {
       showToast("Age set to " + v); return true;
     },
   };
-  const rms = document.getElementById("roadmapSettings");
-  if (rms) rms.addEventListener("toggle", () => { window.__roadmapOpen = rms.open; });
-  document.querySelectorAll("[data-save]").forEach((cb) => {
-    const field = { pin: "#pinField", home: "#homeField", age: "#ageInput" }[cb.dataset.save];
-    const inp = field ? $(field) : null;
-    if (inp) inp.addEventListener("input", () => { cb.checked = true; });
-    cb.onchange = () => {
-      if (cb.checked) return;                    // turned on = pending, nothing saved yet
-      const ok = SAVERS[cb.dataset.save] && SAVERS[cb.dataset.save]();
-      if (ok) { schedulePush(); openSettings(); renderAll(); }
-      else { cb.checked = true; }                // keep it on if the value was rejected
+  const FIELDS = { pin: "#pinField", home: "#homeField", age: "#ageInput" };
+  Object.keys(FIELDS).forEach((key) => {
+    const inp = $(FIELDS[key]);
+    const btn = document.querySelector(`[data-savebtn="${key}"]`);
+    if (!inp || !btn) return;
+    const initial = inp.value;
+    inp.addEventListener("input", () => { btn.disabled = inp.value.trim() === String(initial).trim(); });
+    btn.onclick = () => {
+      const ok = SAVERS[key] && SAVERS[key]();
+      if (ok) { btn.disabled = true; schedulePush(); openSettings(); renderAll(); }
     };
   });
-  const pinSave = null;
 
   const homeSave = $("#homeSave");
   if (homeSave) homeSave.onclick = async () => {
