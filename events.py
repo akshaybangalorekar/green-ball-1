@@ -511,8 +511,8 @@ for c in HOME_CLUBS:
 run_report = {
     "added": sorted(cur_names - prev_names)[:60],
     "gone": sorted(prev_names - cur_names)[:60],
-    "filtered": [{"name": e["name"], "reason": e.get("dropped")}
-                 for e in events if e.get("dropped")][:80],
+    "tagged": [{"name": e["name"], "reason": e.get("dropped")}
+               for e in events if e.get("dropped")][:80],
 }
 
 out = {"generated": datetime.datetime.utcnow().isoformat(timespec="seconds") + "Z",
