@@ -1,22 +1,11 @@
 {
- "generated": "2026-12-09T07:17:26Z",
- "count": 124,
+ "generated": "2026-12-09T09:31:43Z",
+ "count": 123,
  "dropped": 16,
  "run": {
-  "added": [
-   "Futures Tennis Sunday Junior Matchplay 14th June",
-   "Futures Tennis Sunday Junior Matchplay 16th August",
-   "Futures Tennis Sunday Junior Matchplay 24th May",
-   "Futures Tennis Sunday Junior Matchplay 26th July",
-   "Futures Tennis Sunday Junior Matchplay Sunday 12th April",
-   "Futures Tennis UTR Camp and Verified Matchplay Thurs 22nd Jan 2026",
-   "Futures Tennis UTR Camp and Verified Matchplay Tues 13th Jan 2026",
-   "Futures Tennis UTR Camp and Verified Matchplay Tues 30th June 2026",
-   "Futures Tennis UTR Camp and Verified Matchplay Tues 6th Jan 2026",
-   "Futures Tennis UTR Camp and Verified Matchplay Wed 21st Jan 2026"
-  ],
+  "added": [],
   "gone": [
-   "UTR Future Professionals Tour"
+   "Mardy Fish USTA Pro Circuit Futures \"Wild Card\" Tournament"
   ],
   "tagged": [
    {
@@ -291,10 +280,6 @@
    "name": "Utah County Tennis Flex Leagues"
   },
   {
-   "id": 11899,
-   "name": "Ventura County Tennis Flex Leagues"
-  },
-  {
    "id": 775672,
    "name": "Vancouver Tennis Flex Leagues"
   },
@@ -323,10 +308,6 @@
    "name": "Imperial Valley Tennis Flex Leagues"
   },
   {
-   "id": 12772,
-   "name": "Las Vegas Tennis Flex Leagues"
-  },
-  {
    "id": 10754,
    "name": "South Bay Tennis Flex Leagues"
   },
@@ -343,20 +324,28 @@
    "name": "Orange County Tennis Flex Leagues"
   },
   {
-   "id": 11154,
-   "name": "San Diego Tennis Flex Leagues"
-  },
-  {
-   "id": 12204,
-   "name": "Los Angeles Tennis Flex Leagues"
-  },
-  {
    "id": 14019,
    "name": "Seattle Tennis Flex Leagues"
   },
   {
    "id": 12644,
    "name": "East Bay Tennis Flex Leagues"
+  },
+  {
+   "id": 11899,
+   "name": "Ventura County Tennis Flex Leagues"
+  },
+  {
+   "id": 12772,
+   "name": "Las Vegas Tennis Flex Leagues"
+  },
+  {
+   "id": 11154,
+   "name": "San Diego Tennis Flex Leagues"
+  },
+  {
+   "id": 12204,
+   "name": "Los Angeles Tennis Flex Leagues"
   },
   {
    "id": 12065,
@@ -471,7 +460,7 @@
    "name": "Futures Tennis"
   }
  ],
- "utr": 22,
+ "utr": 21,
  "ta": 102,
  "events": [
   {
@@ -729,7 +718,7 @@
    "club": true,
    "clubId": 965759,
    "clubName": " Futures Tennis Academy",
-   "km": 178.7,
+   "km": null,
    "id": 408075,
    "note": "Your club — members-only or internal entry"
   },
@@ -1834,18 +1823,6 @@
     12
    ],
    "ball": "green"
-  },
-  {
-   "name": "Mardy Fish USTA Pro Circuit Futures \"Wild Card\" Tournament",
-   "date": "2027-03-03",
-   "src": "utr",
-   "t": "CLUB",
-   "club": true,
-   "clubId": 3231,
-   "clubName": "Randy Walker Tennis",
-   "km": 15666.2,
-   "id": 409692,
-   "note": "Your club — members-only or internal entry"
   },
   {
    "name": "2027 J125 Metro East GWSH Labour Day",
