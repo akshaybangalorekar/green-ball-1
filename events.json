@@ -1,11 +1,25 @@
 {
- "generated": "2026-12-09T04:22:14Z",
- "count": 102,
+ "generated": "2026-12-09T06:44:01Z",
+ "count": 115,
  "dropped": 16,
  "run": {
-  "added": [],
+  "added": [
+   "East Malvern Tennis Club - Club Championships 2026",
+   "East Malvern Tennis Club AO 1 Point Slam Community Event",
+   "Futures Tennis Sunday Junior Matchplay 20th September",
+   "Futures Tennis Sunday Junior Matchplay 23rd August",
+   "Futures Tennis Sunday Junior Matchplay 6th September",
+   "Futures Tennis UTR Camp and Verified Matchplay 1st October 2026",
+   "Futures Tennis UTR Camp and Verified Matchplay 21st September 2026",
+   "Futures Tennis UTR Camp and Verified Matchplay 23rd September 2026",
+   "Futures Tennis UTR Camp and Verified Matchplay 24th September 2026",
+   "Futures Tennis UTR Camp and Verified Matchplay 28th September 2026",
+   "Mardy Fish USTA Pro Circuit Futures \"Wild Card\" Tournament",
+   "NORTHCOTE XMAS JUNIOR MATCHPLAY!",
+   "UTR Future Professionals Tour"
+  ],
   "gone": [],
-  "filtered": [
+  "tagged": [
    {
     "name": "2026 CBC Vida Altona Green Ball Tournament #4",
     "reason": "only 11U divisions — nothing he can enter"
@@ -138,6 +152,10 @@
    "name": "Athens Tennis Flex Leagues"
   },
   {
+   "id": 1898090,
+   "name": "Dalton Tennis Flex Leagues"
+  },
+  {
    "id": 12600,
    "name": "Orlando Tennis Flex Leagues"
   },
@@ -148,10 +166,6 @@
   {
    "id": 11063,
    "name": "Wake County Tennis Flex Leagues"
-  },
-  {
-   "id": 1898090,
-   "name": "Dalton Tennis Flex Leagues"
   },
   {
    "id": 1818852,
@@ -186,28 +200,28 @@
    "name": "Sarasota & Bradenton Tennis Flex Leagues"
   },
   {
-   "id": 911109,
-   "name": "Manhattan Tennis Flex Leagues"
-  },
-  {
    "id": 16582,
    "name": "Louisville Tennis Flex Leagues"
-  },
-  {
-   "id": 12323,
-   "name": "Richmond Tennis Flex Leagues"
   },
   {
    "id": 926582,
    "name": "Lexington Tennis Flex Leagues"
   },
   {
-   "id": 679486,
-   "name": "Toronto Tennis Flex Leagues"
-  },
-  {
    "id": 11066,
    "name": "Tampa Tennis Flex Leagues"
+  },
+  {
+   "id": 12323,
+   "name": "Richmond Tennis Flex Leagues"
+  },
+  {
+   "id": 911109,
+   "name": "Manhattan Tennis Flex Leagues"
+  },
+  {
+   "id": 679486,
+   "name": "Toronto Tennis Flex Leagues"
   },
   {
    "id": 13991,
@@ -242,10 +256,6 @@
    "name": "New Orleans Tennis Flex Leagues"
   },
   {
-   "id": 11466,
-   "name": "Austin Tennis Flex Leagues"
-  },
-  {
    "id": 1268981,
    "name": "River/Bayou Parishes Tennis Flex"
   },
@@ -256,6 +266,10 @@
   {
    "id": 11442,
    "name": "Houston Tennis Flex Leagues"
+  },
+  {
+   "id": 11466,
+   "name": "Austin Tennis Flex Leagues"
   },
   {
    "id": 616832,
@@ -280,14 +294,6 @@
   {
    "id": 1525136,
    "name": "Utah County Tennis Flex Leagues"
-  },
-  {
-   "id": 7658,
-   "name": "Midtown Le Sporting Club Sanctuaire"
-  },
-  {
-   "id": 11154,
-   "name": "San Diego Tennis Flex Leagues"
   },
   {
    "id": 11899,
@@ -322,24 +328,8 @@
    "name": "Imperial Valley Tennis Flex Leagues"
   },
   {
-   "id": 12204,
-   "name": "Los Angeles Tennis Flex Leagues"
-  },
-  {
-   "id": 13066,
-   "name": "Phoenix Tennis Flex Leagues"
-  },
-  {
-   "id": 12644,
-   "name": "East Bay Tennis Flex Leagues"
-  },
-  {
    "id": 12772,
    "name": "Las Vegas Tennis Flex Leagues"
-  },
-  {
-   "id": 13132,
-   "name": "Orange County Tennis Flex Leagues"
   },
   {
    "id": 10754,
@@ -348,6 +338,26 @@
   {
    "id": 1876481,
    "name": "Riverside Tennis Flex Leagues"
+  },
+  {
+   "id": 13066,
+   "name": "Phoenix Tennis Flex Leagues"
+  },
+  {
+   "id": 12204,
+   "name": "Los Angeles Tennis Flex Leagues"
+  },
+  {
+   "id": 13132,
+   "name": "Orange County Tennis Flex Leagues"
+  },
+  {
+   "id": 11154,
+   "name": "San Diego Tennis Flex Leagues"
+  },
+  {
+   "id": 12644,
+   "name": "East Bay Tennis Flex Leagues"
   },
   {
    "id": 14019,
@@ -452,11 +462,143 @@
   {
    "id": 8720,
    "name": "Saint Ignatius' College Riverview"
+  },
+  {
+   "id": 892120,
+   "name": "Northcote Tennis"
+  },
+  {
+   "id": 1816885,
+   "name": "North River Shores Tennis & Pickleball"
+  },
+  {
+   "id": null,
+   "name": "Future Tennis"
   }
  ],
- "utr": 0,
+ "utr": 13,
  "ta": 102,
  "events": [
+  {
+   "name": "Futures Tennis Sunday Junior Matchplay 23rd August",
+   "date": "2026-08-23",
+   "src": "utr",
+   "t": "CLUB",
+   "club": true,
+   "clubId": 965759,
+   "clubName": " Futures Tennis Academy",
+   "km": 7.2,
+   "id": 387182,
+   "note": "Your club — members-only or internal entry"
+  },
+  {
+   "name": "Futures Tennis Sunday Junior Matchplay 6th September",
+   "date": "2026-09-06",
+   "src": "utr",
+   "t": "CLUB",
+   "club": true,
+   "clubId": 965759,
+   "clubName": " Futures Tennis Academy",
+   "km": 3.1,
+   "id": 387803,
+   "note": "Your club — members-only or internal entry"
+  },
+  {
+   "name": "Futures Tennis Sunday Junior Matchplay 20th September",
+   "date": "2026-09-20",
+   "src": "utr",
+   "t": "CLUB",
+   "club": true,
+   "clubId": 965759,
+   "clubName": " Futures Tennis Academy",
+   "km": 7.2,
+   "id": 391736,
+   "note": "Your club — members-only or internal entry"
+  },
+  {
+   "name": "Futures Tennis UTR Camp and Verified Matchplay 21st September 2026",
+   "date": "2026-09-20",
+   "src": "utr",
+   "t": "CLUB",
+   "club": true,
+   "clubId": 965759,
+   "clubName": " Futures Tennis Academy",
+   "km": 1.8,
+   "id": 391733,
+   "note": "Your club — members-only or internal entry"
+  },
+  {
+   "name": "Futures Tennis UTR Camp and Verified Matchplay 23rd September 2026",
+   "date": "2026-09-22",
+   "src": "utr",
+   "t": "CLUB",
+   "club": true,
+   "clubId": 965759,
+   "clubName": " Futures Tennis Academy",
+   "km": 1.8,
+   "id": 391734,
+   "note": "Your club — members-only or internal entry"
+  },
+  {
+   "name": "Futures Tennis UTR Camp and Verified Matchplay 24th September 2026",
+   "date": "2026-09-23",
+   "src": "utr",
+   "t": "CLUB",
+   "club": true,
+   "clubId": 965759,
+   "clubName": " Futures Tennis Academy",
+   "km": 1.8,
+   "id": 391735,
+   "note": "Your club — members-only or internal entry"
+  },
+  {
+   "name": "Futures Tennis UTR Camp and Verified Matchplay 28th September 2026",
+   "date": "2026-09-27",
+   "src": "utr",
+   "t": "CLUB",
+   "club": true,
+   "clubId": 965759,
+   "clubName": " Futures Tennis Academy",
+   "km": 1.8,
+   "id": 393972,
+   "note": "Your club — members-only or internal entry"
+  },
+  {
+   "name": "Futures Tennis UTR Camp and Verified Matchplay 1st October 2026",
+   "date": "2026-09-30",
+   "src": "utr",
+   "t": "CLUB",
+   "club": true,
+   "clubId": 965759,
+   "clubName": " Futures Tennis Academy",
+   "km": 1.8,
+   "id": 393975,
+   "note": "Your club — members-only or internal entry"
+  },
+  {
+   "name": "East Malvern Tennis Club AO 1 Point Slam Community Event",
+   "date": "2026-10-11",
+   "src": "utr",
+   "t": "CLUB",
+   "club": true,
+   "clubId": 965759,
+   "clubName": " Futures Tennis Academy",
+   "km": 3.1,
+   "id": 396552,
+   "note": "Your club — members-only or internal entry"
+  },
+  {
+   "name": "UTR Future Professionals Tour",
+   "date": "2026-12-06",
+   "src": "utr",
+   "t": "CLUB",
+   "club": true,
+   "clubId": 1363971,
+   "clubName": "Ukranian Tennis Center Viccourt",
+   "km": 14804.5,
+   "id": 411718,
+   "note": "Your club — members-only or internal entry"
+  },
   {
    "name": "2026 Kooyong Lawn TC December Junior Member Tournament",
    "date": "2026-12-10",
@@ -473,6 +615,41 @@
    "regEnd": "2026-12-03",
    "opens": "2026-09-15",
    "divisionCount": 5,
+   "ages": [],
+   "ball": "?"
+  },
+  {
+   "name": "East Malvern Tennis Club - Club Championships 2026",
+   "date": "2026-12-11",
+   "src": "utr",
+   "t": "CLUB",
+   "club": true,
+   "clubId": 965759,
+   "clubName": " Futures Tennis Academy",
+   "km": 178.7,
+   "id": 408075,
+   "note": "Your club — members-only or internal entry"
+  },
+  {
+   "name": "NORTHCOTE XMAS JUNIOR MATCHPLAY!",
+   "info": {
+    "time": "Start 8AM",
+    "standard": "you may need to play the same player for both your matches.",
+    "verified": true
+   },
+   "date": "2026-12-11",
+   "url": "https://app.utrsports.net/events/411860",
+   "src": "utr",
+   "km": 15,
+   "where": "Northcote",
+   "utrMin": null,
+   "utrMax": null,
+   "regEnd": "2026-12-10",
+   "saw_divisions": true,
+   "tabs_read": [
+    "Players",
+    "Events"
+   ],
    "ages": [],
    "ball": "?"
   },
@@ -1554,6 +1731,18 @@
     12
    ],
    "ball": "green"
+  },
+  {
+   "name": "Mardy Fish USTA Pro Circuit Futures \"Wild Card\" Tournament",
+   "date": "2027-03-02",
+   "src": "utr",
+   "t": "CLUB",
+   "club": true,
+   "clubId": 3231,
+   "clubName": "Randy Walker Tennis",
+   "km": 15666.2,
+   "id": 409692,
+   "note": "Your club — members-only or internal entry"
   },
   {
    "name": "2027 J125 Metro East GWSH Labour Day",
