@@ -1,0 +1,24 @@
+name: Probe Hot Shots
+on:
+  push:
+    paths: [".github/workflows/probe-hs.yml"]
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Where is it
+        run: |
+          UA="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36"
+          echo "=== TA, 13 Dec"
+          curl -s -H "User-Agent: $UA" "https://tournaments.tennis.com.au/find/tournament?DateFilterType=0&StartDate=2026-12-13&EndDate=2026-12-13&Distance=50" -o /tmp/ta.html
+          echo "bytes: $(wc -c < /tmp/ta.html)"
+          grep -oiE 'hot shots[^<"]{0,50}' /tmp/ta.html | sort -u | head -5
+          grep -oiE '<a[^>]+href="[^"]*tournament[^"]*"[^>]*>[^<]{5,70}' /tmp/ta.html | head -8
+          echo "=== UTR search"
+          curl -s -H "User-Agent: $UA" -H "Accept: application/json" "https://api.utrsports.net/v2/search/events?top=10&searchOrigin=searchPage&showTennisContent=true&showPickleballContent=false&query=Hot%20Shots" -o /tmp/u.json
+          python3 -c "
+import json;d=json.load(open('/tmp/u.json'))
+for h in (d.get('hits') or [])[:8]:
+    s=h.get('source') or {}
+    print(' -', (s.get('name') or '')[:60], (s.get('eventSchedule') or {}).get('eventStartUtc','')[:10])
+"
