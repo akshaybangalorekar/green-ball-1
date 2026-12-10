@@ -2798,7 +2798,8 @@ function viewPathway() {
     : "";
   const shown = up.filter((e) => {
     if (e.club) return true;                    // his own club always shows
-    if (typeSel !== "all" && e.t !== typeSel) return false;
+    if (typeSel === "green" && !(String(e.ball || "").toLowerCase() === "green" || /green ball/i.test(e.n))) return false;
+    if (typeSel !== "all" && typeSel !== "green" && e.t !== typeSel) return false;
     if (HIDE.closed && e.closed) return false;
     if (HIDE.ineligible && e.dropped && !/member|invitation/i.test(String(e.dropped))) return false;
     if (HIDE.members && /member|invitation/i.test(String(e.dropped || "") + " " + String(e.note || ""))) return false;
@@ -2818,6 +2819,7 @@ function viewPathway() {
         <button class="calclear" id="calClear"${PICKED_DAY ? "" : " hidden"}>Clear</button>
         <div class="typefilter">
           <button class="tchip${typeSel === "all" ? " on" : ""}" data-type="all">All</button>
+          <button class="tchip${typeSel === "green" ? " on" : ""}" data-type="green">Green</button>
           ${types.map((t) => `<button class="tchip${typeSel === t ? " on" : ""}${typeCounts[t] ? "" : " off"}"
             data-type="${esc(t)}">${esc(t)}${typeCounts[t] ? ` <i>${typeCounts[t]}</i>` : ""}</button>`).join("")}
         </div>
