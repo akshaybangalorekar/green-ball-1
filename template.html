@@ -3734,6 +3734,22 @@ function settingsSheet() {
             <button class="ios-btn" id="rosterUp">Upload</button>
           </div>
           <span class="dimtext" id="rosterStatus" style="margin-top:6px;display:block">${esc(DATA.roster && DATA.roster.source ? DATA.roster.source : "No roster uploaded")}</span>
+          <details class="ios-det" style="border-top:1px solid var(--line-soft)">
+            <summary>How the roster works</summary>
+            <div class="ios-detbody">
+              <p><b>What it is.</b> The manager's weekly list — three players a round, and who sits out.</p>
+              <p><b>What to upload.</b> The <b>.xlsx</b> if you have it. A <b>.pdf</b> works only when it is an
+                export of that sheet, because the text has to survive; a photo or a scan has no text to read
+                and will not parse.</p>
+              <p><b>What it needs.</b> A header row containing <b>Round</b>, then columns for the players and
+                one headed <b>Bye / Unavailable</b>. The parser finds columns from that header, so extra
+                columns are fine and team names are never mistaken for players.</p>
+              <p><b>What happens next.</b> The file is committed to the repository, then read at the next data
+                refresh — three to six hours, or immediately with Run harvest now. It does not change TROLS
+                results; it only fills in who played.</p>
+              <p><b>Where it shows.</b> This week, under the fixture: three playing, one sitting out.</p>
+            </div>
+          </details>
         </div>
         <div class="ios-row"><span class="ios-label">Home club</span>
           <span class="ios-value" style="font-size:11px">${getClubs().length
@@ -3776,6 +3792,12 @@ function settingsSheet() {
             <p><b>Kept and tagged — everything else.</b> "10U only", "11U only", "members only",
               "invitational" and "entries closed" are labels on the card, not removals. You still see
               the event; the tag tells you why it may not suit him.</p>
+            <p><b>What it pulls.</b> UTR events within 60 km of your postcode, Tennis Australia
+              tournaments for the same area, the TROLS ladder, fixtures and results for your section, and
+              your own club's events even when entry is members-only. Four runs a day.</p>
+            <p><b>What Run harvest now does.</b> Starts the event harvest immediately instead of waiting
+              for the next scheduled run. It re-reads UTR and Tennis Australia and rewrites the event list —
+              it does not touch the ladder or results, which refresh on their own cycle.</p>
             <p><b>Eligible</b> when the page lists a 12, 14, 16 or 18 and under division — that beats
               everything else, because a junior draw means he can enter. A members-only mention then
               becomes a note on the card rather than a reason to hide it.</p>
