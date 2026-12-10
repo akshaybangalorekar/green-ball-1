@@ -191,6 +191,20 @@ def utr_events():
             f"&utrMin={UTR_MIN}&utrMax={UTR_MAX}&utrType=verified&utrTeamType=singles"
             f"&latitude={HOME[0]}&longitude={HOME[1]}&distance=50")
     data = jget(base)
+    # The radius search does not rank by distance and the UTR band filter drops
+    # events with no band at all, so green-ball and Hot Shots events fall out.
+    # Ask for them by name as well.
+    for term in ("Hot Shots", "Green Ball"):
+        q = urllib.parse.urlencode({"top": 40, "searchOrigin": "searchPage",
+                                    "showTennisContent": "true", "showPickleballContent": "false",
+                                    "query": term, "latitude": HOME[0], "longitude": HOME[1],
+                                    "distance": 50})
+        extra = jget(f"https://api.utrsports.net/v2/search/events?{q}") or {}
+        if data and extra.get("hits"):
+            seen = {((h.get("source") or {}).get("id")) for h in data.get("hits", [])}
+            for h in extra["hits"]:
+                if ((h.get("source") or {}).get("id")) not in seen:
+                    data["hits"].append(h)
     # UTR marks many junior and Hot Shots match-play events as unverified, so a
     # verified-only search never returns them. Ask again without that filter.
     loose = base.replace("&utrType=verified", "")
