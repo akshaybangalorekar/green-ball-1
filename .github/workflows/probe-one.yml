@@ -8,15 +8,6 @@ jobs:
     steps:
       - name: Fetch
         run: |
-          curl -s -H "User-Agent: Mozilla/5.0" -H "Accept: application/json" \
-            "https://api.utrsports.net/v2/tms/events/367568" -o /tmp/e.json
+          curl -s -H "User-Agent: Mozilla/5.0" -H "Accept: application/json" "https://api.utrsports.net/v2/tms/events/367568" -o /tmp/e.json
           wc -c /tmp/e.json
-          python3 - <<'PY'
-import json
-d=json.load(open('/tmp/e.json'))
-print("name:", d.get("name"))
-print("state:", d.get("eventStateId"), "reg:", d.get("registrationStateId"), "published:", d.get("published"))
-print("schedule:", json.dumps(d.get("eventSchedule"))[:200])
-print("locations:", json.dumps(d.get("eventLocations"))[:300])
-print("club:", json.dumps(d.get("club"))[:200])
-PY
+          python3 -c "import json;d=json.load(open('/tmp/e.json'));print('NAME',d.get('name'));print('STATE',d.get('eventStateId'),'REG',d.get('registrationStateId'),'PUB',d.get('published'));print('SCHED',json.dumps(d.get('eventSchedule'))[:160]);print('LOC',json.dumps(d.get('eventLocations'))[:260]);print('CLUB',json.dumps(d.get('club'))[:160])"
