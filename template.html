@@ -2784,19 +2784,9 @@ function viewPathway() {
   const runFailed = live && mins >= 30;
   const pulledAt = (() => { try { return localStorage.getItem("em-gb1-pulled") || ""; } catch (e) { return ""; } })();
   const syncBits = [];
-  const RUN = (window.__eventsRun) || null;
-  if (RUN) {
-    const nAdd = (RUN.added || []).length, nFil = (RUN.filtered || []).length;
-    syncBits.push(`${nAdd} new · ${nFil} tagged`);
-  }
-  if (pulledAt) syncBits.push("synced " + melTime(pulledAt));
-  if (runFailed) syncBits.push("last harvest did not finish — showing the previous list");
-  if (!running && freshness.text) syncBits.push(freshness.text.replace(/^List is /, "list is ").replace(/\.$/, ""));
-  const pullLine = syncBits.length
-    ? `<p class="fresh ${freshness.cls || "ok"}">${esc(syncBits.join(" · "))}</p>` : "";
-  const homeNote = homePending()
-    ? `<p class="fresh warn">Postcode changed to ${esc(getHome())} — distances update at the next
-        harvest${running ? "" : " (next sync " + nextSync() + ")"}.</p>` : "";
+  const lastUp = window.__eventsStamp ? melTime(window.__eventsStamp) : "";
+  const pullLine = lastUp
+    ? `<p class="fresh ok">Last update ${esc(lastUp)}</p>` : "";
   const runChip = running
     ? `<p class="fresh running">Harvester running — the list below is the last completed one. Check back in a few minutes.</p>`
     : "";
