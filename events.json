@@ -1,15 +1,12 @@
 {
- "generated": "2026-12-10T12:27:46Z",
- "count": 127,
+ "generated": "2026-12-10T19:35:39Z",
+ "count": 126,
  "dropped": 16,
  "run": {
-  "added": [
-   "2026 JC CBC Green Altona Tennis Club Junior Championships",
-   "2026 JC East Coburg AATC Junior Community Round Robin #5",
-   "Aintree Junior Matchplay: 2 Matches in 1.5 Hours",
+  "added": [],
+  "gone": [
    "Research TC - Summer Junior UTR Tournament - 12 Dec 2026"
   ],
-  "gone": [],
   "tagged": [
    {
     "name": "2026 CBC Vida Altona Green Ball Tournament #4",
@@ -95,32 +92,28 @@
    "reason": "12716 km away — outside 60 km"
   },
   {
-   "name": "KTP Sports Friday night PRIZE MONEY UTR",
-   "reason": "690 km away — outside 60 km"
+   "name": "League Matchplay December",
+   "reason": "11309 km away — outside 60 km"
   },
   {
-   "name": "Tennis Temple UTR YEAR END MASTERS CUP SERIES - Edition 110",
-   "reason": "9008 km away — outside 60 km"
+   "name": "KTP Sports Friday night PRIZE MONEY UTR",
+   "reason": "690 km away — outside 60 km"
   },
   {
    "name": "Bangkok Holiday Flex Matches: Dec 11th-Jan 20th",
    "reason": "7385 km away — outside 60 km"
   },
   {
-   "name": "Evening Blue Gum TE Cup | Term 4 -Series 5 | 11 December | Max 20 Players",
-   "reason": "2728 km away — outside 60 km"
-  },
-  {
    "name": "Los Molinos de Don Quijote MASTER 2026",
    "reason": "11272 km away — outside 60 km"
   },
   {
-   "name": "Torneo Navideño Altozano 2026 by INTEGRACE",
-   "reason": "13140 km away — outside 60 km"
-  },
-  {
    "name": "CENTRAL COURT X PROVINCIA | PRIMER TORNEO NAVIDAD 2026",
    "reason": "14489 km away — outside 60 km"
+  },
+  {
+   "name": "Torneo Navideño Altozano 2026 by INTEGRACE",
+   "reason": "13140 km away — outside 60 km"
   },
   {
    "name": "Corey Craig Paid Hit",
@@ -135,16 +128,8 @@
    "reason": "15586 km away — outside 60 km"
   },
   {
-   "name": "Yellow Champions U12 Tournament",
-   "reason": "12206 km away — outside 60 km"
-  },
-  {
-   "name": "League Matchplay December",
-   "reason": "11309 km away — outside 60 km"
-  },
-  {
-   "name": "North River Shores UTR Matchplay Orange/Green + Yellow 14U (2 Matches in 2 Hours)",
-   "reason": "15649 km away — outside 60 km"
+   "name": "Genesis Health Clubs ( Slice Girls Match Play )",
+   "reason": "16652 km away — outside 60 km"
   },
   {
    "name": "2026 Term 4 Saturday Green Ball Play",
@@ -159,16 +144,16 @@
    "reason": "662 km away — outside 60 km"
   },
   {
-   "name": "(Prize Money) Pennant Hills Junior Green & Yellow Ball (12/12/26-13/12/26)",
-   "reason": "712 km away — outside 60 km"
-  },
-  {
    "name": "UTR Junior Match Play on hard & clay courts Saturday Dec 12, 2026 (Senko Cup Series)",
    "reason": "713 km away — outside 60 km"
   },
   {
    "name": "Riverview verified Match Play Saturday 12th December",
    "reason": "711 km away — outside 60 km"
+  },
+  {
+   "name": "North River Shores UTR Matchplay Orange/Green + Yellow 14U (2 Matches in 2 Hours)",
+   "reason": "15649 km away — outside 60 km"
   },
   {
    "name": "Mouratoglou Tennis Center -Tiburon Verified Matchplay (2 matches in 2 hours) - $60 per Player Paid via Credit Card Authorization",
@@ -183,20 +168,24 @@
    "reason": "12781 km away — outside 60 km"
   },
   {
-   "name": "Louisville Holiday Flex Matches: Dec 11th-Jan 20th, 12 Days of Giveaways",
-   "reason": "15624 km away — outside 60 km"
-  },
-  {
-   "name": "PACC Junior Friday Night Match Play",
-   "reason": "16416 km away — outside 60 km"
-  },
-  {
    "name": "Miami Holiday Flex Matches: Dec 11th-Jan 20th, 12 Days of Giveaways",
    "reason": "15580 km away — outside 60 km"
   },
   {
    "name": "2026 Term 4 Saturday Junior Competition Matchplay",
    "reason": "673 km away — outside 60 km"
+  },
+  {
+   "name": "Louisville Holiday Flex Matches: Dec 11th-Jan 20th, 12 Days of Giveaways",
+   "reason": "15624 km away — outside 60 km"
+  },
+  {
+   "name": "Pinellas County Holiday Flex Matches:Dec11th -Jan 20th, 12 Days of Giveaway",
+   "reason": "15463 km away — outside 60 km"
+  },
+  {
+   "name": "PACC Junior Friday Night Match Play",
+   "reason": "16416 km away — outside 60 km"
   },
   {
    "name": "[Mendon] Adult Rotating Partner Doubles - Fri 6-8pm - usta 3.0 level",
@@ -207,24 +196,20 @@
    "reason": "14493 km away — outside 60 km"
   },
   {
-   "name": "Friday | UTR Verified (1–7) Junior Singles | Medals |",
-   "reason": "14504 km away — outside 60 km"
-  },
-  {
    "name": "Frisco Holiday Flex Matches: Dec 11th-Jan 20th, 12 Days of Giveaways",
    "reason": "14491 km away — outside 60 km"
-  },
-  {
-   "name": "[Mendon] Junior Match Play - Fri 6-8pm",
-   "reason": "16405 km away — outside 60 km"
   },
   {
    "name": "Elite Tennis Verified Matchplay (2 matches in 3 hours) ORANGE BOWL PREP",
    "reason": "15598 km away — outside 60 km"
   },
   {
-   "name": "[Mendon] Adult Singles - Fri 4-6p or 6-8p",
+   "name": "[Mendon] Junior Match Play - Fri 6-8pm",
    "reason": "16405 km away — outside 60 km"
+  },
+  {
+   "name": "Friday | UTR Verified (1–7) Junior Singles | Medals |",
+   "reason": "14504 km away — outside 60 km"
   },
   {
    "name": "Friday night doubles 730-900pm",
@@ -235,12 +220,16 @@
    "reason": "16635 km away — outside 60 km"
   },
   {
-   "name": "Friday UTR Doubles Matchplay - Fall Series #7",
-   "reason": "17087 km away — outside 60 km"
+   "name": "Junior Circuits by Asics - Westchester, NY Fall Qualifier UTR 1.00-2.99",
+   "reason": "16700 km away — outside 60 km"
   },
   {
    "name": "Lance Vodicka Paid Hit",
    "reason": "15678 km away — outside 60 km"
+  },
+  {
+   "name": "Friday 6-7 pm Serve Clinic (biomechanics-based)",
+   "reason": "13887 km away — outside 60 km"
   },
   {
    "name": "Bring a Ringer Doubles Night--3 Doubles Matches in 4 Hours",
@@ -255,32 +244,16 @@
    "reason": "13613 km away — outside 60 km"
   },
   {
-   "name": "Friday 6-7 pm Serve Clinic (biomechanics-based)",
-   "reason": "13887 km away — outside 60 km"
-  },
-  {
-   "name": "Foreside FIT Evening Verified Match Play",
-   "reason": "16999 km away — outside 60 km"
-  },
-  {
    "name": "TTC TOURNAMENT",
    "reason": "12901 km away — outside 60 km"
-  },
-  {
-   "name": "UTR Sports College Circuit at Centercourt *Chatham*",
-   "reason": "16637 km away — outside 60 km"
   },
   {
    "name": "🎾 MTT - Friday Night Lights | Junior Matchplay🎾",
    "reason": "14457 km away — outside 60 km"
   },
   {
-   "name": "跃利UTR网球星战赛（青少年）3-5",
-   "reason": "8064 km away — outside 60 km"
-  },
-  {
-   "name": "跃利UTR网球星战赛（青少年）2-4",
-   "reason": "8064 km away — outside 60 km"
+   "name": "UTR Sports College Circuit at Centercourt *Chatham*",
+   "reason": "16637 km away — outside 60 km"
   },
   {
    "name": "跃利UTR网球星战赛（青少年）1-3",
@@ -303,18 +276,6 @@
    "reason": "13887 km away — outside 60 km"
   },
   {
-   "name": "(1-3 UTR) UVTC Jr. Matchplay - 2 Matches Guaranteed",
-   "reason": "13595 km away — outside 60 km"
-  },
-  {
-   "name": "4to. TORNEO DE SINGLES UTR CON BOLSA",
-   "reason": "13837 km away — outside 60 km"
-  },
-  {
-   "name": "[AR UTR TOUR 2026 Ep.2] Verified Matchplay (2 matches in 2 hours)",
-   "reason": "7365 km away — outside 60 km"
-  },
-  {
    "name": "Matchplay at TTC Hosted by Kareem",
    "reason": "12775 km away — outside 60 km"
   },
@@ -335,16 +296,8 @@
    "reason": "10382 km away — outside 60 km"
   },
   {
-   "name": "JTP Tennis Academy Junior Open 4",
-   "reason": "11684 km away — outside 60 km"
-  },
-  {
    "name": "GORIN REDMOND UTR 1.5–5.5 Verified Matchplay (2 matches)",
    "reason": "13206 km away — outside 60 km"
-  },
-  {
-   "name": "GGE Sports Avenue UTR Season 3",
-   "reason": "9284 km away — outside 60 km"
   },
   {
    "name": "Noah Sports Singles & Doubles UTR Match Play",
@@ -355,12 +308,12 @@
    "reason": "8067 km away — outside 60 km"
   },
   {
-   "name": "Net Tennis Academy | U14 Boys & U18 Boys | Dec 12, 2026",
-   "reason": "12378 km away — outside 60 km"
-  },
-  {
    "name": "国网杯UTR认证赛第34站（12.12）",
    "reason": "9143 km away — outside 60 km"
+  },
+  {
+   "name": "MANTAS OPEN TOURNAMENT",
+   "reason": "10547 km away — outside 60 km"
   },
   {
    "name": "Willetton UTR Saturday Evening Verified Singles Event, Co-Ed 12th December",
@@ -403,8 +356,16 @@
    "reason": "16149 km away — outside 60 km"
   },
   {
-   "name": "2026 MASTER FINALS Circuito de Tenis UTR SPORTS Costa Blanca X MIWUKI",
-   "reason": "16988 km away — outside 60 km"
+   "name": "LOST FOREST PRIZE MONEY#8 ONE DAY TOURNAMENT",
+   "reason": "14452 km away — outside 60 km"
+  },
+  {
+   "name": "Treaty Park Verified Matchplay (2 matches in 2 hours)",
+   "reason": "15682 km away — outside 60 km"
+  },
+  {
+   "name": "Saturday - jTAGA - Singles/Doubles Scramble",
+   "reason": "15577 km away — outside 60 km"
   },
   {
    "name": "APHS Fundraiser Tournament",
@@ -415,44 +376,28 @@
    "reason": "15563 km away — outside 60 km"
   },
   {
-   "name": "#10 CASELY INTERNATIONAL CHAMPIONSHIPS 2026 Miami/Hollywood DRAWS BASED ON UTR December 12-13",
-   "reason": "15586 km away — outside 60 km"
-  },
-  {
-   "name": "LOST FOREST PRIZE MONEY#8 ONE DAY TOURNAMENT",
-   "reason": "14452 km away — outside 60 km"
-  },
-  {
-   "name": "EQWI Ventures $4500 INSPIRATION TENNIS ACADEMY \"Battle on the Bay” - Bradenton / Sarasota",
-   "reason": "15454 km away — outside 60 km"
-  },
-  {
-   "name": "Treaty Park Verified Matchplay (2 matches in 2 hours)",
-   "reason": "15682 km away — outside 60 km"
-  },
-  {
    "name": "HotelPlanner UTR Shootout $10K - Atlanta",
    "reason": "15600 km away — outside 60 km"
   },
   {
-   "name": "\"Holly Volley Christmas\" UTR Verified Matchplay",
-   "reason": "15543 km away — outside 60 km"
-  },
-  {
-   "name": "Saturday - jTAGA - Singles/Doubles Scramble",
-   "reason": "15577 km away — outside 60 km"
-  },
-  {
-   "name": "$35k HotelPlanner Shootout Series At Pro World, Delray Beach",
-   "reason": "15625 km away — outside 60 km"
+   "name": "#10 CASELY INTERNATIONAL CHAMPIONSHIPS 2026 Miami/Hollywood DRAWS BASED ON UTR December 12-13",
+   "reason": "15586 km away — outside 60 km"
   },
   {
    "name": "HotelPlanner UTR Shootout $10K - Boston",
    "reason": "16900 km away — outside 60 km"
   },
   {
+   "name": "$35k HotelPlanner Shootout Series At Pro World, Delray Beach",
+   "reason": "15625 km away — outside 60 km"
+  },
+  {
    "name": "UTR Sports College Circuit at UC San Diego",
    "reason": "12782 km away — outside 60 km"
+  },
+  {
+   "name": "EQWI Ventures $4500 INSPIRATION TENNIS ACADEMY \"Battle on the Bay” - Bradenton / Sarasota",
+   "reason": "15454 km away — outside 60 km"
   },
   {
    "name": "Top Seed Tennis Club Open Tournament Dec 12-13 2026",
@@ -461,6 +406,62 @@
   {
    "name": "Genesis Health Clubs ( Slice Girls Match Play )",
    "reason": "16652 km away — outside 60 km"
+  },
+  {
+   "name": "UTR Doubles Tournament",
+   "reason": "14764 km away — outside 60 km"
+  },
+  {
+   "name": "HotelPlanner UTR Shootout $20K - Dallas",
+   "reason": "14524 km away — outside 60 km"
+  },
+  {
+   "name": "King Daddy Sports/Racquet Pro $$ Tournament Series (Singles + Doubles)",
+   "reason": "14440 km away — outside 60 km"
+  },
+  {
+   "name": "Tomas HS Singles COED Juniors/Adults: UTR Verified (2 matches 3/4 hrs)",
+   "reason": "14415 km away — outside 60 km"
+  },
+  {
+   "name": "Junior Circuits by Asics - Tampa - Fall District Slam UTR 1-4.99 *Prizes for Division Winners* (December 12, 2026)",
+   "reason": "15508 km away — outside 60 km"
+  },
+  {
+   "name": "The Heath Open - Singles Tournament (5)",
+   "reason": "14509 km away — outside 60 km"
+  },
+  {
+   "name": "One day Singles Tournament | Spring, TX",
+   "reason": "14464 km away — outside 60 km"
+  },
+  {
+   "name": "Bainbridge Winter UTR",
+   "reason": "15446 km away — outside 60 km"
+  },
+  {
+   "name": "Pell City December UTR Singles/Doubles",
+   "reason": "15415 km away — outside 60 km"
+  },
+  {
+   "name": "$ 6K Courtyard Prize Money Tournament - Men's & Women's",
+   "reason": "14277 km away — outside 60 km"
+  },
+  {
+   "name": "Real Equity All Jamaica Open Tennis Championships",
+   "reason": "15399 km away — outside 60 km"
+  },
+  {
+   "name": "Super Saturday December 12 Verified Matchplay Day at Bay Area Racquet Club",
+   "reason": "14470 km away — outside 60 km"
+  },
+  {
+   "name": "Northridge Doubles Championship 12/12",
+   "reason": "14743 km away — outside 60 km"
+  },
+  {
+   "name": "IMPROVE YOUR UTR: Saturday Matchplay (2 Matches)",
+   "reason": "15575 km away — outside 60 km"
   },
   {
    "name": "Elite Masters – One Match Challenge",
@@ -561,6 +562,10 @@
   {
    "name": "East Malvern Tennis Club AO 1 Point Slam Community Event",
    "reason": "already played — kept for the record"
+  },
+  {
+   "name": "2026 Kooyong Lawn TC December Junior Member Tournament",
+   "reason": "already played — kept for the record"
   }
  ],
  "clubs": [
@@ -581,32 +586,28 @@
    "name": "Ventura County Tennis Flex Leagues"
   },
   {
-   "id": 986614,
-   "name": "Kellert Tennis "
+   "id": 1643009,
+   "name": "Ras Al Hamra Recreation Centre Tennis Tournaments"
   },
   {
-   "id": 11366,
-   "name": "Tennis Temple"
+   "id": 986614,
+   "name": "Kellert Tennis "
   },
   {
    "id": 1811078,
    "name": "Bangkok Tennis Flex Leagues"
   },
   {
-   "id": 13954,
-   "name": "Tennis Excellence"
-  },
-  {
    "id": 13792,
    "name": "Sistemas Deportivos SPA"
   },
   {
-   "id": 1934613,
-   "name": "ME TENNIS ACADEMY"
-  },
-  {
    "id": 1902922,
    "name": "Central Court Series"
+  },
+  {
+   "id": 1934613,
+   "name": "ME TENNIS ACADEMY"
   },
   {
    "id": 840770,
@@ -621,16 +622,8 @@
    "name": "Casely Tennis Academy USA"
   },
   {
-   "id": 1671262,
-   "name": "Strategy Sports Club"
-  },
-  {
-   "id": 1643009,
-   "name": "Ras Al Hamra Recreation Centre Tennis Tournaments"
-  },
-  {
-   "id": 1816885,
-   "name": "North River Shores Tennis & Pickleball"
+   "id": 138,
+   "name": "The Atlantic Club"
   },
   {
    "id": 12950,
@@ -641,10 +634,6 @@
    "name": "Northcote Tennis"
   },
   {
-   "id": 823357,
-   "name": "The Y Leisure City"
-  },
-  {
    "id": 681680,
    "name": "Eastside Tennis"
   },
@@ -653,8 +642,8 @@
    "name": "Pinnacle Tennis Group Pty Ltd"
   },
   {
-   "id": 1093175,
-   "name": "North West Sydney Tennis"
+   "id": 823357,
+   "name": "The Y Leisure City"
   },
   {
    "id": 10831,
@@ -665,6 +654,10 @@
    "name": "Saint Ignatius' College Riverview"
   },
   {
+   "id": 1816885,
+   "name": "North River Shores Tennis & Pickleball"
+  },
+  {
    "id": 1430418,
    "name": "Mouratoglou Tennis Center - Tiburón"
   },
@@ -673,20 +666,20 @@
    "name": "Matt Melosch Paid Hit Club"
   },
   {
-   "id": 16582,
-   "name": "Louisville Tennis Flex Leagues"
-  },
-  {
-   "id": 841698,
-   "name": "Princess Anne Country Club"
-  },
-  {
    "id": 815583,
    "name": "Miami Tennis Flex Leagues"
   },
   {
-   "id": 1866894,
-   "name": "Research Tennis Club"
+   "id": 16582,
+   "name": "Louisville Tennis Flex Leagues"
+  },
+  {
+   "id": 1443262,
+   "name": "Pinellas County Tennis Flex Leagues"
+  },
+  {
+   "id": 841698,
+   "name": "Princess Anne Country Club"
   },
   {
    "id": 1667118,
@@ -697,16 +690,16 @@
    "name": "Top Court - Frisco"
   },
   {
-   "id": 13900,
-   "name": "Stonebridge Ranch Country Club"
-  },
-  {
    "id": 13118,
    "name": "Frisco Tennis Flex Leagues"
   },
   {
    "id": 1438871,
    "name": "Elite Tennis"
+  },
+  {
+   "id": 13900,
+   "name": "Stonebridge Ranch Country Club"
   },
   {
    "id": 567251,
@@ -717,8 +710,12 @@
    "name": "Centercourt Club & Sports"
   },
   {
-   "id": 12102,
-   "name": "MidCoast Recreation Center"
+   "id": 614963,
+   "name": "Chestnut Ridge Racquet Club"
+  },
+  {
+   "id": 1711890,
+   "name": "Alberta Tennis Performance Lab"
   },
   {
    "id": 11132,
@@ -727,14 +724,6 @@
   {
    "id": 7667,
    "name": "SPORTIME Kings Park"
-  },
-  {
-   "id": 1711890,
-   "name": "Alberta Tennis Performance Lab"
-  },
-  {
-   "id": 12126,
-   "name": "Maine Tennis Association"
   },
   {
    "id": 1849541,
@@ -761,14 +750,6 @@
    "name": "Sports Mall"
   },
   {
-   "id": 586177,
-   "name": "Utah Valley Tennis Club"
-  },
-  {
-   "id": 7773,
-   "name": "DEPORTIVO SAN AGUSTIN + VÉLEZ TENNIS ACADEMY"
-  },
-  {
    "id": 829971,
    "name": "The Agency College Recruit"
   },
@@ -781,16 +762,8 @@
    "name": "ALTA Global Sports"
   },
   {
-   "id": 1275291,
-   "name": "Junior World Tennis Series"
-  },
-  {
    "id": 6604,
    "name": "Gorin Tennis Academy in Bellevue/Redmond Seattle"
-  },
-  {
-   "id": 1946916,
-   "name": "GGE Sports Avenue"
   },
   {
    "id": 1951245,
@@ -805,12 +778,12 @@
    "name": "Shanghai ZhiSheng Tennis Club"
   },
   {
-   "id": 1946124,
-   "name": "Net Tennis Academy"
-  },
-  {
    "id": 1782496,
    "name": "Beijing Vigor Tennis Club"
+  },
+  {
+   "id": 13165,
+   "name": "Mantas Tennis Academy"
   },
   {
    "id": 1159726,
@@ -841,8 +814,16 @@
    "name": "West Virginia University - W"
   },
   {
-   "id": 12036,
-   "name": "IQL Tennis Academy"
+   "id": 10648,
+   "name": "Lost Forest Tennis Club"
+  },
+  {
+   "id": 1425035,
+   "name": "Treaty Park Tennis Center at St. Augustine "
+  },
+  {
+   "id": 3383,
+   "name": "jTAGA - Junior Tennis Association of Georgia"
   },
   {
    "id": 1503601,
@@ -853,28 +834,8 @@
    "name": "Riviera Tennis Center"
   },
   {
-   "id": 10648,
-   "name": "Lost Forest Tennis Club"
-  },
-  {
-   "id": 8794,
-   "name": "Inspiration Academy"
-  },
-  {
-   "id": 1425035,
-   "name": "Treaty Park Tennis Center at St. Augustine "
-  },
-  {
    "id": 17029,
    "name": "HotelPlanner UTR Tennis Tour (USA)"
-  },
-  {
-   "id": 1046863,
-   "name": "Galindo Tennis"
-  },
-  {
-   "id": 3383,
-   "name": "jTAGA - Junior Tennis Association of Georgia"
   },
   {
    "id": 9,
@@ -885,19 +846,71 @@
    "name": "UC San Diego - M"
   },
   {
+   "id": 8794,
+   "name": "Inspiration Academy"
+  },
+  {
    "id": 11499,
    "name": "Top Seed Tennis Club"
   },
   {
-   "id": 138,
-   "name": "The Atlantic Club"
+   "id": 10967,
+   "name": "Raising Cane's Tennis Center"
+  },
+  {
+   "id": 440,
+   "name": "King Daddy Sports"
+  },
+  {
+   "id": 578712,
+   "name": "Katy Tennis Club"
+  },
+  {
+   "id": 647746,
+   "name": "Tampa Palms Country Club"
+  },
+  {
+   "id": 587,
+   "name": "Rockwall-Heath High School - Mixed"
+  },
+  {
+   "id": 157,
+   "name": "Rivera Tennis Academy at Forest Oaks"
+  },
+  {
+   "id": 1196651,
+   "name": "Mark Gonzales Tennis Academy - Bainbridge, GA"
+  },
+  {
+   "id": 707310,
+   "name": "Pell City Tennis Center"
+  },
+  {
+   "id": 1889368,
+   "name": "Courtyard Racquet Club"
+  },
+  {
+   "id": 13761,
+   "name": "Tennis Jamaica"
+  },
+  {
+   "id": 150,
+   "name": "Bay Area Racquet Club"
+  },
+  {
+   "id": 14017,
+   "name": "Northridge Country Club"
+  },
+  {
+   "id": 1941182,
+   "name": "Valencia Sports"
   },
   {
    "id": null,
    "name": "Futures Tennis"
   }
  ],
- "utr": 23,
+ "utr": 22,
  "ta": 104,
  "events": [
   {
@@ -1198,24 +1211,6 @@
    "src": "utr",
    "km": 15,
    "where": "Northcote",
-   "utrMin": null,
-   "utrMax": null,
-   "regEnd": "2026-12-10",
-   "saw_divisions": true,
-   "tabs_read": [
-    "Players",
-    "Events"
-   ],
-   "ages": [],
-   "ball": "?"
-  },
-  {
-   "name": "Research TC - Summer Junior UTR Tournament - 12 Dec 2026",
-   "date": "2026-12-12",
-   "url": "https://app.utrsports.net/events/411594",
-   "src": "utr",
-   "km": 24,
-   "where": "Research",
    "utrMin": null,
    "utrMax": null,
    "regEnd": "2026-12-10",
