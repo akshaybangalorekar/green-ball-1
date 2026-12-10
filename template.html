@@ -2787,6 +2787,9 @@ function viewPathway() {
   const lastUp = window.__eventsStamp ? melTime(window.__eventsStamp) : "";
   const pullLine = lastUp
     ? `<p class="fresh ok">Last update ${esc(lastUp)}</p>` : "";
+  const homeNote = homePending()
+    ? `<p class="fresh warn">Postcode changed to ${esc(getHome())} — distances update at the next
+        harvest${running ? "" : " (next sync " + nextSync() + ")"}.</p>` : "";
   const runChip = running
     ? `<p class="fresh running">Harvester running — the list below is the last completed one. Check back in a few minutes.</p>`
     : "";
