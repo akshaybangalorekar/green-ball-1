@@ -1,0 +1,20 @@
+name: Probe one event
+on:
+  push:
+    paths: [".github/workflows/probe-one.yml"]
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Search variants
+        run: |
+          UA="Mozilla/5.0"
+          for q in \
+            "https://api.utrsports.net/v2/search/events?top=5&query=Hot%20Shots" \
+            "https://api.utrsports.net/v2/search/events?top=5&query=Hot%20Shots&latitude=-37.8447&longitude=145.0694&distance=50" \
+            "https://api.utrsports.net/v2/search/events?top=5&query=Hot%20Shots&eventState=open_registration" \
+            "https://api.utrsports.net/v2/search/events?top=5&latitude=-37.8447&longitude=145.0694&distance=50&utrTeamType=singles" ; do
+            echo "=== $q"
+            curl -s -H "User-Agent: $UA" -H "Accept: application/json" "$q" -o /tmp/s.json
+            python3 -c "import json;d=json.load(open('/tmp/s.json'));h=d.get('hits') or [];print('hits',len(h));print([ (x.get('source') or {}).get('name','')[:40] for x in h[:3]])"
+          done
