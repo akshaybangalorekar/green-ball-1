@@ -191,6 +191,15 @@ def utr_events():
             f"&utrMin={UTR_MIN}&utrMax={UTR_MAX}&utrType=verified&utrTeamType=singles"
             f"&latitude={HOME[0]}&longitude={HOME[1]}&distance=50")
     data = jget(base)
+    # UTR marks many junior and Hot Shots match-play events as unverified, so a
+    # verified-only search never returns them. Ask again without that filter.
+    loose = base.replace("&utrType=verified", "")
+    extra = jget(loose) or {}
+    if data and extra.get("hits"):
+        seen = {((h.get("source") or {}).get("id")) for h in data.get("hits", [])}
+        for h in extra["hits"]:
+            if ((h.get("source") or {}).get("id")) not in seen:
+                data["hits"].append(h)
     if not data:
         return out
     for h in data.get("hits", []):
