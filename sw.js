@@ -1,8 +1,8 @@
 /* East Malvern — Green Ball 1
    Service worker: offline shell, update checks, notifications. */
 
-const SHELL = "gb1-shell-v6";
-const META = "gb1-meta-v6";
+const SHELL = "gb1-shell-v7";
+const META = "gb1-meta-v7";
 const SHELL_FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", (e) => {
@@ -28,7 +28,9 @@ self.addEventListener("fetch", (e) => {
 
   // App shell: network first, cached copy when offline.
   if (e.request.mode === "navigate") {
-    e.respondWith(fetch(e.request).catch(() => caches.match("./index.html")));
+    e.respondWith(fetch(e.request, { cache: "no-store" })
+      .then((r) => { const c = r.clone(); caches.open(SHELL).then((k) => k.put("./index.html", c)).catch(() => {}); return r; })
+      .catch(() => caches.match("./index.html")));
     return;
   }
 });
