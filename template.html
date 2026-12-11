@@ -1848,7 +1848,12 @@ async function pullPublic() {
     if (!r.ok) return false;
     const remote = await r.json();
     const localUpdated = localStorage.getItem("em-gb1-updated") || "";
-    if ((remote.updated || "") > localUpdated) {
+    // A failed push leaves this device thinking it is ahead of the server, so a
+    // plain timestamp test can hide another device's changes forever. If the
+    // server holds a registration this device has never seen, take it.
+    const remoteKeys = Object.keys(remote.entered || {});
+    const unseen = remoteKeys.filter((n) => !(n in ENTERED));
+    if ((remote.updated || "") > localUpdated || unseen.length) {
       const known = seenEntered();
       const incoming = Object.keys(remote.entered || {});
       const fresh = incoming.filter((n) => !known.has(n) && !ENTERED[n]);
