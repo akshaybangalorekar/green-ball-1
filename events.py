@@ -508,8 +508,22 @@ def verify_on_page(pg, e):
     over = re.search(r"(\d{1,2})\s*(?:years?|yrs?)\s*(?:and|&)\s*over", block, re.I)
     min_age = int(over.group(1)) if over else None
     e["ages"] = ages
-    e["ball"] = ("green" if re.search(r"green ball", block, re.I)
-                 else "yellow" if re.search(r"yellow ball", block, re.I) else "?")
+    # The event's own name is the strongest signal; the page mentions both
+    # colours constantly (menus, other divisions), so it cannot be trusted alone.
+    _nm = (e.get("name") or "").lower()
+    _blk = block or ""
+    if "yellow ball" in _nm:
+        e["ball"] = "yellow"
+    elif "green ball" in _nm:
+        e["ball"] = "green"
+    elif re.search(r"green ball", _blk, re.I) and re.search(r"yellow ball", _blk, re.I):
+        e["ball"] = "?"          # both colours on the page — cannot tell
+    elif re.search(r"green ball", _blk, re.I):
+        e["ball"] = "green"
+    elif re.search(r"yellow ball", _blk, re.I):
+        e["ball"] = "yellow"
+    else:
+        e["ball"] = "?"
     # invitation language means he cannot enter, whatever divisions exist
     invite = re.search(r"do not sign up until|by invitation only|invitation only|entry by invitation", block, re.I)
     if invite:
