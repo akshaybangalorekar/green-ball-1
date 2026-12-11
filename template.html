@@ -2798,7 +2798,8 @@ function viewPathway() {
     : "";
   const shown = up.filter((e) => {
     if (e.club) return true;                    // his own club always shows
-    if (typeSel === "green" && !(String(e.ball || "").toLowerCase() === "green" || /green ball/i.test(e.n))) return false;
+    if (typeSel === "green" && !(String(e.ball || "").toLowerCase() === "green"
+        || /green ball/i.test(e.n) || /hot shots/i.test(e.n))) return false;
     if (typeSel !== "all" && typeSel !== "green" && e.t !== typeSel) return false;
     if (HIDE.closed && e.closed) return false;
     if (HIDE.ineligible && e.dropped && !/member|invitation/i.test(String(e.dropped))) return false;
