@@ -1921,7 +1921,22 @@ async function pushState() {
     const head = await fetch(`https://api.github.com/repos/${SYNC_REPO}/contents/${SYNC_PATH}`, {
       headers: { Authorization: `Bearer ${tk}`, Accept: "application/vnd.github+json" }, cache: "no-store",
     });
-    if (head.ok) sha = (await head.json()).sha;
+    if (head.ok) {
+      const hd = await head.json();
+      sha = hd.sha;
+      // Merge with what is already on the server before writing, so this device
+      // can never erase a registration another device added.
+      try {
+        const remote = JSON.parse(atob(String(hd.content || "").replace(/\s/g, "")));
+        const unionObj = (a, b) => ({ ...(b || {}), ...(a || {}) });
+        const unionArr = (a, b) => [...new Set([...(b || []), ...(a || [])])];
+        ENTERED = unionObj(ENTERED, remote.entered);
+        PASSED = unionArr(PASSED, remote.passed);
+        FAVS = new Set([...(remote.favs || []), ...FAVS]);
+        try { localStorage.setItem(ENROL_KEY, JSON.stringify(ENTERED)); } catch (e) {}
+        try { localStorage.setItem(PASS_KEY, JSON.stringify(PASSED)); } catch (e) {}
+      } catch (e) {}
+    }
     const snap = localSnapshot();
     const body = { message: "app state", content: b64enc(JSON.stringify(snap, null, 1)) };
     if (sha) body.sha = sha;
