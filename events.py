@@ -248,7 +248,18 @@ def utr_events():
         if re.search(r"verified", details, re.I): info["verified"] = True
         # a stated minimum age rules him out; "under" means a maximum, not a minimum
         min_age = min_age_from(info.get("age", ""))
+        # ages and ball colour for UTR events, taken from the description text
+        blob = (details or "") + " " + (src.get("name") or "")
+        _ages = sorted({int(a) for a in re.findall(r"\b(?:U|Under\s?)(\d{2})\b", blob)})
+        if not _ages:
+            _m = re.search(r"\b(\d{1,2})\s*(?:and|&)\s*under\b", blob, re.I)
+            if _m:
+                _ages = [int(_m.group(1))]
+        _ball = ("green" if re.search(r"green ball", blob, re.I)
+                 else "yellow" if re.search(r"yellow ball", blob, re.I) else "?")
         out.append({
+            "ages": _ages,
+            "ball": _ball,
             "name": (src.get("name") or "Event")[:110],
             **({"info": info} if info else {}),
             **({"dropped": f"minimum age {min_age} — he is {AGE}"} if (min_age and min_age > AGE) else {}),
