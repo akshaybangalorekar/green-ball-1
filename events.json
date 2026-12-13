@@ -1,21 +1,17 @@
 {
- "generated": "2026-12-13T19:11:59Z",
- "count": 137,
- "dropped": 20,
+ "generated": "2026-12-13T22:17:37Z",
+ "count": 143,
+ "dropped": 21,
  "run": {
   "added": [
-   "Sunbury Grass Court Series #1",
-   "in2tennis \"Melbourne\" UTR 2-4 Junior Round Robin + Elim Tournament"
+   "2027 CBC Vida MCC Glen Iris Green Ball Tournament #1",
+   "2027 J125 GBS125 Frankston FCTC",
+   "2027 JC Vida MCC Glen Yellow Ball Tournament #1",
+   "2027 O3k J125 Hume #4",
+   "2027 OC JC North Balwyn Club Championships",
+   "2027 OC Ladies only round robin Glen Waverley"
   ],
-  "gone": [
-   "2026 JC Hume Tennis My First Tournament #19",
-   "2026 JC Maribyrnong Park Tennis Club Junior Club Champs (members only)",
-   "2026 JC Vida Altona Yellow Ball Tournament #4",
-   "2026 OC JC Bulleen Tennis Club Summer Tournament",
-   "Aintree Junior Matchplay: 2 Matches in 1.5 Hours",
-   "Carrum Beach Tennis Club AO 1 Point Slam Community Event",
-   "RW Realm 06K Singles Event - The Sovereign's Showdown"
-  ],
+  "gone": [],
   "tagged": [
    {
     "name": "2026 CBC Vida Altona Green Ball Tournament #4",
@@ -82,6 +78,10 @@
     "reason": "only 10U divisions — nothing he can enter"
    },
    {
+    "name": "2027 OC Ladies only round robin Glen Waverley",
+    "reason": "page says: Invitational"
+   },
+   {
     "name": "2027 GBS250 GWSH Easter Tournament",
     "reason": "page says: Invitational"
    },
@@ -101,12 +101,12 @@
  },
  "rejected": [
   {
-   "name": "TRUE TENNIS SINGLES MATCH PLAY @ T BAR M (DEC 13)",
-   "reason": "14211 km away — outside 60 km"
-  },
-  {
    "name": "December School Holidays HVTC and MVTC Yellow and Green ball Clinic.",
    "reason": "658 km away — outside 60 km"
+  },
+  {
+   "name": "Sunday Night Singles and/or Doubles UTR Match Play. 13/12 6:30pm",
+   "reason": "16577 km away — outside 60 km"
   },
   {
    "name": "Beyond the Baseline Verified Matchplay (2 matches in 2 hours)",
@@ -409,6 +409,10 @@
    "reason": "17110 km away — outside 60 km"
   },
   {
+   "name": "Matchplay and Pizza Night!",
+   "reason": "15584 km away — outside 60 km"
+  },
+  {
    "name": "MMTA Fall Series (Doubles Event) at PRC",
    "reason": "14917 km away — outside 60 km"
   },
@@ -429,12 +433,12 @@
    "reason": "16385 km away — outside 60 km"
   },
   {
-   "name": "Double $$$ Festivus For The Rest of Us Singles Tournament!",
-   "reason": "13609 km away — outside 60 km"
-  },
-  {
    "name": "Friday | UTR Verified (1–7) Junior Singles | Medals |",
    "reason": "14504 km away — outside 60 km"
+  },
+  {
+   "name": "Double $$$ Festivus For The Rest of Us Singles Tournament!",
+   "reason": "13609 km away — outside 60 km"
   },
   {
    "name": "FLORHAM PARK & CHATHAM:UTR Singles Match Play-All Ages/Levels -FRI, DEC 18",
@@ -475,10 +479,6 @@
   {
    "name": "GRR - December UTR Tournament Prize Money - Boys and Girls",
    "reason": "14650 km away — outside 60 km"
-  },
-  {
-   "name": "🎾 MTT - Friday Night Lights | Junior Matchplay🎾",
-   "reason": "14457 km away — outside 60 km"
   },
   {
    "name": "Midlothian Hot Shots UTR Tournament November 7, 2026",
@@ -591,22 +591,6 @@
   {
    "name": "Hot Shots Match-Play",
    "reason": "16710 km away — outside 60 km"
-  },
-  {
-   "name": "LONGFELLOW GREEN BALL UTR TOURNAMENT at Wellesley",
-   "reason": "16911 km away — outside 60 km"
-  },
-  {
-   "name": "Junior Circuits by Asics - Centercourt - Fall Qualifier UTR 1.00-4.99 + Orange & Green Ball (December 13, 2026)",
-   "reason": "16632 km away — outside 60 km"
-  },
-  {
-   "name": "SVB Foundation Match Play Series Singles & Doubles (Yellow and Green Ball)",
-   "reason": "15533 km away — outside 60 km"
-  },
-  {
-   "name": "(Green Ball Tournament) Checkmate Championships",
-   "reason": "15607 km away — outside 60 km"
   },
   {
    "name": "Fairfield Tennis UTR Green ball",
@@ -739,6 +723,22 @@
   {
    "name": "AITA Winter Match Play Series [GREEN BALL]",
    "reason": "16700 km away — outside 60 km"
+  },
+  {
+   "name": "Junior Circuits - New Orleans Spring Qualifier UTR 1-4.99 + Green Ball",
+   "reason": "14932 km away — outside 60 km"
+  },
+  {
+   "name": "HRT Legend Orange and Green ball Tournament - Junior Circuit Boys/Girls",
+   "reason": "12655 km away — outside 60 km"
+  },
+  {
+   "name": "Junior Circuits - Salt Lake Spring Qualifier UTR 1-4.99 + Green Ball (2/27)",
+   "reason": "13591 km away — outside 60 km"
+  },
+  {
+   "name": "Junior Circuits - Spring Qualifier Orange/Green Ball (2/27)",
+   "reason": "13224 km away — outside 60 km"
   },
   {
    "name": "Junior Circuits - New Orleans Spring Qualifier UTR 1-4.99 + Green Ball",
@@ -903,12 +903,12 @@
  ],
  "clubs": [
   {
-   "id": 1549362,
-   "name": "True Tennis"
-  },
-  {
    "id": 1253044,
    "name": "Active Tennis Academy"
+  },
+  {
+   "id": 567251,
+   "name": " Ian's UTR match play at Northampton Tennis and Fitness Center "
   },
   {
    "id": 1193178,
@@ -953,10 +953,6 @@
   {
    "id": 12065,
    "name": "Kareem Gobran - Tennis Newport Beach"
-  },
-  {
-   "id": 567251,
-   "name": " Ian's UTR match play at Northampton Tennis and Fitness Center "
   },
   {
    "id": 1615052,
@@ -1155,6 +1151,10 @@
    "name": "Jeff Courtney Tennis & Pickleball"
   },
   {
+   "id": 664,
+   "name": "Weston Tennis Center"
+  },
+  {
    "id": 10985,
    "name": "MacAlester Meligy Tennis Academy"
   },
@@ -1175,12 +1175,12 @@
    "name": "Washington Tennis & Education Foundation"
   },
   {
-   "id": 784795,
-   "name": "Sports Mall"
-  },
-  {
    "id": 13900,
    "name": "Stonebridge Ranch Country Club"
+  },
+  {
+   "id": 784795,
+   "name": "Sports Mall"
   },
   {
    "id": 80,
@@ -1217,10 +1217,6 @@
   {
    "id": 1810267,
    "name": "Genesis Health Clubs Rock Road"
-  },
-  {
-   "id": 710528,
-   "name": "Match Time Tennis"
   },
   {
    "id": 1098149,
@@ -1267,18 +1263,6 @@
    "name": "Tri-City Fitness"
   },
   {
-   "id": 8972,
-   "name": "Longfellow Tennis Clubs"
-  },
-  {
-   "id": 1108155,
-   "name": "Sarah Vande Berg Tennis Foundation"
-  },
-  {
-   "id": 1811904,
-   "name": "Checkmate Tennis"
-  },
-  {
    "id": 11097,
    "name": "Fairfield Tennis (TennisCT)"
   },
@@ -1289,6 +1273,10 @@
   {
    "id": 8406,
    "name": "Tennis Innovators Academy"
+  },
+  {
+   "id": 8972,
+   "name": "Longfellow Tennis Clubs"
   },
   {
    "id": 9101,
@@ -1305,6 +1293,10 @@
   {
    "id": 10705,
    "name": "Scarborough Tennis"
+  },
+  {
+   "id": 1811904,
+   "name": "Checkmate Tennis"
   },
   {
    "id": 702676,
@@ -1339,12 +1331,16 @@
    "name": "Spare Time Sports Clubs - Laguna Creek Sports Club"
   },
   {
+   "id": 1928443,
+   "name": "Bellingham Training & Tennis Club"
+  },
+  {
    "id": null,
    "name": "Futures Tennis"
   }
  ],
  "utr": 38,
- "ta": 99,
+ "ta": 105,
  "events": [
   {
    "name": "2024 Millennium Tennis Labour Day Singles Championships",
@@ -2858,6 +2854,28 @@
    "note": "divisions not shown on the event pages — check before entering"
   },
   {
+   "name": "2027 OC JC North Balwyn Club Championships",
+   "date": "2027-02-19",
+   "url": "https://tournaments.tennis.com.au/sport/tournament?id=1D71E055-85FD-4F8D-B361-93B36E48F787",
+   "src": "ta",
+   "km": 12,
+   "where": "Balwyn North",
+   "saw_divisions": true,
+   "tabs_read": [
+    "Overview",
+    "Matches",
+    "Players"
+   ],
+   "regEnd": "2027-02-16",
+   "opens": "2027-02-08",
+   "divisionCount": 15,
+   "ages": [
+    14,
+    18
+   ],
+   "ball": "?"
+  },
+  {
    "name": "2027 OC Eynesbury Tennis Club",
    "date": "2027-02-21",
    "url": "https://tournaments.tennis.com.au/sport/tournament?id=1E389A42-DA8D-496D-8CC2-D9546C48D580",
@@ -2876,6 +2894,27 @@
    "ages": [],
    "ball": "?",
    "note": "divisions not shown on the event pages — check before entering"
+  },
+  {
+   "name": "2027 CBC Vida MCC Glen Iris Green Ball Tournament #1",
+   "date": "2027-02-28",
+   "url": "https://tournaments.tennis.com.au/sport/tournament?id=887DE978-0286-4EDD-9980-892DE29F08AC",
+   "src": "ta",
+   "km": 6,
+   "where": "Mt Waverley",
+   "saw_divisions": true,
+   "tabs_read": [
+    "Overview",
+    "Matches",
+    "Players"
+   ],
+   "regEnd": "2027-02-18",
+   "opens": "2027-01-04",
+   "divisionCount": 2,
+   "ages": [
+    12
+   ],
+   "ball": "green"
   },
   {
    "name": "2027 JC Vida Truganina Green Ball Tournament #1",
@@ -3121,6 +3160,30 @@
    "ball": "green"
   },
   {
+   "name": "2027 JC Vida MCC Glen Yellow Ball Tournament #1",
+   "date": "2027-03-21",
+   "url": "https://tournaments.tennis.com.au/sport/tournament?id=1F2BB74B-9244-471B-9D5C-F335CBBC4552",
+   "src": "ta",
+   "km": 6,
+   "where": "Mt Waverley",
+   "saw_divisions": true,
+   "tabs_read": [
+    "Overview",
+    "Matches",
+    "Players"
+   ],
+   "regEnd": "2027-03-07",
+   "opens": "2027-01-11",
+   "divisionCount": 8,
+   "ages": [
+    10,
+    12,
+    14,
+    16
+   ],
+   "ball": "yellow"
+  },
+  {
    "name": "2027 OC Kooyong Lawn TC Parent/Child Doubles Tournament",
    "date": "2027-03-21",
    "url": "https://tournaments.tennis.com.au/sport/tournament?id=2FDDCEDF-B977-4405-8830-DAB9D6AA4A34",
@@ -3328,6 +3391,53 @@
    "dropped": "only 10U divisions — nothing he can enter"
   },
   {
+   "name": "2027 J125 GBS125 Frankston FCTC",
+   "date": "2027-04-03",
+   "url": "https://tournaments.tennis.com.au/sport/tournament?id=15A429E9-8084-457C-8CB0-1A39AD3CAA15",
+   "src": "ta",
+   "km": 27,
+   "where": "Frankston North",
+   "saw_divisions": true,
+   "tabs_read": [
+    "Overview",
+    "Matches",
+    "Players"
+   ],
+   "regEnd": "2027-03-23",
+   "opens": "2027-02-15",
+   "divisionCount": 14,
+   "ages": [
+    10,
+    12,
+    14,
+    16
+   ],
+   "ball": "green"
+  },
+  {
+   "name": "2027 O3k J125 Hume #4",
+   "date": "2027-04-03",
+   "url": "https://tournaments.tennis.com.au/sport/tournament?id=D7B93B4F-31E1-44DA-9F11-2A32C50A0AEC",
+   "src": "ta",
+   "km": 34,
+   "where": "Craigieburn",
+   "saw_divisions": true,
+   "tabs_read": [
+    "Overview",
+    "Matches",
+    "Players"
+   ],
+   "regEnd": "2027-03-27",
+   "opens": "2027-02-16",
+   "divisionCount": 16,
+   "ages": [
+    12,
+    14,
+    16
+   ],
+   "ball": "green"
+  },
+  {
    "name": "2027 OC JC North Ringwood Tennis Club UTR Event",
    "date": "2027-04-03",
    "url": "https://tournaments.tennis.com.au/sport/tournament?id=B060A17E-C911-404E-817C-D5294EF9E185",
@@ -3349,6 +3459,26 @@
     14
    ],
    "ball": "?"
+  },
+  {
+   "name": "2027 OC Ladies only round robin Glen Waverley",
+   "date": "2027-04-04",
+   "url": "https://tournaments.tennis.com.au/sport/tournament?id=77E0A229-50DC-43AE-A33F-46CE771D450F",
+   "src": "ta",
+   "km": 9,
+   "where": "Glen Waverley",
+   "saw_divisions": false,
+   "tabs_read": [
+    "Overview",
+    "Matches",
+    "Players"
+   ],
+   "regEnd": "2027-03-30",
+   "opens": "2027-01-01",
+   "divisionCount": 1,
+   "ages": [],
+   "ball": "green",
+   "dropped": "page says: Invitational"
   },
   {
    "name": "2027 JDS Vida Junior Development Series #6 Altona",
