@@ -1,15 +1,19 @@
 {
- "generated": "2026-12-13T22:17:37Z",
- "count": 143,
+ "generated": "2026-12-13T23:57:39Z",
+ "count": 153,
  "dropped": 21,
  "run": {
   "added": [
-   "2027 CBC Vida MCC Glen Iris Green Ball Tournament #1",
-   "2027 J125 GBS125 Frankston FCTC",
-   "2027 JC Vida MCC Glen Yellow Ball Tournament #1",
-   "2027 O3k J125 Hume #4",
-   "2027 OC JC North Balwyn Club Championships",
-   "2027 OC Ladies only round robin Glen Waverley"
+   "2026 J125 MCC Glen Iris July Junior Tournament",
+   "2027 CBC JC Vida Bulleen Green Ball Tournament #1",
+   "2027 CBC JC Vida MCC Glen Iris Green Ball Tournament #2",
+   "2027 CBC JC Vida MCC Glen Iris Yellow Ball Tournament #2",
+   "2027 J125 GBS125 Hume #5",
+   "2027 J125 GBS125 MCC Glen Iris Tournament",
+   "2027 J125 PRTC April Tournament",
+   "2027 JC Fawkner Tennis Club Classic #2",
+   "2027 JC Fawkner Tennis Club Classic #3",
+   "2027 O3k J125 GBS125 Hume #6"
   ],
   "gone": [],
   "tagged": [
@@ -100,10 +104,6 @@
   ]
  },
  "rejected": [
-  {
-   "name": "December School Holidays HVTC and MVTC Yellow and Green ball Clinic.",
-   "reason": "658 km away — outside 60 km"
-  },
   {
    "name": "Sunday Night Singles and/or Doubles UTR Match Play. 13/12 6:30pm",
    "reason": "16577 km away — outside 60 km"
@@ -249,6 +249,10 @@
    "reason": "6341 km away — outside 60 km"
   },
   {
+   "name": "demo event",
+   "reason": "9216 km away — outside 60 km"
+  },
+  {
    "name": "Thursday Night Midtown Singles League (December 17, 2026)",
    "reason": "16729 km away — outside 60 km"
   },
@@ -345,16 +349,16 @@
    "reason": "11309 km away — outside 60 km"
   },
   {
-   "name": "Riverview verified Match Play Saturday 19th December",
-   "reason": "711 km away — outside 60 km"
-  },
-  {
    "name": "Eastside Tennis Centre Saturday 19th December 8-11am match play",
    "reason": "709 km away — outside 60 km"
   },
   {
    "name": "Battle at the LAKE $1000+ Purse (Singles) w Line Calling System DEC 18-21",
    "reason": "15930 km away — outside 60 km"
+  },
+  {
+   "name": "Riverview verified Match Play Saturday 19th December",
+   "reason": "711 km away — outside 60 km"
   },
   {
    "name": "CASELY FRIDAY AFTERNOON UTR VERIFIED MATCHPLAY 4:30PM-7:30PM FOR UTR 1 to 12 - MAXIMUM FIRST 48 PLAYERS THAT REGISTER - DEC 18",
@@ -393,10 +397,6 @@
    "reason": "16416 km away — outside 60 km"
   },
   {
-   "name": "KRC Christmas UTR Tournament 2026",
-   "reason": "15699 km away — outside 60 km"
-  },
-  {
    "name": "Barclay Academy UTR Junior Match Play UTR 1-5 on hard & clay courts - Saturday Dec 19, 2026 (Senko Cup Series)",
    "reason": "713 km away — outside 60 km"
   },
@@ -409,12 +409,16 @@
    "reason": "17110 km away — outside 60 km"
   },
   {
+   "name": "MMTA Fall Series (Doubles Event) at PRC",
+   "reason": "14917 km away — outside 60 km"
+  },
+  {
    "name": "Matchplay and Pizza Night!",
    "reason": "15584 km away — outside 60 km"
   },
   {
-   "name": "MMTA Fall Series (Doubles Event) at PRC",
-   "reason": "14917 km away — outside 60 km"
+   "name": "KRC Christmas UTR Tournament 2026",
+   "reason": "15699 km away — outside 60 km"
   },
   {
    "name": "[Mendon] Junior Match Play - Fri 6-8pm",
@@ -593,8 +597,8 @@
    "reason": "16710 km away — outside 60 km"
   },
   {
-   "name": "Fairfield Tennis UTR Green ball",
-   "reason": "16734 km away — outside 60 km"
+   "name": "December School Holidays HVTC and MVTC Yellow and Green ball Clinic.",
+   "reason": "658 km away — outside 60 km"
   },
   {
    "name": "Riviera Junior Series – Red, Orange & Green Ball Divisions | Riviera Tennis",
@@ -745,6 +749,10 @@
    "reason": "14932 km away — outside 60 km"
   },
   {
+   "name": "Junior Circuits - Salt Lake Spring Qualifier UTR 1-4.99 + Green Ball (3/6)",
+   "reason": "13591 km away — outside 60 km"
+  },
+  {
    "name": "2026 JC 360Q Bellarine Masters Point Lonsdale Dec 2026",
    "reason": "disability or adaptive category"
   },
@@ -762,6 +770,14 @@
   },
   {
    "name": "2027 JC Bellarine Masters Point Lonsdale",
+   "reason": "disability or adaptive category"
+  },
+  {
+   "name": "2027 JC Bellarine Masters at Point Lonsdale",
+   "reason": "disability or adaptive category"
+  },
+  {
+   "name": "2027 JC Bellarine Masters",
    "reason": "disability or adaptive category"
   },
   {
@@ -887,25 +903,10 @@
   {
    "name": "East Malvern Tennis Club AO 1 Point Slam Community Event",
    "reason": "already played — kept for the record"
-  },
-  {
-   "name": "East Malvern Tennis Club - Club Championships 2026",
-   "reason": "already played — kept for the record"
-  },
-  {
-   "name": "Hot Shots Match Play Series 2026 (Sunday 13th December)",
-   "reason": "already played — kept for the record"
-  },
-  {
-   "name": "2026 CBC Vida Altona Green Ball Tournament #4",
-   "reason": "already played — kept for the record"
   }
  ],
+ "uncertain": [],
  "clubs": [
-  {
-   "id": 1253044,
-   "name": "Active Tennis Academy"
-  },
   {
    "id": 567251,
    "name": " Ian's UTR match play at Northampton Tennis and Fitness Center "
@@ -1031,6 +1032,10 @@
    "name": "Mouratoglou Academy Malaysia"
   },
   {
+   "id": 78,
+   "name": "UTR Sports Example Club"
+  },
+  {
    "id": 9936,
    "name": "Rackets Academy"
   },
@@ -1095,16 +1100,16 @@
    "name": "Ras Al Hamra Recreation Centre Tennis Tournaments"
   },
   {
-   "id": 8720,
-   "name": "Saint Ignatius' College Riverview"
-  },
-  {
    "id": 681680,
    "name": "Eastside Tennis"
   },
   {
    "id": 616286,
    "name": "Pine Lake Country Club"
+  },
+  {
+   "id": 8720,
+   "name": "Saint Ignatius' College Riverview"
   },
   {
    "id": 1667118,
@@ -1135,10 +1140,6 @@
    "name": "Princess Anne Country Club"
   },
   {
-   "id": 635,
-   "name": "Knoxville Racquet Club"
-  },
-  {
    "id": 11692,
    "name": "Paul's Tennis Academy"
   },
@@ -1151,16 +1152,16 @@
    "name": "Jeff Courtney Tennis & Pickleball"
   },
   {
-   "id": 664,
-   "name": "Weston Tennis Center"
-  },
-  {
    "id": 10985,
    "name": "MacAlester Meligy Tennis Academy"
   },
   {
-   "id": 814864,
-   "name": "Sunbury Lawn Tennis Club"
+   "id": 664,
+   "name": "Weston Tennis Center"
+  },
+  {
+   "id": 635,
+   "name": "Knoxville Racquet Club"
   },
   {
    "id": 1520781,
@@ -1181,6 +1182,10 @@
   {
    "id": 784795,
    "name": "Sports Mall"
+  },
+  {
+   "id": 814864,
+   "name": "Sunbury Lawn Tennis Club"
   },
   {
    "id": 80,
@@ -1263,8 +1268,8 @@
    "name": "Tri-City Fitness"
   },
   {
-   "id": 11097,
-   "name": "Fairfield Tennis (TennisCT)"
+   "id": 1253044,
+   "name": "Active Tennis Academy"
   },
   {
    "id": 1511466,
@@ -1340,7 +1345,7 @@
   }
  ],
  "utr": 38,
- "ta": 105,
+ "ta": 115,
  "events": [
   {
    "name": "2024 Millennium Tennis Labour Day Singles Championships",
@@ -2768,7 +2773,7 @@
     16,
     18
    ],
-   "ball": "green"
+   "ball": "?"
   },
   {
    "name": "2027 OC Bendigo Bank Future Aces Open Championships Taylors Lakes",
@@ -3527,6 +3532,29 @@
    "dropped": "page says: Invitational"
   },
   {
+   "name": "2027 J125 PRTC April Tournament",
+   "date": "2027-04-08",
+   "url": "https://tournaments.tennis.com.au/sport/tournament?id=70B3884E-522A-4F89-8B46-63A0B216184C",
+   "src": "ta",
+   "km": 43,
+   "where": "Pakenham",
+   "saw_divisions": true,
+   "tabs_read": [
+    "Overview",
+    "Matches",
+    "Players"
+   ],
+   "regEnd": "2027-03-29",
+   "opens": "2027-02-08",
+   "divisionCount": 12,
+   "ages": [
+    12,
+    14,
+    16
+   ],
+   "ball": "?"
+  },
+  {
    "name": "2027 O3k Tennis World Melbourne Park & Albert Reserve Tournament #1",
    "date": "2027-04-08",
    "url": "https://tournaments.tennis.com.au/sport/tournament?id=03F9BA71-B615-4BCC-93F1-1F7444CCF1AF",
@@ -3545,6 +3573,29 @@
    "ages": [],
    "ball": "?",
    "note": "divisions not shown on the event pages — check before entering"
+  },
+  {
+   "name": "2027 JC Fawkner Tennis Club Classic #2",
+   "date": "2027-04-11",
+   "url": "https://tournaments.tennis.com.au/sport/tournament?id=A5A49528-20B6-4A46-8661-06D8FF30A6E9",
+   "src": "ta",
+   "km": 22,
+   "where": "Fawkner",
+   "saw_divisions": true,
+   "tabs_read": [
+    "Overview",
+    "Matches",
+    "Players"
+   ],
+   "regEnd": "2027-04-01",
+   "opens": "2027-02-15",
+   "divisionCount": 6,
+   "ages": [
+    12,
+    14,
+    16
+   ],
+   "ball": "green"
   },
   {
    "name": "2027 JC OC Hume Tennis UTR #1",
@@ -3707,6 +3758,27 @@
    "ball": "?"
   },
   {
+   "name": "2027 CBC JC Vida MCC Glen Iris Green Ball Tournament #2",
+   "date": "2027-05-30",
+   "url": "https://tournaments.tennis.com.au/sport/tournament?id=A21CB756-0323-4D01-B91B-2DB761938C6C",
+   "src": "ta",
+   "km": 6,
+   "where": "Glen Iris Valley",
+   "saw_divisions": true,
+   "tabs_read": [
+    "Overview",
+    "Matches",
+    "Players"
+   ],
+   "regEnd": "2027-05-23",
+   "opens": "2027-03-29",
+   "divisionCount": 2,
+   "ages": [
+    12
+   ],
+   "ball": "green"
+  },
+  {
    "name": "2027 JC Bendigo Bank Future Aces Junior Cup Taylors Lakes #3",
    "date": "2027-06-05",
    "url": "https://tournaments.tennis.com.au/sport/tournament?id=6FBD0A4D-7433-4525-8548-B493EEDB1027",
@@ -3793,6 +3865,54 @@
     16
    ],
    "ball": "?"
+  },
+  {
+   "name": "2027 J125 GBS125 Hume #5",
+   "date": "2027-06-12",
+   "url": "https://tournaments.tennis.com.au/sport/tournament?id=F23E9AFE-AB53-455C-A350-3B25883A0CE2",
+   "src": "ta",
+   "km": 34,
+   "where": "Craigieburn",
+   "saw_divisions": true,
+   "tabs_read": [
+    "Overview",
+    "Matches",
+    "Players"
+   ],
+   "regEnd": "2027-06-03",
+   "opens": "2027-04-12",
+   "divisionCount": 14,
+   "ages": [
+    10,
+    12,
+    14,
+    16
+   ],
+   "ball": "green"
+  },
+  {
+   "name": "2027 CBC JC Vida MCC Glen Iris Yellow Ball Tournament #2",
+   "date": "2027-06-20",
+   "url": "https://tournaments.tennis.com.au/sport/tournament?id=B7ED34D1-EDB4-4D31-8535-6D0115E4E70E",
+   "src": "ta",
+   "km": 6,
+   "where": "Glen Iris Valley",
+   "saw_divisions": true,
+   "tabs_read": [
+    "Overview",
+    "Matches",
+    "Players"
+   ],
+   "regEnd": "2027-06-14",
+   "opens": "2027-04-26",
+   "divisionCount": 8,
+   "ages": [
+    10,
+    12,
+    14,
+    16
+   ],
+   "ball": "yellow"
   },
   {
    "name": "2027 JC Vida Epping Yellow Ball Tournament #1",
@@ -3949,6 +4069,100 @@
    "ball": "?"
   },
   {
+   "name": "2027 O3k J125 GBS125 Hume #6",
+   "date": "2027-06-30",
+   "url": "https://tournaments.tennis.com.au/sport/tournament?id=43615C98-9AC5-443F-8D5B-38E60037ED46",
+   "src": "ta",
+   "km": 34,
+   "where": "Craigieburn",
+   "saw_divisions": true,
+   "tabs_read": [
+    "Overview",
+    "Matches",
+    "Players"
+   ],
+   "regEnd": "2027-06-20",
+   "opens": "2027-04-19",
+   "divisionCount": 16,
+   "ages": [
+    10,
+    12,
+    14,
+    16
+   ],
+   "ball": "green"
+  },
+  {
+   "name": "2026 J125 MCC Glen Iris July Junior Tournament",
+   "date": "2027-07-04",
+   "url": "https://tournaments.tennis.com.au/sport/tournament?id=47C78A67-3750-4E34-AF1B-89A3D3B72002",
+   "src": "ta",
+   "km": 6,
+   "where": "Mt Waverley",
+   "saw_divisions": true,
+   "tabs_read": [
+    "Overview",
+    "Matches",
+    "Players"
+   ],
+   "regEnd": "2027-06-24",
+   "opens": "2027-05-01",
+   "divisionCount": 12,
+   "ages": [
+    12,
+    14,
+    16
+   ],
+   "ball": "?"
+  },
+  {
+   "name": "2027 J125 GBS125 MCC Glen Iris Tournament",
+   "date": "2027-07-04",
+   "url": "https://tournaments.tennis.com.au/sport/tournament?id=668AA4D8-536E-4D0D-B855-61D144A028FE",
+   "src": "ta",
+   "km": 4,
+   "where": "Glen Iris",
+   "saw_divisions": true,
+   "tabs_read": [
+    "Overview",
+    "Matches",
+    "Players"
+   ],
+   "regEnd": "2027-06-24",
+   "opens": "2027-05-04",
+   "divisionCount": 14,
+   "ages": [
+    10,
+    12,
+    14,
+    16
+   ],
+   "ball": "?"
+  },
+  {
+   "name": "2027 JC Fawkner Tennis Club Classic #3",
+   "date": "2027-07-04",
+   "url": "https://tournaments.tennis.com.au/sport/tournament?id=19EF4395-914D-4763-B919-AEFC2AECFB49",
+   "src": "ta",
+   "km": 22,
+   "where": "Fawkner",
+   "saw_divisions": true,
+   "tabs_read": [
+    "Overview",
+    "Matches",
+    "Players"
+   ],
+   "regEnd": "2027-06-25",
+   "opens": "2027-05-17",
+   "divisionCount": 6,
+   "ages": [
+    12,
+    14,
+    16
+   ],
+   "ball": "green"
+  },
+  {
    "name": "2027 GBS125 Caroline Springs July Tournament",
    "date": "2027-07-05",
    "url": "https://tournaments.tennis.com.au/sport/tournament?id=CAF51184-E833-4208-834F-21FDBBA103DB",
@@ -4060,6 +4274,27 @@
    "ages": [],
    "ball": "?",
    "note": "divisions not shown on the event pages — check before entering"
+  },
+  {
+   "name": "2027 CBC JC Vida Bulleen Green Ball Tournament #1",
+   "date": "2027-07-12",
+   "url": "https://tournaments.tennis.com.au/sport/tournament?id=30FBBFDB-F498-464B-A022-57176AB25BDA",
+   "src": "ta",
+   "km": 14,
+   "where": "Bulleen",
+   "saw_divisions": true,
+   "tabs_read": [
+    "Overview",
+    "Matches",
+    "Players"
+   ],
+   "regEnd": "2027-06-02",
+   "opens": "2027-04-19",
+   "divisionCount": 2,
+   "ages": [
+    12
+   ],
+   "ball": "green"
   },
   {
    "name": "2027 JC Bendigo Bank Future Aces Junior Cup Taylors Lakes #4",
