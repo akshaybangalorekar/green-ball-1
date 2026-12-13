@@ -1,0 +1,14 @@
+name: Test harvest rules
+on:
+  push:
+    paths: ["rules.py", "tests/rules_suite.py", ".github/workflows/test-rules.yml", "events.py"]
+  workflow_dispatch:
+jobs:
+  rules:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Every rule, every combination
+        run: python tests/rules_suite.py

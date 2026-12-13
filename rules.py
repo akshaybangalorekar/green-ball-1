@@ -1,0 +1,74 @@
+"""Pure rules for the harvest. Imported by events.py and by the test suite,
+so the tests exercise the real logic rather than a copy of it."""
+import re
+
+MAJOR = [
+    ("Australian Championships",      r"australian (grasscourt )?championship", "J1000", [12, 14]),
+    ("Australian 16U Championships",  r"16/u australian|australian 16",         "J1000", [16]),
+    ("Rafa Nadal Tour Masters",       r"rafa nadal|nadal tour masters",         "Masters", [12, 14]),
+    ("Victorian State Finals",        r"victorian state final",                 "State", [12, 14, 16]),
+    ("Victorian Junior Grasscourt",   r"grasscourt champ",                      "J500",  [12, 14, 16]),
+    ("De Minaur Junior Tour",         r"de minaur",                             "J125",  [12, 14]),
+]
+HANDICAP = re.compile(r"wheelchair|walking tennis|blind|deaf|all abilit|para |para-|special olymp|"
+                      r"intellectual|police|fire games|veteran|masters 35|adaptive", re.I)
+
+def age_on(dob_year, today):
+    """His age today, given the year he was born and today's date."""
+    return today.year - dob_year - ((today.month, today.day) < (6, 9))
+
+def eligible(ages, my_age):
+    """12U means 12 and under. No ages stated means we cannot rule it out."""
+    if not ages:
+        return True, "age not stated"
+    if any(my_age <= a for a in ages):
+        return True, "fits %dU" % max(ages)
+    return False, "only %dU" % max(ages)
+
+def is_major(name):
+    for label, pat, tier, ages in MAJOR:
+        if re.search(pat, name or "", re.I):
+            return {"label": label, "tier": tier, "ages": ages}
+    return None
+
+def is_handicap(name, blob=""):
+    return bool(HANDICAP.search((name or "") + " " + (blob or "")))
+
+def tier_of(name, src="ta"):
+    n = name or ""
+    if re.search(r"\bj?1000\b|national", n, re.I): return "J1000"
+    if re.search(r"\bj?500\b", n, re.I): return "J500"
+    if re.search(r"\bj?250\b", n, re.I): return "J250"
+    if re.search(r"\bj?125\b", n, re.I): return "J125"
+    if re.search(r"\bjds\b", n, re.I): return "JDS"
+    if re.search(r"\bjc\b", n, re.I): return "JC"
+    if re.search(r"\butr\b", n, re.I): return "UTR"
+    return "OPEN"
+
+def ball_of(name, page=""):
+    n = (name or "").lower()
+    if "yellow ball" in n: return "yellow"
+    if "green ball" in n: return "green"
+    p = page or ""
+    g = re.search(r"green ball", p, re.I); y = re.search(r"yellow ball", p, re.I)
+    if g and y: return "?"
+    if g: return "green"
+    if y: return "yellow"
+    return "?"
+
+def region_of(km_from_mel, km_from_mumbai=None, km_from_bangalore=None):
+    if km_from_mumbai is not None and km_from_mumbai <= 60: return "mumbai"
+    if km_from_bangalore is not None and km_from_bangalore <= 60: return "bangalore"
+    if km_from_mel is not None: return "victoria"
+    return "other"
+
+def keep(ev, my_age):
+    """The single decision: does this event belong in the list?"""
+    if is_handicap(ev.get("name"), ev.get("blob")):
+        return False, "handicap category"
+    ok, why = eligible(ev.get("ages") or [], my_age)
+    if not ok:
+        return False, why
+    if ev.get("region") == "other":
+        return False, "outside every region"
+    return True, why
