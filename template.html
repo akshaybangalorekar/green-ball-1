@@ -292,6 +292,10 @@
   .clubpick { display: flex; gap: 10px; align-items: center; padding: 10px 0;
     border-bottom: 1px solid var(--line-soft); font-size: 13.5px; color: var(--ink); }
   .clubpick input { width: 18px; height: 18px; accent-color: var(--brand); }
+  .urow { display: grid; gap: 4px; padding: 9px 0; border-bottom: 1px solid var(--line-soft); }
+  .uname { font-size: 12.5px; color: var(--ink); }
+  .umeta { font-family: var(--mono); font-size: 9.5px; text-transform: uppercase; color: var(--ink-dim); }
+  .uacts { display: flex; gap: 5px; flex-wrap: wrap; }
   .syncrow { display: flex; gap: 6px; align-items: center; margin-top: 8px; }
   .syncrow .pin-input { flex: 1 1 auto; min-width: 0; height: 28px; }
   .ios-detbody .ios-detbody p { font-weight: 400; }
@@ -1752,6 +1756,7 @@ function localSnapshot() {
     homeSet: getHomeSet(),
     clubs: getClubs(),
     pinned: PINNED,
+    categories: (() => { try { return JSON.parse(localStorage.getItem("em-gb1-categories") || "{}"); } catch (e) { return {}; } })(),
     teamName: (() => { try { return localStorage.getItem("em-gb1-team") || null; } catch (e) { return null; } })(),
     ballColour: (() => { try { return localStorage.getItem("em-gb1-ball") || null; } catch (e) { return null; } })(),
     dayCode: (() => { try { return localStorage.getItem("em-gb1-daycode") || null; } catch (e) { return null; } })(),
@@ -2403,6 +2408,7 @@ async function loadLive() {
       window.__eventsStamp = d.generated;
       window.__eventsRun = d.run || null;
       window.__rejected = Array.isArray(d.rejected) ? d.rejected : [];
+      window.__uncertain = Array.isArray(d.uncertain) ? d.uncertain : [];
       renderAll();
     }
   } catch (e) {}
@@ -3872,6 +3878,23 @@ function settingsSheet() {
                 </details>
 
                 <details class="ios-det" style="border-top:1px solid var(--line-soft)">
+                  <summary>Uncertain — ${(window.__uncertain || []).length}</summary>
+                  <div class="ios-detbody">
+                    <p class="caption" style="margin:0 0 8px">No tier we can read, but the name suggests it
+                      matters. Categorise one and every event with the same words — in any order — is
+                      treated the same way from then on.</p>
+                    ${(window.__uncertain || []).map((u, i) => `<div class="urow">
+                      <span class="uname">${esc(u.name)}</span>
+                      <span class="umeta">${fmtShort(u.date)}${u.km != null ? " · " + u.km + " km" : ""}</span>
+                      <span class="uacts">
+                        <button class="ios-btn" data-ucat="${i}" data-tier="J500">J500</button>
+                        <button class="ios-btn" data-ucat="${i}" data-tier="J125">J125</button>
+                        <button class="ios-btn" data-ucat="${i}" data-major="1">Major</button>
+                        <button class="ios-btn" data-ucat="${i}" data-none="1">Not relevant</button>
+                      </span></div>`).join("") || `<p>Nothing uncertain.</p>`}
+                  </div>
+                </details>
+                <details class="ios-det" style="border-top:1px solid var(--line-soft)">
                   <summary>Added or gone — ${moved}</summary>
                   <div class="ios-detbody"><table class="tagtable"><tbody>
                     ${(r.added || []).map((n) => `<tr><td class="yes">added</td><td>${esc(n)}</td></tr>`).join("")}
@@ -3955,6 +3978,24 @@ function bindSheet() {
     } catch (e) { showToast("Upload failed"); }
     ru.disabled = false; ru.textContent = "Upload";
   };
+  const CAT_KEY = "em-gb1-categories";
+  const getCats = () => { try { return JSON.parse(localStorage.getItem(CAT_KEY) || "{}"); } catch (e) { return {}; } };
+  document.querySelectorAll("[data-ucat]").forEach((b) => {
+    b.onclick = () => {
+      const u = (window.__uncertain || [])[Number(b.dataset.ucat)];
+      if (!u) return;
+      const words = String(u.name || "").toLowerCase().replace(/[^a-z0-9 ]+/g, " ")
+        .split(/\s+/).filter((w) => w.length > 2 &&
+          !["the","and","of","tournament","open","event","series","junior","tennis","club","2025","2026","2027","2028"].includes(w));
+      const key = [...new Set(words)].sort().join(" ");
+      const cats = getCats();
+      if (b.dataset.none) cats[key] = { tier: null, major: false, none: true };
+      else cats[key] = { tier: b.dataset.tier || null, major: !!b.dataset.major };
+      try { localStorage.setItem(CAT_KEY, JSON.stringify(cats)); } catch (e) {}
+      schedulePush(); renderAll(); openSettings();
+      showToast(b.dataset.none ? "Marked not relevant" : "Categorised — applies from the next refresh");
+    };
+  });
   const rh = $("#runHarvest");
   if (rh) rh.onclick = async () => {
     const tok = syncToken();

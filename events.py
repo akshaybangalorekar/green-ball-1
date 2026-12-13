@@ -1,12 +1,18 @@
 """Harvest junior tournaments near Carnegie 3163 from UTR and Tennis Australia."""
 import json
-import pathlib, re, math, datetime, zoneinfo, urllib.request, urllib.parse, time
+import pathlib, re, math, datetime, zoneinfo
+import rules, urllib.request, urllib.parse, time
 
 DEFAULT_HOME = (-37.8447, 145.0694)   # Carnegie 3163
 HOME = DEFAULT_HOME
 HOME_CLUBS = []
 UTR_CLUBS = {}
 REJECTED = []   # what never reaches the app, and why
+try:
+    _cats = json.loads(pathlib.Path("state.json").read_text()).get("categories") or {}
+except Exception:
+    _cats = {}
+
 today_iso = datetime.datetime.now(zoneinfo.ZoneInfo("Australia/Melbourne")).date().isoformat()   # chosen in the app; their events always show, whatever the registration state
 
 
@@ -586,6 +592,25 @@ with sync_playwright() as _pw:
     _b.close()
 events = list(kept.values())
 
+# categories learned in the app: tier and major, matched on words in any order
+for _e in events:
+    _c = rules.categorised(_e.get("name"), _cats)
+    if _c:
+        _e["t"] = _c.get("tier") or _e.get("t")
+        if _c.get("major"):
+            _e["major"] = True
+    if rules.is_major(_e.get("name")):
+        _e["major"] = True
+
+# events we cannot classify: shown in the card, and in the list only when near
+uncertain = []
+for _e in list(events):
+    if rules.is_uncertain(_e, _cats):
+        uncertain.append({k: _e.get(k) for k in ("name", "date", "url", "src", "km", "where")})
+        if (_e.get("km") or 999) > 60:
+            events.remove(_e)
+print(f"uncertain: {len(uncertain)}")
+
 # keep what the last run found: a listing page that misses an event must not
 # make it disappear. Each missing event is re-checked on its own page.
 try:
@@ -690,6 +715,7 @@ out = {"generated": datetime.datetime.utcnow().isoformat(timespec="seconds") + "
        "dropped": sum(1 for e in events if e.get("dropped")),
        "run": run_report,
        "rejected": REJECTED[:200],
+       "uncertain": uncertain[:120],
        "clubs": [{"id": k, "name": v} for k, v in club_index.items() if v],
        "utr": sum(1 for e in events if e["src"] == "utr"),
        "ta": sum(1 for e in events if e["src"] == "ta"),

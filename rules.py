@@ -72,3 +72,37 @@ def keep(ev, my_age):
     if ev.get("region") == "other":
         return False, "outside every region"
     return True, why
+
+
+STOP = {"the","and","of","a","an","tournament","tournaments","open","event","events",
+        "series","2026","2027","2028","2025","junior","juniors","tennis","club","inc"}
+NOTABLE = re.compile(r"championship|final|masters|invitational|national|state|grasscourt|"
+                     r"australian|champ\b", re.I)
+
+def tokens(name):
+    return {w for w in re.split(r"[^a-z0-9]+", (name or "").lower()) if w and w not in STOP and len(w) > 2}
+
+def series_key(name):
+    """Same words in any order means the same series — no hard pattern."""
+    return " ".join(sorted(tokens(name)))
+
+def categorised(name, categories):
+    """A category applies if every meaningful word of its series is in this name."""
+    mine = tokens(name)
+    for key, cat in (categories or {}).items():
+        want = set(key.split())
+        if want and want <= mine:
+            return cat
+    return None
+
+def is_uncertain(ev, categories):
+    """No tier we can read, but a name that suggests it matters."""
+    if categorised(ev.get("name"), categories):
+        return False
+    if rules_tier_known(ev.get("name")):
+        return False
+    return bool(NOTABLE.search(ev.get("name") or ""))
+
+def rules_tier_known(name):
+    n = name or ""
+    return bool(re.search(r"\bj?\d{3,4}\b|\bjds\b|\bjc\b", n, re.I))
