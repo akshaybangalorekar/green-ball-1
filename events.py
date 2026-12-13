@@ -585,6 +585,32 @@ with sync_playwright() as _pw:
     _b.close()
 events = list(kept.values())
 
+# anything the user registered stays in the list, even if the listings lose it
+try:
+    _state = json.loads(pathlib.Path("state.json").read_text())
+    _pinned = _state.get("pinned") or {}
+except Exception:
+    _pinned = {}
+_have = {(e.get("name") or "").strip().lower() for e in events}
+for _name, _url in _pinned.items():
+    if not _name or not _url or _name.strip().lower() in _have:
+        continue
+    _page = fetch(_url) or ""
+    if not _page:
+        print("pinned: could not read", _name[:40])
+        continue
+    _m = re.search(r"(\d{1,2}\s+[A-Z][a-z]{2}\s+\d{2,4})", _page)
+    _d = None
+    if _m:
+        for _f in ("%d %b %y", "%d %b %Y"):
+            try:
+                _d = datetime.datetime.strptime(_m.group(1), _f).date().isoformat(); break
+            except Exception:
+                pass
+    events.append({"name": _name[:110], "date": _d or today_iso, "src": "ta", "url": _url,
+                   "note": "registered — not in the current listings", "pinned": True})
+    print("pinned: kept", _name[:44])
+
 # his own club's events are never dropped and never hidden, whatever their state
 have = {(e.get("name") or "").strip().lower() for e in events}
 for ce in club_events:

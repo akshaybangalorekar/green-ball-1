@@ -1751,6 +1751,7 @@ function localSnapshot() {
     homeName: (() => { try { return localStorage.getItem("em-gb1-homename") || null; } catch (e) { return null; } })(),
     homeSet: getHomeSet(),
     clubs: getClubs(),
+    pinned: PINNED,
     teamName: (() => { try { return localStorage.getItem("em-gb1-team") || null; } catch (e) { return null; } })(),
     ballColour: (() => { try { return localStorage.getItem("em-gb1-ball") || null; } catch (e) { return null; } })(),
     dayCode: (() => { try { return localStorage.getItem("em-gb1-daycode") || null; } catch (e) { return null; } })(),
@@ -1777,6 +1778,7 @@ function applySnapshot(s) {
     if (s.homeName) setHomeName(s.homeName);
     if (s.homeSet) setHomeSet(s.homeSet);
     if (Array.isArray(s.clubs)) setClubs(s.clubs);
+    if (s.pinned && typeof s.pinned === "object") { PINNED = s.pinned; savePinned(); }
     localStorage.setItem("em-gb1-updated", s.updated || "");
   } catch (e) {}
 }
@@ -1975,9 +1977,13 @@ const ENROL_KEY = "em-gb1-entered";
 let ENTERED = (() => { try { return JSON.parse(localStorage.getItem(ENROL_KEY) || "{}"); } catch (e) { return {}; } })();
 const isEntered = (n) => !!ENTERED[n];
 const toggleEntered = (n) => {
-  if (ENTERED[n]) delete ENTERED[n]; else ENTERED[n] = todayISO();
+  if (ENTERED[n]) { delete ENTERED[n]; delete PINNED[n]; savePinned(); }
+  else ENTERED[n] = todayISO();
   try { localStorage.setItem(ENROL_KEY, JSON.stringify(ENTERED)); } catch (e) {}
 };
+const PIN_KEY2 = "em-gb1-pinned";
+let PINNED = (() => { try { return JSON.parse(localStorage.getItem(PIN_KEY2) || "{}"); } catch (e) { return {}; } })();
+const savePinned = () => { try { localStorage.setItem(PIN_KEY2, JSON.stringify(PINNED)); } catch (e) {} };
 const TRACK_KEY = "em-gb1-track";
 let TRACKED = localStorage.getItem(TRACK_KEY) || "Atharv Bangalorekar";
 
@@ -2906,7 +2912,7 @@ function viewPathway() {
         <div class="evlinks">
           ${e.u ? `<a href="${e.u}" target="_blank" rel="noopener">Open the event ›</a>` : ""}
         </div>
-        <label class="enrol"><input type="checkbox" data-enrol="${esc(e.n)}" ${isEntered(e.n) ? "checked" : ""}>
+        <label class="enrol"><input type="checkbox" data-enrol="${esc(e.n)}" data-enrolurl="${esc(e.u || "")}" ${isEntered(e.n) ? "checked" : ""}>
           <span>I'm entering this</span></label>
         ${isEntered(e.n) ? `<button class="btn ghost small" data-result="${esc(e.n)}" style="margin-top:8px">Add a result</button>` : ""}
       </div>
@@ -3493,7 +3499,10 @@ function bind() {
     if (d) { d.open = true; d.scrollIntoView({ behavior: "smooth", block: "start" }); }
   };
   document.querySelectorAll("[data-enrol]").forEach((cb) => {
-    cb.onchange = () => { toggleEntered(cb.dataset.enrol); renderAll(); showToast(cb.checked ? "Added to your journey" : "Removed"); };
+    cb.onchange = () => {
+      toggleEntered(cb.dataset.enrol);
+      if (cb.checked && cb.dataset.enrolurl) { PINNED[cb.dataset.enrol] = cb.dataset.enrolurl; savePinned(); }
+      renderAll(); showToast(cb.checked ? "Added to your journey" : "Removed"); };
   });
   document.querySelectorAll("[data-whybtn]").forEach((b) => {
     b.onclick = () => {
