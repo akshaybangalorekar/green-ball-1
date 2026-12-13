@@ -88,6 +88,43 @@ for n in ["2026 JC A","Green Ball #1","JDS R1"]:
     check(not rules.keep({"name":n,"ages":[10],"region":"victoria"},11)[0], "11 excluded from 10U", n)
     check(rules.keep({"name":n,"ages":[12,14],"region":"victoria"},13)[0], "13 sees 14U", n)
 
-print(f"{checks} checks, {len(fails)} failures")
-for f in fails[:25]: print(" FAIL", f)
+
+# ---------- widened matrices: every combination, at scale ----------
+AGESETS2 = [None, [], [8],[9],[10],[11],[12],[13],[14],[15],[16],[17],[18],
+            [10,12],[12,14],[14,16],[16,18],[12,14,16],[12,14,16,18],[10,12,14],[11,12],[13,14],[15,16],[17,18]]
+KINDS = ["2026 JC Hume Tennis","Green Ball Tournament #4","2027 J125 GBS125 Open",
+         "2027 J250 VIDA Altona","2027 J500 Grasscourt","JDS Round 2","UTR Matchplay",
+         "Wheelchair Singles","Rafa Nadal Tour Masters","Club Championships","Australian Championships",
+         "Walking Tennis Day","De Minaur Junior Tour","Victorian State Finals","All Abilities Carnival"]
+REGIONS2 = ["victoria","mumbai","bangalore","other"]
+for n, ages, reg, mine in itertools.product(KINDS, AGESETS2, REGIONS2, range(6, 19)):
+    keep, why = rules.keep({"name": n, "ages": ages, "region": reg}, mine)
+    if rules.is_handicap(n):  check(not keep, "wide: handicap", n)
+    elif reg == "other":      check(not keep, "wide: region", n)
+    elif not ages:            check(keep, "wide: no ages", f"{n} {reg} {mine}")
+    else:                     check(keep == any(mine <= a for a in ages), "wide", f"{n} {ages} {mine}")
+
+# every tier x every ball x every region
+for name, ball, reg in itertools.product(
+        ["JC","JDS","J125","J250","J500","J1000","UTR","OPEN"],
+        ["green","yellow","?"], REGIONS2):
+    ev = {"name": f"2027 {name} Event", "ages": [12], "region": reg, "ball": ball}
+    keep, _ = rules.keep(ev, 11)
+    check(keep == (reg != "other"), "tier x ball x region", f"{name} {ball} {reg}")
+
+# age sweep across every birthday, 2026-2032, on and around 9 June
+for year in range(2026, 2033):
+    for md in [(6,9),(6,8),(6,10),(1,1),(12,31),(3,15),(9,9)]:
+        d = datetime.date(year, md[0], md[1])
+        a = rules.age_on(2015, d)
+        check(6 <= a <= 18, "age sweep", f"{d} -> {a}")
+        ok12 = rules.eligible([12], a)[0]
+        check(ok12 == (a <= 12), "12U boundary", f"age {a} on {d}")
+
+# handicap names x every region x every age
+for h, reg, mine in itertools.product(HAND, REGIONS2, range(6, 19)):
+    check(not rules.keep({"name": h, "ages": [12,14,16], "region": reg}, mine)[0],
+          "handicap x region x age", f"{h} {reg} {mine}")
+
+print(f"TOTAL {checks} checks, {len(fails)} failures")
 sys.exit(1 if fails else 0)
