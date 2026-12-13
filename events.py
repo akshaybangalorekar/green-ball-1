@@ -6,7 +6,8 @@ DEFAULT_HOME = (-37.8447, 145.0694)   # Carnegie 3163
 HOME = DEFAULT_HOME
 HOME_CLUBS = []
 UTR_CLUBS = {}
-REJECTED = []   # what never reaches the app, and why   # chosen in the app; their events always show, whatever the registration state
+REJECTED = []   # what never reaches the app, and why
+today_iso = datetime.datetime.now(zoneinfo.ZoneInfo("Australia/Melbourne")).date().isoformat()   # chosen in the app; their events always show, whatever the registration state
 
 
 def load_home():
@@ -584,6 +585,36 @@ with sync_playwright() as _pw:
         kept.setdefault(dedupe_key(e), e)
     _b.close()
 events = list(kept.values())
+
+# keep what the last run found: a listing page that misses an event must not
+# make it disappear. Each missing event is re-checked on its own page.
+try:
+    _prev_events = json.loads(pathlib.Path("events.json").read_text()).get("events") or []
+except Exception:
+    _prev_events = []
+if _prev_events:
+    _now = {(e.get("name") or "").strip().lower() for e in events}
+    _carried = 0
+    for _old in _prev_events:
+        _nm = (_old.get("name") or "").strip()
+        if not _nm or _nm.lower() in _now:
+            continue
+        _u = _old.get("url") or ""
+        if not _u:
+            continue
+        _p = fetch(_u)
+        if not _p or len(_p) < 500:
+            continue
+        if re.search(r"not found|no longer available|cancelled", _p, re.I):
+            continue
+        if _nm[:28].lower() not in _p.lower():
+            continue                       # the page no longer mentions it
+        _old["carried"] = True             # seen last run, still live upstream
+        events.append(_old)
+        _now.add(_nm.lower())
+        _carried += 1
+    if _carried:
+        print(f"carried over {_carried} events the listing missed")
 
 # anything the user registered stays in the list, even if the listings lose it
 try:
