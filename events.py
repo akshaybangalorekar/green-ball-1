@@ -371,6 +371,8 @@ def ta_events():
                     weeks.append((cur.isoformat(), wk_end.isoformat()))
                     cur = wk_end + datetime.timedelta(days=1)
                 extra = []
+                # measure every window: a window that comes back full is truncated,
+                # and a single day that is full means halving cannot help
                 for ws, we in weeks:
                     wurl = ("https://tournaments.tennis.com.au/find/tournament"
                             f"?DateFilterType=0&StartDate={ws}&EndDate={we}&Distance=500")
@@ -387,7 +389,9 @@ def ta_events():
                 seen = {c["href"] for c in cards}
                 added = [c for c in extra if c["href"] not in seen]
                 if added:
-                    print(f"    week split recovered {len(added)} more")
+                    print(f"    week {ws}..{we}: {len(cards)} cards, recovered {len(added)}")
+                    if len(cards) >= 40:
+                        print(f"    ! week {ws}..{we} hit the cap — still truncated")
                     cards.extend(added)
             for c in cards:
                 gid = re.search(r"id=([0-9A-Fa-f-]{36})", c["href"])
