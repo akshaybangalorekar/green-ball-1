@@ -3568,16 +3568,6 @@ function bind() {
       <div class="infobody">${ladderInfoHTML()}</div>`);
     bindSheet();
   };
-  const hla = $("#helpLinkAdd");
-  if (hla) hla.onclick = () => {
-    const v = (($("#helpLink") || {}).value || "").trim();
-    if (!/^https?:\/\//.test(v)) { showToast("Paste a full link"); return; }
-    let arr = [];
-    try { arr = JSON.parse(localStorage.getItem("em-gb1-links") || "[]"); } catch (e) { arr = []; }
-    if (!arr.includes(v)) arr.push(v);
-    try { localStorage.setItem("em-gb1-links", JSON.stringify(arr)); } catch (e) {}
-    schedulePush(); showToast("Added — it appears at the next refresh");
-  };
   const ib2 = $("#infoBtn");
   if (ib2) ib2.onclick = () => {
     openSheet(`<div class="grab"></div>
@@ -3585,6 +3575,17 @@ function bind() {
       <h3>How to read this card</h3>
       <div class="infobody">${window.__infoBody || ""}</div>`);
     bindSheet();
+    const hla = $("#helpLinkAdd");
+    if (hla) hla.onclick = () => {
+      const v = (($("#helpLink") || {}).value || "").trim();
+    if (!/^https?:\/\//.test(v)) { showToast("Paste a full link"); return; }
+    let arr = [];
+    try { arr = JSON.parse(localStorage.getItem("em-gb1-links") || "[]"); } catch (e) { arr = []; }
+    if (!arr.includes(v)) arr.push(v);
+    try { localStorage.setItem("em-gb1-links", JSON.stringify(arr)); } catch (e) {}
+    schedulePush(); showToast("Added — it appears at the next refresh");
+  };
+
   };
   document.querySelectorAll("[data-type]").forEach((b) => {
     b.onclick = () => {
