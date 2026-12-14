@@ -626,6 +626,9 @@
   .typefilter { max-width: 100%; }
   .evmeta { overflow-wrap: anywhere; }
   .ev:last-of-type { border-bottom: 0; }
+  .ev.closedev { background: rgba(233,196,106,.16); border-left: 3px solid #d9a441;
+    padding-left: 11px; margin-left: -11px; border-radius: 0 10px 10px 0; }
+  .evpri.no.closed { background: rgba(217,164,65,.18); color: #8a6415; }
   .ev.fromclub { background: rgba(13,122,114,.05); border-left: 3px solid #0d7a72;
     padding-left: 11px; margin-left: -11px; border-radius: 0 10px 10px 0; }
   .chipnote { font-family: var(--mono); font-size: 9.5px; letter-spacing: .04em; text-transform: uppercase;
@@ -2887,14 +2890,14 @@ function viewPathway() {
     };
     const pr = isEntered(e.n) ? { label: "Registered", cls: "reg" }
       : e.club ? { label: "Your club", cls: "club" }
-      : e.closed ? { label: "Entries closed", cls: "no" }
+      : e.closed ? { label: "Entries closed", cls: "no closed" }
       : e.dropped ? (whyLabel(e.dropped) || { label: "Not eligible", cls: "no" })
       : e.note ? { label: "Members only", cls: "no" }
       : (PRIORITY[e.p] || { label: e.p, cls: "" });
     const prevChip = chipSeen[e.n];
     const chipChanged = prevChip && prevChip !== pr.label;
     if (prevChip !== pr.label) { chipSeen[e.n] = pr.label; chipDirty = true; }
-    return `<div class="ev${PICKED_DAY && e.d === PICKED_DAY ? " dayhit" : ""}${e.club ? " fromclub" : ""}" data-evname="${esc(e.n)}" data-evdate="${esc(e.d)}">
+    return `<div class="ev${PICKED_DAY && e.d === PICKED_DAY ? " dayhit" : ""}${e.club ? " fromclub" : ""}${e.closed ? " closedev" : ""}" data-evname="${esc(e.n)}" data-evdate="${esc(e.d)}">
     ${chipChanged ? `<div class="chipnote">changed — was “${esc(prevChip)}”, now “${esc(pr.label)}”</div>` : ""}
       <div class="evtop"><span class="evdate">${fmtShort(e.d)}<i class="dow">${fmtDay(e.d)}</i></span><span class="evtier">${esc(e.t)}</span>
         ${srcChip(e)}
