@@ -1,0 +1,18 @@
+name: Probe the cap
+on:
+  push:
+    paths: [".github/workflows/probe-cap.yml"]
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Does one day hit 40?
+        run: |
+          UA="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36"
+          for d in 2026-12-05 2026-12-12 2026-12-19 2027-02-06; do
+            for dist in 25 500; do
+              U="https://tournaments.tennis.com.au/find/tournament?DateFilterType=0&StartDate=$d&EndDate=$d&Distance=$dist"
+              n=$(curl -s -H "User-Agent: $UA" "$U" | grep -o 'href="/sport/tournament?id=' | wc -l)
+              echo "$d dist=$dist cards=$n"
+            done
+          done
