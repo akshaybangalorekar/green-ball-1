@@ -676,7 +676,15 @@ try:
 except Exception:
     _pinned = {}
 _have = {(e.get("name") or "").strip().lower() for e in events}
-for _link in (_state.get("links") or [])[:40]:
+_links = list(_state.get("links") or [])
+try:
+    for _line in pathlib.Path("pinned_links.txt").read_text().splitlines():
+        _line = _line.strip()
+        if _line and not _line.startswith("#") and _line not in _links:
+            _links.append(_line)
+except Exception:
+    pass
+for _link in _links[:60]:
     if not _link or not isinstance(_link, str):
         continue
     _page = fetch(_link) or ""
