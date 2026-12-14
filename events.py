@@ -197,6 +197,25 @@ def utr_events():
             "&showTennisContent=true&showPickleballContent=false&eventState=open_registration"
             f"&utrMin={UTR_MIN}&utrMax={UTR_MAX}&utrType=verified&utrTeamType=singles"
             f"&latitude={HOME[0]}&longitude={HOME[1]}&distance=50")
+    # Victoria is wider than one circle: ask around each major centre.
+    _extra = []
+    for _lat, _lng, _km in rules.CIRCLES:
+        _u = ("https://api.utrsports.net/v2/search/events?top=100&searchOrigin=searchPage"
+              "&showTennisContent=true&showPickleballContent=false&eventState=open_registration"
+              f"&utrMin={UTR_MIN}&utrMax={UTR_MAX}&utrType=verified&utrTeamType=singles"
+              f"&latitude={_lat}&longitude={_lng}&distance={_km}")
+        _d = jget(_u)
+        if _d and _d.get("hits"):
+            _extra.extend(_d["hits"])
+    _seen_ids = set()
+    _merged = []
+    for _h in (data.get("hits") or []) + _extra:
+        _i = ((_h.get("source") or {}).get("id"))
+        if _i in _seen_ids:
+            continue
+        _seen_ids.add(_i)
+        _merged.append(_h)
+    data["hits"] = _merged
     data = jget(base)
     # The radius search does not rank by distance and the UTR band filter drops
     # events with no band at all, so green-ball and Hot Shots events fall out.
@@ -233,7 +252,11 @@ def utr_events():
         if lat is None or lng is None:
             continue
         d = km(HOME, (lat, lng))
-        if d > RADIUS_KM:
+        _ok, _why = rules.victoria_reason(lat, lng, str(loc.get("display") or ""))
+        if not _ok:
+            REJECTED.append({"name": (src.get("name") or "").strip(), "reason": _why})
+            continue
+        if d > 500:
             REJECTED.append({"name": (src.get("name") or "").strip(),
                              "reason": f"{round(d)} km away — outside {RADIUS_KM} km"})
             continue
@@ -321,7 +344,7 @@ def ta_events():
         pg = b.new_page(viewport={"width": 1280, "height": 1600})
         for start_d, end_d in WINDOWS:
             url = ("https://tournaments.tennis.com.au/find/tournament"
-                   f"?DateFilterType=0&StartDate={start_d}&EndDate={end_d}&Distance=25")
+                   f"?DateFilterType=0&StartDate={start_d}&EndDate={end_d}&Distance=500")
             cards = []
             for attempt in range(2):          # retry a month once if it comes back empty
                 try:
@@ -350,7 +373,7 @@ def ta_events():
                 extra = []
                 for ws, we in weeks:
                     wurl = ("https://tournaments.tennis.com.au/find/tournament"
-                            f"?DateFilterType=0&StartDate={ws}&EndDate={we}&Distance=25")
+                            f"?DateFilterType=0&StartDate={ws}&EndDate={we}&Distance=500")
                     try:
                         pg.goto(wurl, wait_until="domcontentloaded", timeout=90000)
                         pg.wait_for_timeout(6000)

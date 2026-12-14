@@ -106,3 +106,45 @@ def is_uncertain(ev, categories):
 def rules_tier_known(name):
     n = name or ""
     return bool(re.search(r"\bj?\d{3,4}\b|\bjds\b|\bjc\b", n, re.I))
+
+
+# Circles that together cover Victoria, instead of one radius around Melbourne.
+CIRCLES = [(-37.81, 144.96, 80),   # Melbourne
+           (-38.15, 144.36, 80),   # Geelong
+           (-37.56, 143.86, 80),   # Ballarat
+           (-36.76, 144.28, 80),   # Bendigo
+           (-36.38, 145.40, 100),  # Shepparton
+           (-38.19, 146.54, 100),  # Traralgon
+           (-36.36, 146.31, 100),  # Wangaratta
+           (-36.72, 142.20, 100),  # Horsham
+           (-38.38, 142.48, 100),  # Warrnambool
+           (-37.05, 147.00, 100)]  # Omeo / east Gippsland
+
+VIC = (-39.20, -33.98, 140.96, 150.05)   # lat min, lat max, lng min, lng max
+
+def in_victoria(lat, lng):
+    """A box around the state. Coarse, but it keeps NSW and SA out."""
+    if lat is None or lng is None:
+        return None                      # unknown, not excluded
+    a, b, c, d = VIC
+    return a <= lat <= b and c <= lng <= d
+
+OTHER_STATE = re.compile(r"\bNSW\b|new south wales|\bSA\b|south australia|\bTAS\b|tasmania|"
+                         r"\bQLD\b|queensland|\bWA\b|western australia|northern territory", re.I)
+
+def victoria_reason(lat, lng, place=""):
+    """Why an event is kept or dropped, for the log.
+
+    The place text is trusted first: border towns like Albury (NSW) and Wodonga
+    (VIC) sit 4 km apart and no bounding box can separate them.
+    """
+    if OTHER_STATE.search(place or ""):
+        return False, "another state — " + place[:40]
+    v = in_victoria(lat, lng)
+    if v is True:
+        return True, "in Victoria"
+    if v is None:
+        return True, "location unknown — kept"
+    if re.search(r"\bVIC\b|victoria", place or "", re.I):
+        return True, "named Victoria"
+    return False, "outside Victoria"
