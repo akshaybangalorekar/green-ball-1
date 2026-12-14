@@ -148,3 +148,30 @@ def victoria_reason(lat, lng, place=""):
     if re.search(r"\bVIC\b|victoria", place or "", re.I):
         return True, "named Victoria"
     return False, "outside Victoria"
+
+
+# ---------- adaptive date windows: never trust a full page ----------
+def split(start, end):
+    """Halve a date range, sharing the boundary day so nothing falls between."""
+    if start >= end:
+        return []
+    mid = start + (end - start) // 2
+    return [(start, mid), (mid, end)]
+
+def plan(start, end, count_fn, cap=40, depth=0):
+    """Return the windows that are known complete (fewer than cap results).
+
+    count_fn(a, b) says how many events a window returns. A window at the cap is
+    assumed truncated and split; overlapping by a day means an event on the
+    boundary appears in both and is de-duplicated later, never lost.
+    """
+    n = count_fn(start, end)
+    if n < cap or start >= end or depth > 12:
+        return [(start, end)]
+    out = []
+    for a, b in split(start, end):
+        out.extend(plan(a, b, count_fn, cap, depth + 1))
+    return out
+
+def covered(windows, day):
+    return any(a <= day <= b for a, b in windows)

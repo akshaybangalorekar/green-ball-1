@@ -12,3 +12,5 @@ jobs:
         with: { python-version: "3.12" }
       - name: Every rule, every combination
         run: python tests/rules_suite.py
+      - name: Adaptive windows — no gaps, no truncation
+        run: python tests/window_suite.py
