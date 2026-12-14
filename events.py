@@ -55,6 +55,19 @@ def jget(url):
         return None
 
 # ---------- UTR (public JSON API) ----------
+
+def fetch_html(url):
+    """Plain page text, for event and draws pages."""
+    try:
+        req = urllib.request.Request(url, headers={
+            "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36",
+            "Accept": "text/html,application/xhtml+xml"})
+        with urllib.request.urlopen(req, timeout=45) as r:
+            return r.read().decode("utf-8", "replace")
+    except Exception as exc:
+        print("page fetch failed:", type(exc).__name__, str(exc)[:60])
+        return ""
+
 def mel_date(utc):
     """UTR gives eventStartUtc; the date a family cares about is the Melbourne one.
     2026-12-11T23:00:00Z is 12 December in Melbourne, not the 11th."""
@@ -655,7 +668,7 @@ if _prev_events:
         _u = _old.get("url") or ""
         if not _u:
             continue
-        _p = fetch(_u)
+        _p = fetch_html(_u)
         if not _p or len(_p) < 500:
             continue
         if re.search(r"not found|no longer available|cancelled", _p, re.I):
@@ -687,7 +700,7 @@ except Exception:
 for _link in _links[:60]:
     if not _link or not isinstance(_link, str):
         continue
-    _page = fetch(_link) or ""
+    _page = fetch_html(_link) or ""
     if len(_page) < 300:
         print("link: could not read", _link[-40:])
         continue
@@ -711,7 +724,7 @@ for _link in _links[:60]:
 for _name, _url in _pinned.items():
     if not _name or not _url or _name.strip().lower() in _have:
         continue
-    _page = fetch(_url) or ""
+    _page = fetch_html(_url) or ""
     if not _page:
         print("pinned: could not read", _name[:40])
         continue
