@@ -2776,7 +2776,15 @@ function viewPathway() {
   const typeCounts = {};
   up.forEach((e) => { typeCounts[e.t] = (typeCounts[e.t] || 0) + 1; });
   const evKey = `<button class="infobtn" id="infoBtn" aria-label="How to read this card">i</button>`;
-  window.__infoBody = `<p class="evkey">Tennis Australia and UTR events, merged and sorted by date — the tag tells you how each one fits.</p>
+  window.__infoBody = `<p class="evkey"><b>Add an event by link.</b> If a tournament is missing from
+      this list, paste its Tennis Australia or UTR link here. It is fetched directly on every run, so it
+      stays whether or not the listings show it.</p>
+      <div class="syncrow" style="margin:0 0 12px">
+        <input class="pin-input" id="helpLink" placeholder="https://tournaments.tennis.com.au/…"
+          style="flex:1 1 auto;min-width:0">
+        <button class="ios-btn" id="helpLinkAdd">Add</button>
+      </div>
+      <p class="evkey">Tennis Australia and UTR events, merged and sorted by date — the tag tells you how each one fits.</p>
       <div class="filters">
         <label class="enrol"><input type="checkbox" data-hide="closed" ${HIDE.closed ? "checked" : ""}>
           <span>Hide entries closed</span></label>
@@ -3559,6 +3567,16 @@ function bind() {
       <h3>The Ladder</h3>
       <div class="infobody">${ladderInfoHTML()}</div>`);
     bindSheet();
+  };
+  const hla = $("#helpLinkAdd");
+  if (hla) hla.onclick = () => {
+    const v = (($("#helpLink") || {}).value || "").trim();
+    if (!/^https?:\/\//.test(v)) { showToast("Paste a full link"); return; }
+    let arr = [];
+    try { arr = JSON.parse(localStorage.getItem("em-gb1-links") || "[]"); } catch (e) { arr = []; }
+    if (!arr.includes(v)) arr.push(v);
+    try { localStorage.setItem("em-gb1-links", JSON.stringify(arr)); } catch (e) {}
+    schedulePush(); showToast("Added — it appears at the next refresh");
   };
   const ib2 = $("#infoBtn");
   if (ib2) ib2.onclick = () => {
