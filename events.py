@@ -197,6 +197,7 @@ def utr_events():
             "&showTennisContent=true&showPickleballContent=false&eventState=open_registration"
             f"&utrMin={UTR_MIN}&utrMax={UTR_MAX}&utrType=verified&utrTeamType=singles"
             f"&latitude={HOME[0]}&longitude={HOME[1]}&distance=50")
+    data = jget(base)
     # Victoria is wider than one circle: ask around each major centre.
     _extra = []
     for _lat, _lng, _km in rules.CIRCLES:
