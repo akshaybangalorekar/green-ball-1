@@ -671,6 +671,30 @@ try:
 except Exception:
     _pinned = {}
 _have = {(e.get("name") or "").strip().lower() for e in events}
+for _link in (_state.get("links") or [])[:40]:
+    if not _link or not isinstance(_link, str):
+        continue
+    _page = fetch(_link) or ""
+    if len(_page) < 300:
+        print("link: could not read", _link[-40:])
+        continue
+    _t = re.search(r"<title[^>]*>([^<]{5,120})</title>", _page, re.I)
+    _title = re.sub(r"\s+", " ", _t.group(1)).strip() if _t else ""
+    _title = re.sub(r"\s*[|—-]\s*Tennis.*$", "", _title, flags=re.I)
+    if not _title or _title.lower() in _have:
+        continue
+    _m = re.search(r"(\d{1,2}\s+[A-Z][a-z]{2}\s+\d{2,4})", _page)
+    _d = None
+    if _m:
+        for _f in ("%d %b %y", "%d %b %Y"):
+            try:
+                _d = datetime.datetime.strptime(_m.group(1), _f).date().isoformat(); break
+            except Exception:
+                pass
+    events.append({"name": _title[:110], "date": _d or today_iso, "src": "ta", "url": _link,
+                   "note": "added by you — not in the listings", "pinned": True})
+    _have.add(_title.lower())
+    print("link: kept", _title[:50])
 for _name, _url in _pinned.items():
     if not _name or not _url or _name.strip().lower() in _have:
         continue

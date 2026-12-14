@@ -1756,6 +1756,7 @@ function localSnapshot() {
     homeSet: getHomeSet(),
     clubs: getClubs(),
     pinned: PINNED,
+    links: (() => { try { return JSON.parse(localStorage.getItem("em-gb1-links") || "[]"); } catch (e) { return []; } })(),
     categories: (() => { try { return JSON.parse(localStorage.getItem("em-gb1-categories") || "{}"); } catch (e) { return {}; } })(),
     teamName: (() => { try { return localStorage.getItem("em-gb1-team") || null; } catch (e) { return null; } })(),
     ballColour: (() => { try { return localStorage.getItem("em-gb1-ball") || null; } catch (e) { return null; } })(),
@@ -3768,6 +3769,16 @@ function settingsSheet() {
           <span class="ios-value">${PASSED.length}</span>
           <button class="ios-btn" id="undoPassSettings">Undo</button>
           <button class="ios-btn" id="resetPass">Reset</button></div>
+        <div class="ios-row col"><b>Add an event by link</b>
+          <small>Paste a Tennis Australia or UTR event link. It is fetched directly on every run, so it
+            stays in the list even when the listings drop it.</small>
+          <div class="syncrow">
+            <input class="pin-input" id="linkInput" placeholder="https://tournaments.tennis.com.au/…"
+              style="flex:1 1 auto;min-width:0">
+            <button class="ios-btn" id="linkAdd">Add</button>
+          </div>
+          <span class="dimtext" id="linkCount" style="margin-top:6px;display:block">${(JSON.parse(localStorage.getItem("em-gb1-links") || "[]")).length} link(s) added</span>
+        </div>
         <div class="ios-row col"><b>Roster</b>
           <small>Upload the manager's roster — .xlsx or .pdf. It is stored in the repository and
             read at the next data refresh. Three players a round, one sitting out.</small>
@@ -3953,6 +3964,17 @@ function bindVisitorBadge() {
 
 function bindSheet() {
   bindVisitorBadge();
+  const la = $("#linkAdd");
+  if (la) la.onclick = () => {
+    const v = (($("#linkInput") || {}).value || "").trim();
+    if (!/^https?:\/\//.test(v)) { showToast("Paste a full link"); return; }
+    let arr = [];
+    try { arr = JSON.parse(localStorage.getItem("em-gb1-links") || "[]"); } catch (e) { arr = []; }
+    if (!arr.includes(v)) arr.push(v);
+    try { localStorage.setItem("em-gb1-links", JSON.stringify(arr)); } catch (e) {}
+    schedulePush(); openSettings();
+    showToast("Added — it appears at the next refresh");
+  };
   const ru = $("#rosterUp");
   if (ru) ru.onclick = async () => {
     const f = ($("#rosterFile") || {}).files && $("#rosterFile").files[0];
