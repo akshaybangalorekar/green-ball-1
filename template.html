@@ -2784,6 +2784,7 @@ function viewPathway() {
           style="flex:1 1 auto;min-width:0">
         <button class="ios-btn" id="helpLinkAdd">Add</button>
       </div>
+      <p class="evkey" id="helpLinkMsg" style="margin:-6px 0 12px"></p>
       <p class="evkey">Tennis Australia and UTR events, merged and sorted by date — the tag tells you how each one fits.</p>
       <div class="filters">
         <label class="enrol"><input type="checkbox" data-hide="closed" ${HIDE.closed ? "checked" : ""}>
@@ -4396,6 +4397,23 @@ pullPublic();
 if (syncToken()) checkSync();
 setInterval(() => { if (!document.hidden) { pullPublic(); checkReminders(); } }, 60000);
 checkReminders();
+document.addEventListener("click", (ev) => {
+  const b = ev.target && ev.target.closest ? ev.target.closest("#helpLinkAdd") : null;
+  if (!b) return;
+  const inp = document.getElementById("helpLink");
+  const msg = document.getElementById("helpLinkMsg");
+  const v = ((inp && inp.value) || "").trim();
+  const say = (t) => { if (msg) msg.textContent = t; showToast(t); };
+  if (!/^https?:\/\//.test(v)) { say("Paste a full link, starting with https://"); return; }
+  let arr = [];
+  try { arr = JSON.parse(localStorage.getItem("em-gb1-links") || "[]"); } catch (e) { arr = []; }
+  if (arr.includes(v)) { say("That link is already added"); return; }
+  arr.push(v);
+  try { localStorage.setItem("em-gb1-links", JSON.stringify(arr)); } catch (e) {}
+  schedulePush();
+  say("Link added — it appears after the next harvest run");
+}, true);
+
 document.addEventListener("visibilitychange", () => { if (!document.hidden) pullPublic(); });
 window.addEventListener("focus", () => pullPublic());
 if (location.hash) {
