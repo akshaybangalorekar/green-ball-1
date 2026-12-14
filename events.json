@@ -1,29 +1,24 @@
 {
- "generated": "2026-12-13T23:57:39Z",
- "count": 153,
- "dropped": 21,
+ "generated": "2026-12-14T21:50:54Z",
+ "count": 155,
+ "dropped": 20,
  "run": {
   "added": [
-   "2026 J125 MCC Glen Iris July Junior Tournament",
-   "2027 CBC JC Vida Bulleen Green Ball Tournament #1",
-   "2027 CBC JC Vida MCC Glen Iris Green Ball Tournament #2",
-   "2027 CBC JC Vida MCC Glen Iris Yellow Ball Tournament #2",
-   "2027 J125 GBS125 Hume #5",
-   "2027 J125 GBS125 MCC Glen Iris Tournament",
-   "2027 J125 PRTC April Tournament",
-   "2027 JC Fawkner Tennis Club Classic #2",
-   "2027 JC Fawkner Tennis Club Classic #3",
-   "2027 O3k J125 GBS125 Hume #6"
+   "2026 JC Vida Altona Yellow Ball Tournament #4",
+   "2026 OC JC Bulleen Tennis Club Summer Tournament",
+   "2026 OC JC Bulleen Tennis Club Summer Tournament | All Tournaments – Tennis Australia",
+   "2027 O3k J125 Hume Head Discovery #3",
+   "All Tournaments – Tennis Australia - 2026 OC JC Bulleen Tennis Club Summer Tournament - Draws"
   ],
-  "gone": [],
+  "gone": [
+   "2026 JC Fawkner TC UTR Event 4",
+   "2027 O3k J125 Hume #3",
+   "Hot Shots Match Play Series 2026 (Sunday 13th December)"
+  ],
   "tagged": [
    {
     "name": "2026 CBC Vida Altona Green Ball Tournament #4",
     "reason": "only 11U divisions — nothing he can enter"
-   },
-   {
-    "name": "2026 JC Fawkner TC UTR Event 4",
-    "reason": "only 15U divisions — nothing he can enter"
    },
    {
     "name": "Elite Master Prize Money $3000",
@@ -105,659 +100,671 @@
  },
  "rejected": [
   {
-   "name": "Sunday Night Singles and/or Doubles UTR Match Play. 13/12 6:30pm",
-   "reason": "16577 km away — outside 60 km"
-  },
-  {
-   "name": "Beyond the Baseline Verified Matchplay (2 matches in 2 hours)",
-   "reason": "16249 km away — outside 60 km"
-  },
-  {
-   "name": "KTP Sports PANANIA MONDAY NIGHT 6:30PM  *Verified Event*",
-   "reason": "690 km away — outside 60 km"
-  },
-  {
-   "name": "#11 CASELY INTERNATIONAL CHAMPIONSHIPS 2026 Miami/Hollywood DRAWS BASED ON UTR December 14-15",
-   "reason": "15586 km away — outside 60 km"
-  },
-  {
-   "name": "Matt Melosch Paid Hit",
-   "reason": "12781 km away — outside 60 km"
-  },
-  {
-   "name": "Inspiration Academy Weekly High Performance Camps and Matchplay",
-   "reason": "15454 km away — outside 60 km"
+   "name": "Charlotte Holiday Flex Matches: Dec 14th-Jan 20th, 12 Days of Giveaways",
+   "reason": "outside Victoria"
   },
   {
    "name": "Queens & Long Island Holiday Flex Matches: Dec 14-Jan 20",
-   "reason": "16680 km away — outside 60 km"
-  },
-  {
-   "name": "Charlotte Holiday Flex Matches: Dec 14th-Jan 20th, 12 Days of Giveaways",
-   "reason": "15946 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "Lance Vodicka Paid Hit",
-   "reason": "15678 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "Portland Holiday Flex Matches: Dec 9th-Jan 20th, 12 Days of Giveaways",
-   "reason": "13053 km away — outside 60 km"
-  },
-  {
-   "name": "CA Central Valley Holiday Flex Matches: Dec 14-Jan 20, 12 Days of giveaways",
-   "reason": "12751 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "Matchplay at TTC Hosted by Kareem",
-   "reason": "12775 km away — outside 60 km"
-  },
-  {
-   "name": "Monday Night League Season 2 9-11pm week 3",
-   "reason": "16577 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "Live-ball Clinic (90 mins) @Woburn 9pm (Age 14+ Advanced/Intermediate)",
-   "reason": "16920 km away — outside 60 km"
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "ITF单打测试赛",
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "MASTER POR CATEGORÍAS 2026 (ABIERTA, 2DA,3RA,4TA,5TA Y 6TA)",
+   "reason": "outside Victoria"
   },
   {
    "name": "Circuito Witt All Levels + Prize Money $8,000",
-   "reason": "14485 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "Lance Vodicka Paid Hit",
-   "reason": "15678 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
-   "name": "Fall Singles Match Play #15",
-   "reason": "16990 km away — outside 60 km"
+   "name": "ShangHai UTR  Event",
+   "reason": "outside Victoria"
   },
   {
    "name": "Matchplay at TTC Hosted by Kareem",
-   "reason": "12775 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "UTR Sports College Camp at UT - San Antonio",
-   "reason": "14170 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "#12 CASELY INTERNATIONAL CHAMPIONSHIPS 2026 Miami/Hollywood DRAWS BASED ON UTR December 16-17",
-   "reason": "15586 km away — outside 60 km"
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "Untitled Event",
+   "reason": "outside Victoria"
   },
   {
    "name": "Columbus Holiday Flex Matches: Dec 16th-Jan 27th, 12 Days of Giveaways",
-   "reason": "15902 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "Wake County: Singles Flex Leagues Dec 16th-Jan 19th",
-   "reason": "16155 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "Sarasota & Bradenton Holiday Flex Matches: Dec 16-Jan 20, 12 Days Giveaways",
-   "reason": "15457 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "Lance Vodicka Paid Hit",
-   "reason": "15678 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "Orange Ball Tennis Santa Claus Clinic/Gift/Hot Chocolate/Picture",
-   "reason": "13991 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "Foreside FIT Evening Verified Match Play",
-   "reason": "16999 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "Red Ball Santa Claus Tennis Clinic/Gift/Hot Chocolate/Picture",
-   "reason": "13991 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "Wednesday Night Midtown Singles League (December 16, 2026)",
-   "reason": "16729 km away — outside 60 km"
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "Hurricane Advanced Tennis Tournament",
+   "reason": "outside Victoria"
   },
   {
    "name": "Matchplay at TTC Hosted by Kareem",
-   "reason": "12775 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "2ª VERSIÓN CH'UKUTA OPEN",
-   "reason": "13045 km away — outside 60 km"
-  },
-  {
-   "name": "TORNEO PROFESIONAL DE TENIS VARONIL Aniversario 49 Club Tepepan “ABIERTO TE",
-   "reason": "13554 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "TRADICIONAL TORNEO DEL PAVO 2026/AMTP Bolsa $100,000.00 (24 estrellas)",
-   "reason": "13434 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "HotelPlanner UTR Shootout Finals $300,000 - Delray Beach",
-   "reason": "15625 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "Torneo del Pavo UTR",
-   "reason": "13908 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "UTR School Holidays Yellow Performance Camp - Chandler",
-   "reason": "1380 km away — outside 60 km"
-  },
-  {
-   "name": "Challenger Series IV",
-   "reason": "6341 km away — outside 60 km"
-  },
-  {
-   "name": "demo event",
-   "reason": "9216 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "Thursday Night Midtown Singles League (December 17, 2026)",
-   "reason": "16729 km away — outside 60 km"
-  },
-  {
-   "name": "Matchplay at TTC Hosted by Kareem",
-   "reason": "12775 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "Thursday Late Night Singles",
-   "reason": "16990 km away — outside 60 km"
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "Matchplay at TTC Hosted by Kareem",
+   "reason": "outside Victoria"
   },
   {
    "name": "Indoor Live-ball Clinic @Woburn 9pm (Age 14+ All Levels)",
-   "reason": "16920 km away — outside 60 km"
-  },
-  {
-   "name": "U14 B&G by Rackets Academy",
-   "reason": "11677 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "14-16 girls  tournament .",
-   "reason": "12360 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "JWTS Cross Court Junior Open 5",
-   "reason": "11673 km away — outside 60 km"
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "U14 B&G by Rackets Academy",
+   "reason": "outside Victoria"
   },
   {
    "name": "Heffron Park - Friday Matchplay",
-   "reason": "708 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "Barclay Academy Friday Match Play (UTR5+and UTR 3+) Dec 18, 2026",
-   "reason": "713 km away — outside 60 km"
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "Checkbom Series Stop One",
+   "reason": "outside Victoria"
   },
   {
    "name": "KTP Sports Friday night PRIZE MONEY UTR",
-   "reason": "690 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "Evening Blue Gum TE Cup | Term 4 -Series 6 | 18 December | Max 20 Players",
-   "reason": "2728 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "TD Tennis UTR积分赛 超新星站",
-   "reason": "8847 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "ETAPA ITATIBA - CT BRUNO FIGLIA",
-   "reason": "13131 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "Tour College XP - Paysandú (USD 2000 + USD 3000 Voucher Prize Money)",
-   "reason": "11848 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "CASELY FRIDAY MORNING ONE DAY UTR VERIFIED MATCHPLAY 8AM-4PM FOR UTR 1 to 12 - MAXIMUM FIRST 144 PLAYERS THAT REGISTER - DEC 18",
-   "reason": "15586 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "II TORNEO VARONIL ABIERTO CLUB DEPORTIVO EL SABINAL TLAXCALA/AMTP 2026 Bols",
-   "reason": "13638 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "UT - San Antonio Open Verified UTR Tournament",
-   "reason": "14170 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "Pro Open Argentina - Etapa #81",
-   "reason": "11604 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "Women’s Open Doubles Tournament",
-   "reason": "12159 km away — outside 60 km"
-  },
-  {
-   "name": "Hampton Roads Christmas Classic",
-   "reason": "16389 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "UTR Sports College Circuit at Sportime Port Washington",
-   "reason": "16695 km away — outside 60 km"
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "Hampton Roads Christmas Classic",
+   "reason": "outside Victoria"
   },
   {
    "name": "COPA DEL PAVO CARIBEÑO Edicion Especial UTR Event",
-   "reason": "14733 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "Laredo Christmas Classic 2026",
-   "reason": "13985 km away — outside 60 km"
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "CHRISTMAS CUP Level-Based Tournament",
+   "reason": "outside Victoria"
   },
   {
    "name": "Junior monthly tournament December 2026",
-   "reason": "11309 km away — outside 60 km"
-  },
-  {
-   "name": "Eastside Tennis Centre Saturday 19th December 8-11am match play",
-   "reason": "709 km away — outside 60 km"
-  },
-  {
-   "name": "Battle at the LAKE $1000+ Purse (Singles) w Line Calling System DEC 18-21",
-   "reason": "15930 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "Riverview verified Match Play Saturday 19th December",
-   "reason": "711 km away — outside 60 km"
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "Battle at the LAKE $1000+ Purse (Singles) w Line Calling System DEC 18-21",
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "Eastside Tennis Centre Saturday 19th December 8-11am match play",
+   "reason": "outside Victoria"
   },
   {
    "name": "CASELY FRIDAY AFTERNOON UTR VERIFIED MATCHPLAY 4:30PM-7:30PM FOR UTR 1 to 12 - MAXIMUM FIRST 48 PLAYERS THAT REGISTER - DEC 18",
-   "reason": "15586 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "[Mendon] Junior Match Play | Fri 4:30pm | unrated-3.5",
-   "reason": "16405 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "[Mendon] Verified Match Play - Adult - Fri 4:30",
-   "reason": "16405 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "Mouratoglou Tennis Center -Tiburon Verified Matchplay (2 matches in 2 hours) - $60 per Player Paid via Credit Card Authorization",
-   "reason": "15468 km away — outside 60 km"
-  },
-  {
-   "name": "DLTA Summer Tournament  - Pooraka",
-   "reason": "670 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "North River Shores UTR Matchplay Yellow Ball 18U (2 Matches in 2 Hours)",
-   "reason": "15649 km away — outside 60 km"
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "DLTA Summer Tournament  - Pooraka",
+   "reason": "outside Victoria"
   },
   {
    "name": "HCPT Doubles Tournament - 12/18 (4pm-7pm)",
-   "reason": "14926 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "OSRC Verified Matchplay 12/18",
-   "reason": "16811 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "PACC Junior Friday Night Match Play",
-   "reason": "16416 km away — outside 60 km"
-  },
-  {
-   "name": "Barclay Academy UTR Junior Match Play UTR 1-5 on hard & clay courts - Saturday Dec 19, 2026 (Senko Cup Series)",
-   "reason": "713 km away — outside 60 km"
-  },
-  {
-   "name": "Green Ball Match Play - Lane Cove",
-   "reason": "712 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "UTR DOUBLES Verified Matchplay (2 matches in 2 hours)",
-   "reason": "17110 km away — outside 60 km"
-  },
-  {
-   "name": "MMTA Fall Series (Doubles Event) at PRC",
-   "reason": "14917 km away — outside 60 km"
-  },
-  {
-   "name": "Matchplay and Pizza Night!",
-   "reason": "15584 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "KRC Christmas UTR Tournament 2026",
-   "reason": "15699 km away — outside 60 km"
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "Barclay Academy UTR Junior Match Play UTR 1-5 on hard & clay courts - Saturday Dec 19, 2026 (Senko Cup Series)",
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "MMTA Fall Series (Doubles Event) at PRC",
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "Matchplay and Pizza Night!",
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "Green Ball Match Play - Lane Cove",
+   "reason": "outside Victoria"
   },
   {
    "name": "[Mendon] Junior Match Play - Fri 6-8pm",
-   "reason": "16405 km away — outside 60 km"
-  },
-  {
-   "name": "Torneo del Pavo Verificado Altozano",
-   "reason": "14489 km away — outside 60 km"
-  },
-  {
-   "name": "Chapel Hill Tennis Club Verified Matchplay (2 matches in 2 hours)",
-   "reason": "16120 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "WTEF (EAST CAMPUS LOCATION) -  Verified Matchplay (2 matches in 2 hours)",
-   "reason": "16385 km away — outside 60 km"
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "Chapel Hill Tennis Club Verified Matchplay (2 matches in 2 hours)",
+   "reason": "outside Victoria"
   },
   {
    "name": "Friday | UTR Verified (1–7) Junior Singles | Medals |",
-   "reason": "14504 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "Double $$$ Festivus For The Rest of Us Singles Tournament!",
-   "reason": "13609 km away — outside 60 km"
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "Strand Tennis 12/18 Friday Night UTR Junior Singles",
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "(1-6 UTR) Top Court - Junior Verified MatchPlay @Memorial HS",
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "Torneo del Pavo Verificado Altozano",
+   "reason": "outside Victoria"
   },
   {
    "name": "FLORHAM PARK & CHATHAM:UTR Singles Match Play-All Ages/Levels -FRI, DEC 18",
-   "reason": "16635 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "AL Sports UTR Tournament (3盘2胜6局）",
-   "reason": "8725 km away — outside 60 km"
-  },
-  {
-   "name": "December Open Championship. 1 match Friday/2 on Saturday.",
-   "reason": "13613 km away — outside 60 km"
-  },
-  {
-   "name": "Wilson Night at Canyon Creek Country Club",
-   "reason": "14493 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "UTR Night at Sportime Kings Park",
-   "reason": "16732 km away — outside 60 km"
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "Wilson Night at Canyon Creek Country Club",
+   "reason": "outside Victoria"
   },
   {
    "name": "第23屆 breakpoint open x UTR 認證分",
-   "reason": "7417 km away — outside 60 km"
-  },
-  {
-   "name": "SPORTIME Capital Region UTR Matchplay",
-   "reason": "16696 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "TeamBeast🎄ChristmasPrizeMoneyDoublesRoundRobinFestival#3”Singles included”",
-   "reason": "14530 km away — outside 60 km"
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "国网杯UTR认证赛第35站（12.19-20）",
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "Friday 6-7 pm Serve Clinic (biomechanics-based)",
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "SPORTIME Capital Region UTR Matchplay",
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "December Open Championship. Dec 18-19. 1 match Friday/2 on Saturday.",
+   "reason": "outside Victoria"
   },
   {
    "name": "Foreside FIT Evening Verified Match Play",
-   "reason": "16999 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "GRR - December UTR Tournament Prize Money - Boys and Girls",
-   "reason": "14650 km away — outside 60 km"
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "🎾 MTT - Friday Night Lights | Junior Matchplay🎾",
+   "reason": "outside Victoria"
   },
   {
    "name": "Midlothian Hot Shots UTR Tournament November 7, 2026",
-   "reason": "14448 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "Hot Shots Match Play Series 2026 (March)",
-   "reason": "1761 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "Midlothian Hot Shots UTR Tournament December 20, 2025",
-   "reason": "14448 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "KWTA Hot Shots Term 4 Green & Yellow Comp (Read Info)",
-   "reason": "716 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "KWTA Hot Shots Term 3 Green & Yellow Comp (Read Info)",
-   "reason": "716 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "KWTA Hot Shots Term 2 Green & Yellow Comp (Read Info)",
-   "reason": "716 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "Midlothian Hot Shots UTR 2.5 and Under Tournament March 1, 2025",
-   "reason": "14448 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "Midlothian Hot Shots UTR 2.5 and Under Tournament January 2025",
-   "reason": "14448 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "Midlothian Hot Shots UTR 2.5 and Under Tournament",
-   "reason": "14448 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "Midlothian Hot Shots UR to 2.5 Tournament April 27, 2024",
-   "reason": "14448 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "Midlothian Hot Shots UR to 2.5 Tournament July 22, 2023",
-   "reason": "14448 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "Yellow Ball Hot Shots Challenge",
-   "reason": "714 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "Midlothian Hot Shots UR to 2.5 Tournament May 13, 2023",
-   "reason": "14448 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "\"Hot Shots\" Fast Four (3 matches in 3 hours), Pools start between 3-4 pm",
-   "reason": "13613 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "Hot Shots Tournament Circuit - Club Super Challenge",
-   "reason": "3151 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "Midlothian Hot Shots UR to 3.0 Tournament October 15, 2022",
-   "reason": "14448 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "Hot Shots Matchplay Series (Orange & Green Stage)",
-   "reason": "649 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "Hot Shots Match Play (Orange & Green Stage)",
-   "reason": "649 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "Midlothian Hot Shots UR to 2.0 Tournament FRIDAY, April 15, 2022",
-   "reason": "14448 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "Hot Shots Matchplay (Red/Orange/Green ball)",
-   "reason": "758 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "Saturday Morning U/13 Hot Shots Competition (Coloured Ball)",
-   "reason": "692 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "Grammar Tennis Hot Shots Tournament - US Open",
-   "reason": "1452 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "Midlothian Hot Shots UR to 2.0 Tournament November 2021",
-   "reason": "14448 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "Grammar Tennis Hot Shots Tournament - Wimbledon",
-   "reason": "1452 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "Grammar Tennis Hot Shots Tournament - French Open",
-   "reason": "1452 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "Grammar Tennis Hot Shots Tournament - Australian Open",
-   "reason": "1452 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "'Highlands Tennis' Masters for children 6 to 14 years old | 'ANZ Hot Shots Match Play/ JDS' type event",
-   "reason": "604 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "Hot Shots Match-Play",
-   "reason": "16710 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "December School Holidays HVTC and MVTC Yellow and Green ball Clinic.",
-   "reason": "658 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "Riviera Junior Series – Red, Orange & Green Ball Divisions | Riviera Tennis",
-   "reason": "15563 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "Junior Circuits by Asics - Centercourt - NJ FALL DISTRICT SLAM: UTR 1.00-4.99, Green & Orange ball *Prizes for Division Winners* (December 19-20, 2026)",
-   "reason": "16635 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "White Plains - Orange & Green Ball Match Play",
-   "reason": "16692 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "New Rochelle - Green Ball Match Play",
-   "reason": "16688 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "LONGFELLOW GREEN BALL UTR TOURNAMENT at Wellesley",
-   "reason": "16911 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "Green Ball Tournament",
-   "reason": "16406 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "Green Ball Match Play",
-   "reason": "16406 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "Green Ball Tournament",
-   "reason": "16406 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "HRT Legend Orange and Green ball Tournament - Junior Circuit Boys/Girls",
-   "reason": "12655 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "1st January School Holidays Happy Valley Yellow and Green ball Clinic.",
-   "reason": "658 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "Green Ball Holidays UTR CAMP (Drills & Match Play)",
-   "reason": "2741 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "(Green Ball Tournament) Checkmate Championships",
-   "reason": "15607 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "Junior Circuits - Salt Lake Spring Qualifier UTR 1-4.99 + Green Ball (1/16)",
-   "reason": "13591 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "Midtown Willowbrook Green Ball Extravaganza",
-   "reason": "15540 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "Junior Circuits - New Orleans Spring Qualifier UTR 1-4.99 + Green Ball",
-   "reason": "14932 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "January School Holidays Littlehampton Yellow and Green ball Clinic.",
-   "reason": "638 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "Green Ball Holidays UTR CAMP (Drills & Match Play)",
-   "reason": "2741 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "Juniors Green Ball Coed Singles UTR Tournament - January 2027",
-   "reason": "14254 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "UNLTD 12U GREEN BALL VERIFIED MATCH PLAY",
-   "reason": "16538 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "AITA Winter Match Play Series [GREEN BALL]",
-   "reason": "16700 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "2nd January School Holidays HVTC and MVTC Yellow and Green ball Clinic.",
-   "reason": "658 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "Green Ball Holidays UTR CAMP (Drills & Match Play)",
-   "reason": "2741 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "HRT Legend Orange and Green ball Tournament - Junior Circuit Boys/Girls",
-   "reason": "12655 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "Green Ball Holidays UTR CAMP (Drills & Match Play)",
-   "reason": "2741 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "Junior Circuits - Portland Spring Qualifier UTR 1-2.99+Green Ball 1/30-1/31",
-   "reason": "13048 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "Junior Circuits - Salt Lake Spring Qualifier UTR 1-4.99 + Green Ball",
-   "reason": "13591 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "Green Ball Tournament",
-   "reason": "16382 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "HRT Legend Orange and Green ball Tournament - Junior Circuit Boys/Girls",
-   "reason": "12655 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "Junior Circuits - Salt Lake Spring Qualifier UTR 1-4.99 +  Green Ball(2/13)",
-   "reason": "13591 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "Green Ball Tournament",
-   "reason": "16406 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "Laguna Creek Sports Club Green/Orange Ball February Tournament",
-   "reason": "12765 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "AITA Winter Match Play Series [GREEN BALL]",
-   "reason": "16700 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "Junior Circuits - New Orleans Spring Qualifier UTR 1-4.99 + Green Ball",
-   "reason": "14932 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "HRT Legend Orange and Green ball Tournament - Junior Circuit Boys/Girls",
-   "reason": "12655 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "Junior Circuits - Salt Lake Spring Qualifier UTR 1-4.99 + Green Ball (2/27)",
-   "reason": "13591 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "Junior Circuits - Spring Qualifier Orange/Green Ball (2/27)",
-   "reason": "13224 km away — outside 60 km"
+   "reason": "another state — Bellingham, WA"
   },
   {
    "name": "Junior Circuits - New Orleans Spring Qualifier UTR 1-4.99 + Green Ball",
-   "reason": "14932 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
    "name": "Junior Circuits - Salt Lake Spring Qualifier UTR 1-4.99 + Green Ball (3/6)",
-   "reason": "13591 km away — outside 60 km"
+   "reason": "outside Victoria"
   },
   {
-   "name": "2026 JC 360Q Bellarine Masters Point Lonsdale Dec 2026",
+   "name": "2026 JC CBC Green Altona Tennis Club Junior Championships",
    "reason": "disability or adaptive category"
   },
   {
-   "name": "2027 JC Bellarine Masters",
+   "name": "2026 JC East Coburg AATC Junior Community Round Robin #5",
+   "reason": "disability or adaptive category"
+  },
+  {
+   "name": "2027 JC Fawkner Tennis Club Classic #1",
+   "reason": "disability or adaptive category"
+  },
+  {
+   "name": "2027 JC Netsports Orange Ball Holiday Tournament",
+   "reason": "disability or adaptive category"
+  },
+  {
+   "name": "2027 CBC Orange Netsports Holiday Tournament",
    "reason": "disability or adaptive category"
   },
   {
@@ -765,7 +772,31 @@
    "reason": "disability or adaptive category"
   },
   {
+   "name": "AO27 Deaf Tennis Slam",
+   "reason": "disability or adaptive category"
+  },
+  {
+   "name": "AO27 Intellectual Disability Tennis Slam",
+   "reason": "disability or adaptive category"
+  },
+  {
+   "name": "2027 JC Hume Tennis My First Tournament #1",
+   "reason": "disability or adaptive category"
+  },
+  {
    "name": "2027 JC Bellarine Masters",
+   "reason": "disability or adaptive category"
+  },
+  {
+   "name": "2027 JC Hume Tennis MJTPS #1",
+   "reason": "disability or adaptive category"
+  },
+  {
+   "name": "2027 JC Hume Tennis MJTPS #2",
+   "reason": "disability or adaptive category"
+  },
+  {
+   "name": "2027 OC Bendigo Bank Future Aces Open Championships Taylors Lakes",
    "reason": "disability or adaptive category"
   },
   {
@@ -773,7 +804,91 @@
    "reason": "disability or adaptive category"
   },
   {
+   "name": "2027 JC Hume Tennis My First Tournament #2",
+   "reason": "disability or adaptive category"
+  },
+  {
+   "name": "2027 J125 Metro East GWSH Labour Day",
+   "reason": "disability or adaptive category"
+  },
+  {
+   "name": "2027 JC Hume Tennis MJTPS #3",
+   "reason": "disability or adaptive category"
+  },
+  {
+   "name": "2027 JC CBC Green Hume Tennis My First Tournament #3",
+   "reason": "disability or adaptive category"
+  },
+  {
+   "name": "2027 JC Transition Tennis Junior Head Series Lara TC #2",
+   "reason": "disability or adaptive category"
+  },
+  {
+   "name": "2027 OC Kooyong Lawn TC Parent/Child Doubles Tournament",
+   "reason": "disability or adaptive category"
+  },
+  {
+   "name": "2027 JC CBC Green Hume Tennis My First Tournament #4",
+   "reason": "disability or adaptive category"
+  },
+  {
+   "name": "2027 J125 GBS125 Frankston FCTC",
+   "reason": "disability or adaptive category"
+  },
+  {
+   "name": "2027 O3k J125 Hume #4",
+   "reason": "disability or adaptive category"
+  },
+  {
+   "name": "2027 OC JC Inclusion Events (IDA, Para, DHoH, Wheelchair)",
+   "reason": "disability or adaptive category"
+  },
+  {
+   "name": "2027 GBS250 GWSH Easter Tournament",
+   "reason": "disability or adaptive category"
+  },
+  {
+   "name": "2027 JC Hume Tennis My First Tournament #5",
+   "reason": "disability or adaptive category"
+  },
+  {
+   "name": "2027 JC OC Hume Tennis UTR #2",
+   "reason": "disability or adaptive category"
+  },
+  {
+   "name": "2027 JC Transition Tennis Junior Head Series Lara TC #3",
+   "reason": "disability or adaptive category"
+  },
+  {
+   "name": "2027 JC Hume Tennis My First Tournament #6",
+   "reason": "disability or adaptive category"
+  },
+  {
+   "name": "2027 OC Bendigo Bank Future Aces Junior Cup Taylors Lakes #2",
+   "reason": "disability or adaptive category"
+  },
+  {
    "name": "2027 JC Bellarine Masters at Point Lonsdale",
+   "reason": "disability or adaptive category"
+  },
+  {
+   "name": "2027 JC OC Hume Tennis UTR #3",
+   "reason": "disability or adaptive category"
+  },
+  {
+   "name": "2027 JC OC Hume Tennis UTR #4",
+   "reason": "disability or adaptive category"
+  },
+  {
+   "name": "2027 JC Bendigo Bank Future Aces Junior Cup Taylors Lakes #3",
+   "reason": "disability or adaptive category"
+  },
+  {
+   "name": "2027 JC OC Hume Tennis UTR #5",
+   "reason": "disability or adaptive category"
+  },
+  {
+   "name": "2027 J125 GBS125 Hume #5",
    "reason": "disability or adaptive category"
   },
   {
@@ -781,163 +896,19 @@
    "reason": "disability or adaptive category"
   },
   {
-   "name": "2024 Millennium Tennis Labour Day Singles Championships",
-   "reason": "already played — kept for the record"
-  },
-  {
-   "name": "2024 Millennium Tennis Holidays Singles Championships #1",
-   "reason": "already played — kept for the record"
-  },
-  {
-   "name": "2024 Millennium Tennis Holidays Singles Championships #2",
-   "reason": "already played — kept for the record"
-  },
-  {
-   "name": "2024 Millennium Tennis Monthly Sunday Fast 4 Grand Prix Series (3 matches in 3 hours)",
-   "reason": "already played — kept for the record"
-  },
-  {
-   "name": "2024 Millennium Tennis Monthly Sunday 26th Fast 4 Grand Prix Series (3 matches in 3 hours)",
-   "reason": "already played — kept for the record"
-  },
-  {
-   "name": "2024 Millennium Tennis Holidays Singles Championships #3",
-   "reason": "already played — kept for the record"
-  },
-  {
-   "name": "2024 Millennium Tennis Holidays Singles Championships #4",
-   "reason": "already played — kept for the record"
-  },
-  {
-   "name": "2024 Millennium Tennis Singles Championships #5",
-   "reason": "already played — kept for the record"
-  },
-  {
-   "name": "2024 Millennium Tennis Singles Championships #6",
-   "reason": "already played — kept for the record"
-  },
-  {
-   "name": "2024 Millennium Tennis Singles Championships #8",
-   "reason": "already played — kept for the record"
-  },
-  {
-   "name": "Millennium Tennis Open Tournament - King's Birthday Event TOTAL PRIZE MONEY $420",
-   "reason": "already played — kept for the record"
-  },
-  {
-   "name": "Millennium Tennis Open Tournament  TOTAL PRIZE MONEY $420",
-   "reason": "already played — kept for the record"
-  },
-  {
-   "name": "Futures Tennis UTR Camp and Verified Matchplay Tues 6th Jan 2026",
-   "reason": "already played — kept for the record"
-  },
-  {
-   "name": "Futures Tennis UTR Camp and Verified Matchplay Tues 13th Jan 2026",
-   "reason": "already played — kept for the record"
-  },
-  {
-   "name": "Futures Tennis UTR Camp and Verified Matchplay Wed 21st Jan 2026",
-   "reason": "already played — kept for the record"
-  },
-  {
-   "name": "Futures Tennis UTR Camp and Verified Matchplay Thurs 22nd Jan 2026",
-   "reason": "already played — kept for the record"
-  },
-  {
-   "name": "Futures Tennis Sunday Junior Matchplay Sunday 12th April",
-   "reason": "already played — kept for the record"
-  },
-  {
-   "name": "Futures Tennis Sunday Junior Matchplay 24th May",
-   "reason": "already played — kept for the record"
-  },
-  {
-   "name": "Futures Tennis Sunday Junior Matchplay 14th June",
-   "reason": "already played — kept for the record"
-  },
-  {
-   "name": "Futures Tennis UTR Camp and Verified Matchplay Tues 30th June 2026",
-   "reason": "already played — kept for the record"
-  },
-  {
-   "name": "Futures Tennis Sunday Junior Matchplay 26th July",
-   "reason": "already played — kept for the record"
-  },
-  {
-   "name": "Futures Tennis Sunday Junior Matchplay 16th August",
-   "reason": "already played — kept for the record"
-  },
-  {
-   "name": "Futures Tennis Sunday Junior Matchplay 23rd August",
-   "reason": "already played — kept for the record"
-  },
-  {
-   "name": "Futures Tennis Sunday Junior Matchplay 6th September",
-   "reason": "already played — kept for the record"
-  },
-  {
-   "name": "Futures Tennis Sunday Junior Matchplay 20th September",
-   "reason": "already played — kept for the record"
-  },
-  {
-   "name": "Futures Tennis UTR Camp and Verified Matchplay 21st September 2026",
-   "reason": "already played — kept for the record"
-  },
-  {
-   "name": "Futures Tennis UTR Camp and Verified Matchplay 23rd September 2026",
-   "reason": "already played — kept for the record"
-  },
-  {
-   "name": "Futures Tennis UTR Camp and Verified Matchplay 24th September 2026",
-   "reason": "already played — kept for the record"
-  },
-  {
-   "name": "Futures Tennis UTR Camp and Verified Matchplay 28th September 2026",
-   "reason": "already played — kept for the record"
-  },
-  {
-   "name": "Futures Tennis UTR Camp and Verified Matchplay 1st October 2026",
-   "reason": "already played — kept for the record"
-  },
-  {
-   "name": "East Malvern Tennis Club AO 1 Point Slam Community Event",
-   "reason": "already played — kept for the record"
+   "name": "2027 JC Hume Tennis My First Tournament #7",
+   "reason": "disability or adaptive category"
   }
  ],
  "uncertain": [],
  "clubs": [
   {
-   "id": 567251,
-   "name": " Ian's UTR match play at Northampton Tennis and Fitness Center "
-  },
-  {
-   "id": 1193178,
-   "name": "Beyond The Baseline"
-  },
-  {
-   "id": 986614,
-   "name": "Kellert Tennis "
-  },
-  {
-   "id": 226,
-   "name": "Casely Tennis Academy USA"
-  },
-  {
-   "id": 930564,
-   "name": "Matt Melosch Paid Hit Club"
-  },
-  {
-   "id": 8794,
-   "name": "Inspiration Academy"
+   "id": 11349,
+   "name": "Charlotte Tennis Flex Leagues"
   },
   {
    "id": 550274,
    "name": "Queens & Long Island Tennis Flex Leagues"
-  },
-  {
-   "id": 11349,
-   "name": "Charlotte Tennis Flex Leagues"
   },
   {
    "id": 616832,
@@ -948,10 +919,6 @@
    "name": "Portland Tennis Flex Leagues"
   },
   {
-   "id": 12073,
-   "name": "California Central Valley Flex Leagues"
-  },
-  {
    "id": 12065,
    "name": "Kareem Gobran - Tennis Newport Beach"
   },
@@ -960,16 +927,32 @@
    "name": "Boston Tennis"
   },
   {
+   "id": 8916,
+   "name": "Yuetong International"
+  },
+  {
+   "id": 12187,
+   "name": "Asociacion de Tenis de Pichincha"
+  },
+  {
    "id": 13491,
    "name": "Witt Academy"
   },
   {
-   "id": 365,
-   "name": "Apex Racket & Fitness"
+   "id": 1781512,
+   "name": "Nanjing Tongben Tennis Center"
   },
   {
    "id": 1005,
    "name": "University of Texas - San Antonio - M"
+  },
+  {
+   "id": 226,
+   "name": "Casely Tennis Academy USA"
+  },
+  {
+   "id": 1963606,
+   "name": "THE CLUB"
   },
   {
    "id": 823357,
@@ -1000,6 +983,10 @@
    "name": "Midtown Le Sporting Club Sanctuaire"
   },
   {
+   "id": 878126,
+   "name": "Hurricane High School - Boys"
+  },
+  {
    "id": 10570,
    "name": "Hume Tennis and Community Centre"
   },
@@ -1028,16 +1015,8 @@
    "name": "Voyager Brisbane & Tweed Heads"
   },
   {
-   "id": 760510,
-   "name": "Mouratoglou Academy Malaysia"
-  },
-  {
-   "id": 78,
-   "name": "UTR Sports Example Club"
-  },
-  {
-   "id": 9936,
-   "name": "Rackets Academy"
+   "id": 365,
+   "name": "Apex Racket & Fitness"
   },
   {
    "id": 1720665,
@@ -1048,12 +1027,24 @@
    "name": "Junior World Tennis Series"
   },
   {
+   "id": 9936,
+   "name": "Rackets Academy"
+  },
+  {
    "id": 1950931,
    "name": "Heffron Park Tennis Centre"
   },
   {
    "id": 10831,
    "name": "Vince Barclay Tennis"
+  },
+  {
+   "id": 1953221,
+   "name": "Checkbom Tennis Life"
+  },
+  {
+   "id": 986614,
+   "name": "Kellert Tennis "
   },
   {
    "id": 13954,
@@ -1080,12 +1071,12 @@
    "name": "Strategy Sports Club"
   },
   {
-   "id": 834941,
-   "name": "7 Shot Tennis"
-  },
-  {
    "id": 812983,
    "name": "SPORTIME Port Washington"
+  },
+  {
+   "id": 834941,
+   "name": "7 Shot Tennis"
   },
   {
    "id": 715780,
@@ -1096,20 +1087,24 @@
    "name": "Laredo Tennis Academy"
   },
   {
+   "id": 1711890,
+   "name": "Alberta Tennis Performance Lab"
+  },
+  {
    "id": 1643009,
    "name": "Ras Al Hamra Recreation Centre Tennis Tournaments"
   },
   {
-   "id": 681680,
-   "name": "Eastside Tennis"
+   "id": 8720,
+   "name": "Saint Ignatius' College Riverview"
   },
   {
    "id": 616286,
    "name": "Pine Lake Country Club"
   },
   {
-   "id": 8720,
-   "name": "Saint Ignatius' College Riverview"
+   "id": 681680,
+   "name": "Eastside Tennis"
   },
   {
    "id": 1667118,
@@ -1120,12 +1115,12 @@
    "name": "Mouratoglou Tennis Center - Tiburón"
   },
   {
-   "id": 1945559,
-   "name": "David Lizcano Tennis Academy (DLTA)"
-  },
-  {
    "id": 1816885,
    "name": "North River Shores Tennis & Pickleball"
+  },
+  {
+   "id": 1945559,
+   "name": "David Lizcano Tennis Academy (DLTA)"
   },
   {
    "id": 1659862,
@@ -1140,16 +1135,12 @@
    "name": "Princess Anne Country Club"
   },
   {
-   "id": 11692,
-   "name": "Paul's Tennis Academy"
-  },
-  {
-   "id": 1025003,
-   "name": "In2tennis"
-  },
-  {
    "id": 1755267,
    "name": "Jeff Courtney Tennis & Pickleball"
+  },
+  {
+   "id": 635,
+   "name": "Knoxville Racquet Club"
   },
   {
    "id": 10985,
@@ -1160,20 +1151,24 @@
    "name": "Weston Tennis Center"
   },
   {
-   "id": 635,
-   "name": "Knoxville Racquet Club"
+   "id": 1025003,
+   "name": "In2tennis"
   },
   {
-   "id": 1520781,
-   "name": "Racket Pro Events"
+   "id": 11692,
+   "name": "Paul's Tennis Academy"
+  },
+  {
+   "id": 303,
+   "name": "Washington Tennis & Education Foundation"
   },
   {
    "id": 1566995,
    "name": "Chapel Hill Tennis Club"
   },
   {
-   "id": 303,
-   "name": "Washington Tennis & Education Foundation"
+   "id": 814864,
+   "name": "Sunbury Lawn Tennis Club"
   },
   {
    "id": 13900,
@@ -1184,8 +1179,16 @@
    "name": "Sports Mall"
   },
   {
-   "id": 814864,
-   "name": "Sunbury Lawn Tennis Club"
+   "id": 174,
+   "name": "Strand Tennis"
+  },
+  {
+   "id": 751256,
+   "name": "Top Court - Frisco"
+  },
+  {
+   "id": 1520781,
+   "name": "Racket Pro Events"
   },
   {
    "id": 80,
@@ -1196,32 +1199,40 @@
    "name": "AL Sports"
   },
   {
-   "id": 9266,
-   "name": "Salt Lake Tennis and Health Club"
+   "id": 7667,
+   "name": "SPORTIME Kings Park"
   },
   {
    "id": 11132,
    "name": "Canyon Creek Country Club"
   },
   {
-   "id": 7667,
-   "name": "SPORTIME Kings Park"
-  },
-  {
    "id": 1170061,
    "name": "breakpoint"
-  },
-  {
-   "id": 3127,
-   "name": "SPORTIME Capital Region"
   },
   {
    "id": 1348707,
    "name": "TeamBeast"
   },
   {
+   "id": 1782496,
+   "name": "Beijing Vigor Tennis Club"
+  },
+  {
+   "id": 3127,
+   "name": "SPORTIME Capital Region"
+  },
+  {
+   "id": 9266,
+   "name": "Salt Lake Tennis and Health Club"
+  },
+  {
    "id": 1810267,
    "name": "Genesis Health Clubs Rock Road"
+  },
+  {
+   "id": 710528,
+   "name": "Match Time Tennis"
   },
   {
    "id": 1098149,
@@ -1344,9 +1355,17 @@
    "name": "Futures Tennis"
   }
  ],
- "utr": 38,
- "ta": 115,
+ "utr": 37,
+ "ta": 118,
  "events": [
+  {
+   "name": "2026 OC JC Bulleen Tennis Club Summer Tournament | All Tournaments – Tennis Australia",
+   "date": "2011-10-31",
+   "src": "ta",
+   "url": "https://tournaments.tennis.com.au/sport/tournament?id=C5416E2D-0024-4CA7-ACD5-0C0E95E8A3D3",
+   "note": "added by you — not in the listings",
+   "pinned": true
+  },
   {
    "name": "2024 Millennium Tennis Labour Day Singles Championships",
    "date": "2024-03-09",
@@ -1733,24 +1752,6 @@
    "note": "Your club — members-only or internal entry"
   },
   {
-   "ages": [],
-   "ball": "?",
-   "name": "Hot Shots Match Play Series 2026 (Sunday 13th December)",
-   "date": "2026-12-13",
-   "url": "https://app.utrsports.net/events/367568",
-   "src": "utr",
-   "km": 10,
-   "where": "Glen Waverley",
-   "utrMin": null,
-   "utrMax": null,
-   "regEnd": "2026-12-11",
-   "saw_divisions": true,
-   "tabs_read": [
-    "Players",
-    "Events"
-   ]
-  },
-  {
    "name": "2026 CBC Vida Altona Green Ball Tournament #4",
    "date": "2026-12-13",
    "url": "https://tournaments.tennis.com.au/sport/tournament?id=3E204A64-D40A-4ED2-A185-E9B21EFFE90E",
@@ -1770,29 +1771,8 @@
     11
    ],
    "ball": "green",
-   "dropped": "only 11U divisions — nothing he can enter"
-  },
-  {
-   "name": "2026 JC Fawkner TC UTR Event 4",
-   "date": "2026-12-13",
-   "url": "https://tournaments.tennis.com.au/sport/tournament?id=8D1D5C58-F2DA-46C8-A590-1F3B3D174284",
-   "src": "ta",
-   "km": 22,
-   "where": "Fawkner",
-   "saw_divisions": false,
-   "tabs_read": [
-    "Overview",
-    "Matches",
-    "Players"
-   ],
-   "regEnd": "2026-12-09",
-   "opens": "2026-07-01",
-   "divisionCount": 2,
-   "ages": [
-    15
-   ],
-   "ball": "?",
-   "dropped": "only 15U divisions — nothing he can enter"
+   "dropped": "only 11U divisions — nothing he can enter",
+   "carried": true
   },
   {
    "name": "2026 JC Victorian School Boys and School Girls",
@@ -1809,9 +1789,17 @@
    ],
    "regEnd": "2026-12-06",
    "opens": "2026-10-01",
-   "divisionCount": 14,
+   "divisionCount": 21,
    "ages": [],
    "ball": "?"
+  },
+  {
+   "name": "All Tournaments – Tennis Australia - 2026 OC JC Bulleen Tennis Club Summer Tournament - Draws",
+   "date": "2026-12-15",
+   "src": "ta",
+   "url": "https://tournaments.tennis.com.au/sport/draws.aspx?id=c5416e2d-0024-4ca7-acd5-0c0e95e8a3d3",
+   "note": "added by you — not in the listings",
+   "pinned": true
   },
   {
    "ages": [],
@@ -1969,6 +1957,49 @@
    "ball": "green"
   },
   {
+   "name": "2026 JC Vida Altona Yellow Ball Tournament #4",
+   "date": "2026-12-19",
+   "url": "https://tournaments.tennis.com.au/sport/tournament?id=7400570C-8D48-4D57-ABF0-CA242002EBD5",
+   "src": "ta",
+   "km": 20,
+   "where": "Altona",
+   "saw_divisions": true,
+   "tabs_read": [
+    "Overview",
+    "Matches",
+    "Players"
+   ],
+   "regEnd": "2026-12-16",
+   "opens": "2026-09-01",
+   "divisionCount": 2,
+   "ages": [
+    18
+   ],
+   "ball": "yellow"
+  },
+  {
+   "name": "2026 OC JC Bulleen Tennis Club Summer Tournament",
+   "date": "2026-12-19",
+   "url": "https://tournaments.tennis.com.au/sport/tournament?id=C5416E2D-0024-4CA7-ACD5-0C0E95E8A3D3",
+   "src": "ta",
+   "km": 15,
+   "where": "Templestowe Lower",
+   "saw_divisions": true,
+   "tabs_read": [
+    "Overview",
+    "Matches",
+    "Players"
+   ],
+   "regEnd": "2026-12-17",
+   "opens": "2026-10-31",
+   "divisionCount": 3,
+   "ages": [
+    12,
+    16
+   ],
+   "ball": "?"
+  },
+  {
    "name": "2026 JC CBC Green Altona Tennis Club Junior Championships",
    "date": "2026-12-20",
    "url": "https://tournaments.tennis.com.au/sport/tournament?id=4FA2A1EA-5801-45EE-A5FF-D09392670896",
@@ -1991,7 +2022,8 @@
     16,
     18
    ],
-   "ball": "green"
+   "ball": "green",
+   "carried": true
   },
   {
    "name": "2026 JC Fawkner Tennis Club Classic",
@@ -2014,7 +2046,8 @@
     14,
     16
    ],
-   "ball": "green"
+   "ball": "green",
+   "carried": true
   },
   {
    "name": "2026 JC East Coburg AATC Junior Community Round Robin #5",
@@ -2035,7 +2068,8 @@
    "ages": [
     18
    ],
-   "ball": "green"
+   "ball": "green",
+   "carried": true
   },
   {
    "name": "2026 J125 Dingley Tournament",
@@ -2312,7 +2346,8 @@
     14,
     16
    ],
-   "ball": "green"
+   "ball": "green",
+   "carried": true
   },
   {
    "name": "2027 JDS Vida Junior Development Series #1 Altona",
@@ -2727,6 +2762,30 @@
    "ball": "?"
   },
   {
+   "name": "2027 OC JC RSYLTC Club Championships",
+   "date": "2027-02-10",
+   "url": "https://tournaments.tennis.com.au/sport/tournament?id=54AB1D74-3B31-4CE8-96C4-ADD62AB91785",
+   "src": "ta",
+   "km": 6,
+   "where": "Toorak",
+   "saw_divisions": true,
+   "tabs_read": [
+    "Overview",
+    "Matches",
+    "Players"
+   ],
+   "regEnd": "2027-02-04",
+   "opens": "2026-12-24",
+   "divisionCount": 25,
+   "ages": [
+    12,
+    14,
+    16,
+    18
+   ],
+   "ball": "?"
+  },
+  {
    "name": "2027 Kooyong Lawn Tennis Club Championships",
    "date": "2027-02-11",
    "url": "https://tournaments.tennis.com.au/sport/tournament?id=C3F44A0D-7A40-45C2-97D3-75F610ECDFD6",
@@ -2752,30 +2811,6 @@
    "ball": "?"
   },
   {
-   "name": "2027 OC JC RSYLTC Club Championships",
-   "date": "2027-02-11",
-   "url": "https://tournaments.tennis.com.au/sport/tournament?id=54AB1D74-3B31-4CE8-96C4-ADD62AB91785",
-   "src": "ta",
-   "km": 6,
-   "where": "Toorak",
-   "saw_divisions": true,
-   "tabs_read": [
-    "Overview",
-    "Matches",
-    "Players"
-   ],
-   "regEnd": "2027-02-04",
-   "opens": "2026-12-24",
-   "divisionCount": 25,
-   "ages": [
-    12,
-    14,
-    16,
-    18
-   ],
-   "ball": "?"
-  },
-  {
    "name": "2027 OC Bendigo Bank Future Aces Open Championships Taylors Lakes",
    "date": "2027-02-13",
    "url": "https://tournaments.tennis.com.au/sport/tournament?id=1DB2EA8C-7CF0-40B4-A47A-13E3C23E93CC",
@@ -2793,7 +2828,8 @@
    "divisionCount": 4,
    "ages": [],
    "ball": "green",
-   "dropped": "page says: Invitational"
+   "dropped": "page says: Invitational",
+   "carried": true
   },
   {
    "name": "2027 JC Transition Tennis Junior Head Series Lara TC #1",
@@ -2963,7 +2999,8 @@
     14,
     16
    ],
-   "ball": "green"
+   "ball": "green",
+   "carried": true
   },
   {
    "name": "2027 O3k J125 GBS500 ALCTA Labour Day Tournament",
@@ -3032,7 +3069,8 @@
    "ages": [
     12
    ],
-   "ball": "green"
+   "ball": "green",
+   "carried": true
   },
   {
    "name": "2027 JC Vida Altona Yellow Ball Tournament #1",
@@ -3053,7 +3091,8 @@
    "ages": [
     18
    ],
-   "ball": "yellow"
+   "ball": "yellow",
+   "carried": true
   },
   {
    "name": "2027 12u & 14u Australian Claycourt Championships - VIC Qualifying",
@@ -3140,7 +3179,8 @@
    "ages": [
     12
    ],
-   "ball": "green"
+   "ball": "green",
+   "carried": true
   },
   {
    "name": "2027 JC Transition Tennis Junior Head Series Lara TC #2",
@@ -3162,7 +3202,8 @@
     10,
     18
    ],
-   "ball": "green"
+   "ball": "green",
+   "carried": true
   },
   {
    "name": "2027 JC Vida MCC Glen Yellow Ball Tournament #1",
@@ -3206,7 +3247,8 @@
    "divisionCount": 1,
    "ages": [],
    "ball": "green",
-   "dropped": "page says: Invitational"
+   "dropped": "page says: Invitational",
+   "carried": true
   },
   {
    "name": "2027 J250 GBS125 Eastern Region Tennis Association Tournament",
@@ -3233,7 +3275,7 @@
    "ball": "?"
   },
   {
-   "name": "2027 O3k J125 Hume #3",
+   "name": "2027 O3k J125 Hume Head Discovery #3",
    "date": "2027-03-26",
    "url": "https://tournaments.tennis.com.au/sport/tournament?id=6C141514-C0CC-4DCC-B8B5-06162AFF1868",
    "src": "ta",
@@ -3254,7 +3296,7 @@
     14,
     16
    ],
-   "ball": "green"
+   "ball": "?"
   },
   {
    "name": "2027 O3k JDS ALCTA Mornington Peninsula Annual Easter Open",
@@ -3417,7 +3459,8 @@
     14,
     16
    ],
-   "ball": "green"
+   "ball": "green",
+   "carried": true
   },
   {
    "name": "2027 O3k J125 Hume #4",
@@ -3440,7 +3483,8 @@
     14,
     16
    ],
-   "ball": "green"
+   "ball": "green",
+   "carried": true
   },
   {
    "name": "2027 OC JC North Ringwood Tennis Club UTR Event",
@@ -3483,7 +3527,8 @@
    "divisionCount": 1,
    "ages": [],
    "ball": "green",
-   "dropped": "page says: Invitational"
+   "dropped": "page says: Invitational",
+   "carried": true
   },
   {
    "name": "2027 JDS Vida Junior Development Series #6 Altona",
@@ -3507,7 +3552,8 @@
     14,
     16
    ],
-   "ball": "?"
+   "ball": "?",
+   "carried": true
   },
   {
    "name": "2027 GBS250 GWSH Easter Tournament",
@@ -3529,7 +3575,8 @@
     10
    ],
    "ball": "green",
-   "dropped": "page says: Invitational"
+   "dropped": "page says: Invitational",
+   "carried": true
   },
   {
    "name": "2027 J125 PRTC April Tournament",
@@ -3595,7 +3642,8 @@
     14,
     16
    ],
-   "ball": "green"
+   "ball": "green",
+   "carried": true
   },
   {
    "name": "2027 JC OC Hume Tennis UTR #1",
@@ -3619,7 +3667,8 @@
     14,
     16
    ],
-   "ball": "?"
+   "ball": "?",
+   "carried": true
   },
   {
    "name": "2027 JC Tennis World #2",
@@ -3666,7 +3715,8 @@
     10,
     18
    ],
-   "ball": "green"
+   "ball": "green",
+   "carried": true
   },
   {
    "name": "2027 OC Bendigo Bank Future Aces Junior Cup Taylors Lakes #2",
@@ -3688,7 +3738,8 @@
     10,
     12
    ],
-   "ball": "green"
+   "ball": "green",
+   "carried": true
   },
   {
    "name": "2027 CBC Vida Essendon Green Ball Tournament #2",
@@ -3798,7 +3849,8 @@
     10,
     12
    ],
-   "ball": "green"
+   "ball": "green",
+   "carried": true
   },
   {
    "name": "2027 CBC Vida Altona Green Ball Tournament #2",
@@ -3888,7 +3940,8 @@
     14,
     16
    ],
-   "ball": "green"
+   "ball": "green",
+   "carried": true
   },
   {
    "name": "2027 CBC JC Vida MCC Glen Iris Yellow Ball Tournament #2",
@@ -4090,7 +4143,8 @@
     14,
     16
    ],
-   "ball": "green"
+   "ball": "green",
+   "carried": true
   },
   {
    "name": "2026 J125 MCC Glen Iris July Junior Tournament",
@@ -4160,7 +4214,8 @@
     14,
     16
    ],
-   "ball": "green"
+   "ball": "green",
+   "carried": true
   },
   {
    "name": "2027 GBS125 Caroline Springs July Tournament",
@@ -4182,7 +4237,8 @@
     10
    ],
    "ball": "green",
-   "dropped": "page says: Invitational"
+   "dropped": "page says: Invitational",
+   "carried": true
   },
   {
    "name": "2027 J125 GBS500 41st Annual North Ringwood Junior Tournament",
@@ -4229,7 +4285,8 @@
     14,
     16
    ],
-   "ball": "green"
+   "ball": "green",
+   "carried": true
   },
   {
    "name": "2027 JDS Vida Junior Development Series #9 Essendon",
@@ -4294,7 +4351,8 @@
    "ages": [
     12
    ],
-   "ball": "green"
+   "ball": "green",
+   "carried": true
   },
   {
    "name": "2027 JC Bendigo Bank Future Aces Junior Cup Taylors Lakes #4",
@@ -4316,7 +4374,8 @@
     10,
     12
    ],
-   "ball": "green"
+   "ball": "green",
+   "carried": true
   },
   {
    "name": "2027 JC Tennis World #4",
@@ -4387,7 +4446,7 @@
     16,
     18
    ],
-   "ball": "green"
+   "ball": "?"
   },
   {
    "name": "2027 JC Bendigo Bank Future Aces Junior Cup Taylors Lakes #5",
@@ -4409,7 +4468,8 @@
     10,
     12
    ],
-   "ball": "green"
+   "ball": "green",
+   "carried": true
   },
   {
    "name": "2027 CBC Vida Essendon Green Ball Tournament #3",
