@@ -4455,6 +4455,22 @@ pullPublic();
 if (syncToken()) checkSync();
 setInterval(() => { if (!document.hidden) { pullPublic(); checkReminders(); } }, 60000);
 checkReminders();
+window.setOutcome = (val) => {
+  const n = window.__scoreFor;
+  if (!n) return;
+  SCORES[n] = { ...(SCORES[n] || {}), outcome: val };
+  saveScores(); schedulePush(); renderAll(); closeSheet();
+  showToast(val === "won" ? "Marked won" : val === "withdrew" ? "Marked withdrew" : "Marked eliminated");
+};
+
+window.addScoreRow = () => {
+  const n = window.__scoreFor;
+  if (!n) return;
+  const cur = SCORES[n] || {};
+  SCORES[n] = { ...cur, matches: [...(cur.matches || []), { label: "", score: "" }] };
+  saveScores(); schedulePush(); openScoreSheet(n);
+};
+
 function openScoreSheet(n) {
   window.__scoreFor = n;
   const ev = SCORES[n] || {};
@@ -4469,11 +4485,11 @@ function openScoreSheet(n) {
         <input class="sscore" data-ss="${i}" value="${esc(m.score || "")}" placeholder="6-2 6-3">
       </div>`).join("") || `<p class="caption">No matches yet.</p>`}
     </div>
-    <button class="btn ghost small" id="addMatch" style="margin-top:10px">+ Add another match</button>
+    <button class="btn ghost small" id="addScoreRow" onclick="window.addScoreRow()" style="margin-top:10px">+ Add another match</button>
     <div class="regacts" style="margin-top:14px">
-      <button class="actbtn ok" data-out="${esc(n)}" data-val="won">Won</button>
-      <button class="actbtn" data-out="${esc(n)}" data-val="withdrew">Withdrew</button>
-      <button class="actbtn no" data-out="${esc(n)}" data-val="eliminated">Eliminated</button>
+      <button class="actbtn ok" onclick="window.setOutcome('won')">Won</button>
+      <button class="actbtn" onclick="window.setOutcome('withdrew')">Withdrew</button>
+      <button class="actbtn no" onclick="window.setOutcome('eliminated')">Eliminated</button>
     </div>`);
   bindSheet();
   document.querySelectorAll("[data-sl]").forEach((inp) => {
@@ -4498,7 +4514,7 @@ function openScoreSheet(n) {
 document.addEventListener("click", (ev) => {
   const so = ev.target && ev.target.closest ? ev.target.closest("[data-scoreopen]") : null;
   if (so) { openScoreSheet(so.dataset.scoreopen); return; }
-  const am = ev.target && ev.target.closest ? ev.target.closest("#addMatch") : null;
+  const am = ev.target && ev.target.closest ? ev.target.closest("#addScoreRow") : null;
   if (am) {
     const n = window.__scoreFor;
     if (!n) return;
