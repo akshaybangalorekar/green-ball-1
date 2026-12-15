@@ -4456,6 +4456,7 @@ if (syncToken()) checkSync();
 setInterval(() => { if (!document.hidden) { pullPublic(); checkReminders(); } }, 60000);
 checkReminders();
 function openScoreSheet(n) {
+  window.__scoreFor = n;
   const ev = SCORES[n] || {};
   const rows = ev.matches || [];
   openSheet(`<div class="grab"></div>
@@ -4475,11 +4476,6 @@ function openScoreSheet(n) {
       <button class="actbtn no" data-out="${esc(n)}" data-val="eliminated">Eliminated</button>
     </div>`);
   bindSheet();
-  const add = $("#addMatch");
-  if (add) add.onclick = () => {
-    SCORES[n] = { ...(SCORES[n] || {}), matches: [...((SCORES[n] || {}).matches || []), { label: "", score: "" }] };
-    saveScores(); schedulePush(); openScoreSheet(n);
-  };
   document.querySelectorAll("[data-sl]").forEach((inp) => {
     inp.onchange = () => {
       const i = Number(inp.dataset.sl);
@@ -4502,6 +4498,15 @@ function openScoreSheet(n) {
 document.addEventListener("click", (ev) => {
   const so = ev.target && ev.target.closest ? ev.target.closest("[data-scoreopen]") : null;
   if (so) { openScoreSheet(so.dataset.scoreopen); return; }
+  const am = ev.target && ev.target.closest ? ev.target.closest("#addMatch") : null;
+  if (am) {
+    const n = window.__scoreFor;
+    if (!n) return;
+    const cur = SCORES[n] || {};
+    SCORES[n] = { ...cur, matches: [...(cur.matches || []), { label: "", score: "" }] };
+    saveScores(); schedulePush(); openScoreSheet(n);
+    return;
+  }
 }, true);
 
 document.addEventListener("click", (ev) => {
