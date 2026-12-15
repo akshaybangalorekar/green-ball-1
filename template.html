@@ -1696,11 +1696,11 @@ function utrDaily() {
   return out;
 }
 
-const recordUtr = (v, when) => {
+const recordUtr = (v, when, ball) => {
   try {
     const d = when || todayISO();
     const h = utrHistory().filter((x) => x.d !== d);
-    h.push({ d, v });
+    h.push({ d, v, ball: (ball || "").toLowerCase() });
     h.sort((a, b) => (a.d < b.d ? -1 : 1));
     localStorage.setItem(HIST_KEY, JSON.stringify(h));
   } catch (e) {}
@@ -2626,6 +2626,16 @@ function historySVG() {
       font-family="monospace">${lo.toFixed(1)}</text>
     <polyline points="${pts}" fill="none" stroke="var(--brand)" stroke-width="2"
       stroke-linejoin="round" stroke-linecap="round"/>
+    ${(() => {
+      const steps = h.map((pt, i) => (i > 0 && pt.v !== h[i - 1].v) ? i : -1).filter((i) => i > 0);
+      if (!steps.length) return "";
+      const i = steps[steps.length - 1];
+      const col = { green: "#2e9e5b", yellow: "#d9a441", orange: "#d9722f", red: "#c4392b" }[
+        String(h[i].ball || "").toLowerCase()] || "var(--brand)";
+      return `<circle cx="${x(i)}" cy="${y(h[i].v)}" r="3.4" fill="${col}"/>
+        <text x="${x(i) - 4}" y="${y(h[i].v) - 6}" text-anchor="end" font-size="7.5"
+          fill="var(--ink)" font-family="monospace">${Number(h[i - 1].v).toFixed(1)} → ${Number(h[i].v).toFixed(1)} · ${fmtShort(h[i].d)}</text>`;
+    })()}
     <circle cx="${x(h.length - 1)}" cy="${y(last.v)}" r="3.4" fill="var(--brand)"/>
     <text x="${x(h.length - 1) - 6}" y="${y(last.v) - 6}" text-anchor="end" font-size="8.5"
       fill="var(--ink)" font-family="monospace">${Number(last.v).toFixed(1)}</text>
@@ -2977,6 +2987,18 @@ function viewPathway() {
     + fold("matches", "My Score Card", `${t.w}W · ${t.l}L`,
         `<p class="label">His UTR over time</p>
         ${historySVG()}
+        ${(() => {
+          const h = utrDaily();
+          if (h.length < 2) return "";
+          const first = h[0], last = h[h.length - 1];
+          const months = Math.max(1, Math.round((new Date(last.d) - new Date(first.d)) / 2629800000));
+          const gain = last.v - first.v;
+          const perYear = (gain / months) * 12;
+          const toGo = (2.5 - last.v);
+          const eta = perYear > 0.01 ? Math.max(1, Math.round((toGo / perYear) * 12)) : null;
+          return `<p class="projnote">${gain >= 0 ? "+" : ""}${gain.toFixed(1)} in ${months} month${months === 1 ? "" : "s"}
+            · about ${perYear >= 0 ? "+" : ""}${perYear.toFixed(1)} a year${eta ? ` — 2.5 is roughly ${eta} months away` : ""}.</p>`;
+        })()}
         <p class="label" style="margin-top:18px">His record</p>
         ${matchBody}
 `, false)
@@ -3790,6 +3812,10 @@ function settingsSheet() {
                  inputmode="decimal" value="${MY_UTR != null ? MY_UTR : ""}" placeholder="—">
           <input class="ios-input utrdate" id="utrDate" type="date"
                  value="${(utrHistory().slice(-1)[0] || {}).d || todayISO()}">
+          <select class="ios-input" id="utrBall" style="width:74px;font-size:10px">
+            <option value="">ball</option><option>Green</option><option>Yellow</option>
+            <option>Orange</option><option>Red</option>
+          </select>
           <button class="ios-btn" id="utrSave" disabled>Save</button>
           <button class="ios-btn" id="undoUtr">Undo</button></div>
         <div class="ios-row"><span class="ios-label">Passed <em>(undo)</em></span>
@@ -4201,7 +4227,7 @@ function bindSheet() {
     if (isNaN(v) || v < 0 || v > 16) { showToast("Enter a UTR between 0 and 16"); return; }
     MY_UTR = Math.round(v * 10) / 10;
     try { localStorage.setItem(UTR_KEY, String(MY_UTR)); } catch (e) {}
-    recordUtr(MY_UTR, d);
+    recordUtr(MY_UTR, d, ($("#utrBall") || {}).value || "");
     schedulePush(); renderAll(); openSettings();
     showToast("UTR " + MY_UTR.toFixed(1) + " on " + fmtShort(d));
   };
