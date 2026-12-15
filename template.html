@@ -259,6 +259,11 @@
     color: #6b3fa0; padding: 1px 6px; border-radius: 6px; margin-left: 4px; }
   .reglist { margin: 6px 0 0; display: grid; gap: 8px; }
   .regacts { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 7px; align-items: center; }
+  .srow { display: flex; gap: 8px; margin-bottom: 8px; }
+  .slabel { flex: 1 1 auto; min-width: 0; height: 30px; border: 1px solid var(--line); border-radius: 8px;
+    padding: 0 9px; font-size: 12px; }
+  .sscore { width: 104px; height: 30px; border: 1px solid var(--line); border-radius: 8px; padding: 0 9px;
+    font-family: var(--mono); font-size: 12px; text-align: center; }
   .regscore { width: 92px; height: 28px; border: 1px solid var(--line); border-radius: 8px; padding: 0 8px;
     font-family: var(--mono); font-size: 11px; }
   .actbtn { font-size: 10.5px; padding: 6px 9px; border-radius: 8px; border: 1px solid var(--line);
@@ -2741,10 +2746,7 @@ function viewPathway() {
             <div class="regname">${esc(e.n.split("\u2014")[0].trim())}</div>
             <div class="regmeta">${fmtShort(e.d)} ${fmtDay(e.d)}${e.s ? " · " + esc(e.s) : ""}${e.dr ? " · " + esc(e.dr) : ""}${oc ? " · " + esc(oc) : ""}</div>
             <div class="regacts">
-              <input class="regscore" data-sc="${esc(e.n)}" placeholder="6-2 6-3" value="${esc(sc.score || "")}">
-              <button class="actbtn ok" data-out="${esc(e.n)}" data-val="won">Won</button>
-              <button class="actbtn" data-out="${esc(e.n)}" data-val="withdrew">Withdrew</button>
-              <button class="actbtn no" data-out="${esc(e.n)}" data-val="eliminated">Eliminated</button>
+              <button class="actbtn" data-scoreopen="${esc(e.n)}">Score${(sc.matches || []).length ? " · " + (sc.matches || []).length : ""}</button>
             </div>
           </div>`;
           }).join("")}
@@ -4453,13 +4455,53 @@ pullPublic();
 if (syncToken()) checkSync();
 setInterval(() => { if (!document.hidden) { pullPublic(); checkReminders(); } }, 60000);
 checkReminders();
-document.addEventListener("change", (ev) => {
-  const i = ev.target && ev.target.closest ? ev.target.closest("[data-sc]") : null;
-  if (!i) return;
-  const n = i.dataset.sc;
-  SCORES[n] = { ...(SCORES[n] || {}), score: (i.value || "").trim() };
-  saveScores(); schedulePush(); renderAll();
-  showToast("Score saved");
+function openScoreSheet(n) {
+  const ev = SCORES[n] || {};
+  const rows = ev.matches || [];
+  openSheet(`<div class="grab"></div>
+    <button class="ovclose" data-close="1" aria-label="Close">×</button>
+    <h3>${esc(n.split("\u2014")[0].trim())}</h3>
+    <p class="caption" style="margin:0 0 10px">One row per match. Edit the label or the score, then tap away to save.</p>
+    <div id="scoreRows">
+      ${rows.map((m, i) => `<div class="srow">
+        <input class="slabel" data-sl="${i}" value="${esc(m.label || "")}" placeholder="Round 1">
+        <input class="sscore" data-ss="${i}" value="${esc(m.score || "")}" placeholder="6-2 6-3">
+      </div>`).join("") || `<p class="caption">No matches yet.</p>`}
+    </div>
+    <button class="btn ghost small" id="addMatch" style="margin-top:10px">+ Add another match</button>
+    <div class="regacts" style="margin-top:14px">
+      <button class="actbtn ok" data-out="${esc(n)}" data-val="won">Won</button>
+      <button class="actbtn" data-out="${esc(n)}" data-val="withdrew">Withdrew</button>
+      <button class="actbtn no" data-out="${esc(n)}" data-val="eliminated">Eliminated</button>
+    </div>`);
+  bindSheet();
+  const add = $("#addMatch");
+  if (add) add.onclick = () => {
+    SCORES[n] = { ...(SCORES[n] || {}), matches: [...((SCORES[n] || {}).matches || []), { label: "", score: "" }] };
+    saveScores(); schedulePush(); openScoreSheet(n);
+  };
+  document.querySelectorAll("[data-sl]").forEach((inp) => {
+    inp.onchange = () => {
+      const i = Number(inp.dataset.sl);
+      const m = [...((SCORES[n] || {}).matches || [])];
+      m[i] = { ...(m[i] || {}), label: inp.value.trim() };
+      SCORES[n] = { ...(SCORES[n] || {}), matches: m }; saveScores(); schedulePush();
+    };
+  });
+  document.querySelectorAll("[data-ss]").forEach((inp) => {
+    inp.onchange = () => {
+      const i = Number(inp.dataset.ss);
+      const m = [...((SCORES[n] || {}).matches || [])];
+      m[i] = { ...(m[i] || {}), score: inp.value.trim() };
+      SCORES[n] = { ...(SCORES[n] || {}), matches: m }; saveScores(); schedulePush();
+      showToast("Score saved");
+    };
+  });
+}
+
+document.addEventListener("click", (ev) => {
+  const so = ev.target && ev.target.closest ? ev.target.closest("[data-scoreopen]") : null;
+  if (so) { openScoreSheet(so.dataset.scoreopen); return; }
 }, true);
 
 document.addEventListener("click", (ev) => {
