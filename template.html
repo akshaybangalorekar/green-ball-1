@@ -258,6 +258,11 @@
   .regcount { font-family: var(--mono); font-size: 10px; background: rgba(107,63,160,.14);
     color: #6b3fa0; padding: 1px 6px; border-radius: 6px; margin-left: 4px; }
   .reglist { margin: 6px 0 0; display: grid; gap: 8px; }
+  .stats3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .stats3 > div { background: var(--surface-2); border-radius: 10px; padding: 10px; }
+  .stats3 b { display: block; font-size: 17px; font-family: var(--display); color: var(--ink); }
+  .stats3 i { font-style: normal; font-family: var(--mono); font-size: 8.5px; letter-spacing: .04em;
+    text-transform: uppercase; color: var(--ink-dim); }
   .regacts { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 7px; align-items: center; }
   .srow { display: flex; gap: 8px; margin-bottom: 8px; }
   .slabel { flex: 1 1 auto; min-width: 0; height: 30px; border: 1px solid var(--line); border-radius: 8px;
@@ -2430,6 +2435,10 @@ async function loadLive() {
       window.__eventsStamp = d.generated;
       window.__eventsRun = d.run || null;
       window.__rejected = Array.isArray(d.rejected) ? d.rejected : [];
+      fetch("matches.json?t=" + Date.now(), { cache: "no-store" })
+        .then((r) => r.ok ? r.json() : null)
+        .then((m) => { if (m && Array.isArray(m.matches)) { window.__matches = m.matches; renderAll(); } })
+        .catch(() => {});
       window.__uncertain = Array.isArray(d.uncertain) ? d.uncertain : [];
       renderAll();
     }
@@ -3007,7 +3016,38 @@ function viewPathway() {
     </details>`;
 
 
+  const M = (window.__matches || []).filter((m) => m.res !== "A");
+  const recordCard = M.length ? (() => {
+    const played = M.length;
+    const wins = M.filter((m) => m.res === "W").length;
+    const rate = Math.round((wins / played) * 100);
+    const games = M.map((m) => {
+      const a = (m.score.match(/\d+/g) || []).map(Number);
+      const mine = a.filter((_, i) => i % 2 === 0).reduce((x, y) => x + y, 0);
+      const theirs = a.filter((_, i) => i % 2 === 1).reduce((x, y) => x + y, 0);
+      return { mine, theirs, d: m.d };
+    });
+    const half = Math.floor(games.length / 2);
+    const avg = (arr) => arr.length ? arr.reduce((a, g) => a + g.mine, 0) / arr.length : 0;
+    const early = avg(games.slice(0, half)), late = avg(games.slice(half));
+    const last10 = M.slice(-10), prev10 = M.slice(-20, -10);
+    const r = (arr) => arr.length ? Math.round((arr.filter((m) => m.res === "W").length / arr.length) * 100) : null;
+    const lastRate = r(last10), prevRate = r(prev10);
+    const vsHigher = M.filter((m) => m.res === "W" && /^[3-9]/.test(m.oppUtr || "")).length;
+    return `<div class="card">
+      <p class="label">Match record</p>
+      <div class="stats3">
+        <div><b>${wins}–${played - wins}</b><i>win rate ${rate}%</i></div>
+        <div><b>${late.toFixed(1)}</b><i>games/match now</i></div>
+        <div><b>${vsHigher}</b><i>wins vs higher UTR</i></div>
+      </div>
+      <p class="caption" style="margin:12px 0 0">Games per match went from ${early.toFixed(1)} to
+        ${late.toFixed(1)}${lastRate != null && prevRate != null ? ` · last 10 won ${lastRate}%, the 10 before ${prevRate}%` : ""}.</p>
+    </div>`;
+  })() : "";
+
   return dash
+    + recordCard
     + fold("events", "All events", `${up.length} ahead`, evBody, false)
     + fold("matches", "My Score Card", `${t.w}W · ${t.l}L`,
         `<p class="label">His UTR over time</p>
