@@ -1691,7 +1691,7 @@ const utrHistory = () => {
     const h = JSON.parse(localStorage.getItem(HIST_KEY) || "[]");
     if (h.length) return h;
   } catch (e) {}
-  return MY_UTR != null ? [{ d: todayISO(), v: MY_UTR }] : [];
+  return MY_UTR != null ? [{ d: BIRTHDAY, v: MY_UTR }] : [];
 };
 function utrDaily() {
   const h = utrHistory().slice().sort((a, b) => (a.d < b.d ? -1 : a.d > b.d ? 1 : 0));
