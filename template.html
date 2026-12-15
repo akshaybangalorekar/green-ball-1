@@ -2700,7 +2700,7 @@ function viewPathway() {
   const t = matchTotals();
   const today = todayISO();
   const SOURCE = liveEvents() || [];
-  const up = SOURCE.filter((e) => e.d >= today).sort((a, b) => (a.d < b.d ? -1 : a.d > b.d ? 1 : 0));
+  const up = SOURCE.filter((e) => e.d >= today || isEntered(e.n)).sort((a, b) => (a.d < b.d ? -1 : a.d > b.d ? 1 : 0));
   const ok = up.filter((e) => !e.dropped && !PASSED.includes(e.n));   // eligible and not passed over
   const enteredUp = ok.filter((e) => isEntered(e.n));
   window.__regMarks = enteredUp.map((e) => ({
@@ -2873,8 +2873,12 @@ function viewPathway() {
       </div>
 `;
 
-  let chipSeen = {};
-  try { chipSeen = JSON.parse(localStorage.getItem("em-gb1-chipseen") || "{}"); } catch (e) { chipSeen = {}; }
+  // Only compare chips when the harvest itself changes — comparing on every
+  // render overwrote the memory before it could ever report a difference.
+  const _stamp = window.__eventsStamp || "none";
+  const _seenAll = (() => { try { return JSON.parse(localStorage.getItem("em-gb1-chipseen") || "{}"); } catch (e) { return {}; } })();
+  const chipSeen = (_seenAll.stamp === _stamp) ? (_seenAll.map || {}) : (_seenAll.map || {});
+  const _sameHarvest = _seenAll.stamp === _stamp;
   let chipDirty = false;
 
   const evBody = calBar + (running ? "" : pullLine) + homeNote + runChip + hiddenNote + shown.map((e) => {
@@ -2895,8 +2899,8 @@ function viewPathway() {
       : e.note ? { label: "Members only", cls: "no" }
       : (PRIORITY[e.p] || { label: e.p, cls: "" });
     const prevChip = chipSeen[e.n];
-    const chipChanged = prevChip && prevChip !== pr.label;
-    if (prevChip !== pr.label) { chipSeen[e.n] = pr.label; chipDirty = true; }
+    const chipChanged = !_sameHarvest && prevChip && prevChip !== pr.label;
+    if (!_sameHarvest && prevChip !== pr.label) { chipSeen[e.n] = pr.label; chipDirty = true; }
     return `<div class="ev${PICKED_DAY && e.d === PICKED_DAY ? " dayhit" : ""}${e.club ? " fromclub" : ""}${e.closed ? " closedev" : ""}" data-evname="${esc(e.n)}" data-evdate="${esc(e.d)}">
     ${chipChanged ? `<div class="chipnote">changed — was “${esc(prevChip)}”, now “${esc(pr.label)}”</div>` : ""}
       <div class="evtop"><span class="evdate">${fmtShort(e.d)}<i class="dow">${fmtDay(e.d)}</i></span><span class="evtier">${esc(e.t)}</span>
