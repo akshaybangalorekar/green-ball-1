@@ -258,6 +258,13 @@
   .regcount { font-family: var(--mono); font-size: 10px; background: rgba(107,63,160,.14);
     color: #6b3fa0; padding: 1px 6px; border-radius: 6px; margin-left: 4px; }
   .reglist { margin: 6px 0 0; display: grid; gap: 8px; }
+  .regacts { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 7px; align-items: center; }
+  .regscore { width: 92px; height: 28px; border: 1px solid var(--line); border-radius: 8px; padding: 0 8px;
+    font-family: var(--mono); font-size: 11px; }
+  .actbtn { font-size: 10.5px; padding: 6px 9px; border-radius: 8px; border: 1px solid var(--line);
+    background: var(--surface-2); color: var(--ink); cursor: pointer; }
+  .actbtn.ok { background: rgba(46,158,91,.14); color: #1f7a48; border-color: rgba(46,158,91,.3); }
+  .actbtn.no { background: rgba(90,102,96,.08); color: #7c8b83; }
   .regitem { border-left: 2px solid rgba(107,63,160,.35); padding-left: 9px; }
   .regname { font-size: 13.5px; line-height: 1.35; }
   .regmeta { font-family: var(--mono); font-size: 10.5px; letter-spacing: .04em; color: var(--ink-dim);
@@ -1759,6 +1766,7 @@ function localSnapshot() {
     homeSet: getHomeSet(),
     clubs: getClubs(),
     pinned: PINNED,
+    scores: SCORES,
     links: (() => { try { return JSON.parse(localStorage.getItem("em-gb1-links") || "[]"); } catch (e) { return []; } })(),
     categories: (() => { try { return JSON.parse(localStorage.getItem("em-gb1-categories") || "{}"); } catch (e) { return {}; } })(),
     teamName: (() => { try { return localStorage.getItem("em-gb1-team") || null; } catch (e) { return null; } })(),
@@ -1788,6 +1796,7 @@ function applySnapshot(s) {
     if (s.homeSet) setHomeSet(s.homeSet);
     if (Array.isArray(s.clubs)) setClubs(s.clubs);
     if (s.pinned && typeof s.pinned === "object") { PINNED = s.pinned; savePinned(); }
+    if (s.scores && typeof s.scores === "object") { SCORES = s.scores; saveScores(); }
     localStorage.setItem("em-gb1-updated", s.updated || "");
   } catch (e) {}
 }
@@ -1993,6 +2002,10 @@ const toggleEntered = (n) => {
 const PIN_KEY2 = "em-gb1-pinned";
 let PINNED = (() => { try { return JSON.parse(localStorage.getItem(PIN_KEY2) || "{}"); } catch (e) { return {}; } })();
 const savePinned = () => { try { localStorage.setItem(PIN_KEY2, JSON.stringify(PINNED)); } catch (e) {} };
+const SCORE_KEY = "em-gb1-scores";
+let SCORES = (() => { try { return JSON.parse(localStorage.getItem(SCORE_KEY) || "{}"); } catch (e) { return {}; } })();
+const saveScores = () => { try { localStorage.setItem(SCORE_KEY, JSON.stringify(SCORES)); } catch (e) {} };
+const outcomeOf = (n) => (SCORES[n] || {}).outcome || "";
 const TRACK_KEY = "em-gb1-track";
 let TRACKED = localStorage.getItem(TRACK_KEY) || "Atharv Bangalorekar";
 
@@ -2721,10 +2734,20 @@ function viewPathway() {
     ? `<div class="vnode reg"><span class="vdot"></span>
         <b>Registered <span class="regcount">${enteredUp.length}</span></b>
         <div class="reglist">
-          ${enteredUp.map((e) => `<div class="regitem">
+          ${enteredUp.map((e) => {
+            const sc = SCORES[e.n] || {};
+            const oc = sc.outcome || "";
+            return `<div class="regitem">
             <div class="regname">${esc(e.n.split("\u2014")[0].trim())}</div>
-            <div class="regmeta">${fmtShort(e.d)} ${fmtDay(e.d)}${e.s ? " · " + esc(e.s) : ""}${e.dr ? " · " + esc(e.dr) : ""}</div>
-          </div>`).join("")}
+            <div class="regmeta">${fmtShort(e.d)} ${fmtDay(e.d)}${e.s ? " · " + esc(e.s) : ""}${e.dr ? " · " + esc(e.dr) : ""}${oc ? " · " + esc(oc) : ""}</div>
+            <div class="regacts">
+              <input class="regscore" data-sc="${esc(e.n)}" placeholder="6-2 6-3" value="${esc(sc.score || "")}">
+              <button class="actbtn ok" data-out="${esc(e.n)}" data-val="won">Won</button>
+              <button class="actbtn" data-out="${esc(e.n)}" data-val="withdrew">Withdrew</button>
+              <button class="actbtn no" data-out="${esc(e.n)}" data-val="eliminated">Eliminated</button>
+            </div>
+          </div>`;
+          }).join("")}
         </div>
       </div>`
     : "";
@@ -4430,7 +4453,24 @@ pullPublic();
 if (syncToken()) checkSync();
 setInterval(() => { if (!document.hidden) { pullPublic(); checkReminders(); } }, 60000);
 checkReminders();
+document.addEventListener("change", (ev) => {
+  const i = ev.target && ev.target.closest ? ev.target.closest("[data-sc]") : null;
+  if (!i) return;
+  const n = i.dataset.sc;
+  SCORES[n] = { ...(SCORES[n] || {}), score: (i.value || "").trim() };
+  saveScores(); schedulePush(); renderAll();
+  showToast("Score saved");
+}, true);
+
 document.addEventListener("click", (ev) => {
+  const o = ev.target && ev.target.closest ? ev.target.closest("[data-out]") : null;
+  if (o) {
+    const n = o.dataset.out;
+    SCORES[n] = { ...(SCORES[n] || {}), outcome: o.dataset.val };
+    saveScores(); schedulePush(); renderAll();
+    showToast(o.dataset.val === "won" ? "Marked won" : o.dataset.val === "withdrew" ? "Marked withdrew" : "Marked eliminated");
+    return;
+  }
   const b = ev.target && ev.target.closest ? ev.target.closest("#helpLinkAdd") : null;
   if (!b) return;
   const inp = document.getElementById("helpLink");
