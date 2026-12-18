@@ -3117,6 +3117,11 @@ function viewPathway() {
     return end != null && (todayMs - end) < 7 * 86400000;
   }));
   const autoCounted = pendingAll.filter((k) => !pendingEvents.has(k));
+  // only finished events need a score — a future booking is not a to-do
+  const flagCount = pendingAll.filter((k) => {
+    const end = evEnd(k);
+    return end != null && end <= todayMs;
+  }).length;
   const seen = new Set();
   const M = [...(window.__matches || []), ...typed].filter((m) => {
     if (pendingEvents.has(m.event)) return false;
@@ -3227,7 +3232,7 @@ function viewPathway() {
   return dash
     + fold("events", "All events", `${up.length} ahead`, evBody, false)
     + fold("perf", "My performance",
-      `${Math.round(overallLast3 / 10)} IN 10${pendingAll.length ? ` · <span class="needflag">⚠ ${pendingAll.length}</span>` : ""}`,
+      `${Math.round(overallLast3 / 10)} IN 10${flagCount ? ` · <span class="needflag">⚠ ${flagCount}</span>` : ""}`,
       formCard + matchesCard, false)
 
     + fold("ladder", "The Ladder", `${MY_UTR != null ? MY_UTR.toFixed(1) : "—"} UTR · ${esc(STAGES[stageIndex(MY_UTR || 0)].name)}`, ladderCard(up), false)
