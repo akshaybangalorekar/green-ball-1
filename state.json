@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T09:37:53.344Z",
+ "updated": "2026-12-18T18:47:29.676Z",
  "entered": {
   "2026 OC JC Bulleen Tennis Club Summer Tournament": "2026-12-08",
   "2026 J125 Dingley Tournament": "2026-12-08",
@@ -87,7 +87,8 @@
    "matches": [
     {
      "label": "8-3",
-     "score": "Semi Final"
+     "score": "Semi Final",
+     "date": "2026-12-18"
     },
     {
      "label": "",
