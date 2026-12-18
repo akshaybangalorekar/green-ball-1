@@ -3115,20 +3115,26 @@ function viewPathway() {
     const end = evEnd(k);
     return end != null && (todayMs - end) < 7 * 86400000;
   }));
+  const words = (x) => String(x || "").toLowerCase().match(/[a-z]+|\d{4}/g) || [];
+  const STOP = new Set(["club", "tennis", "the", "and", "of", "tournament", "championships", "championship", "series"]);
+  const key = (x) => words(x).filter((w) => !STOP.has(w));
   const isPendingEvent = (name) => {
-    const n = norm(name);
-    if (!n) return false;
-    for (const k of pendingAll) {
-      const kn = norm(k);
-      if (kn && (kn === n || kn.includes(n) || n.includes(kn))) return true;
-    }
-    return false;
+    const a = key(name);
+    if (!a.length) return false;
+    return pendingAll.some((k) => {
+      const b = key(k);
+      const yearA = a.find((w) => /^\d{4}$/.test(w));
+      const yearB = b.find((w) => /^\d{4}$/.test(w));
+      if (yearA && yearB && yearA !== yearB) return false;      // 2025 is not 2026
+      return a.some((w) => b.includes(w) && !/^\d{4}$/.test(w));
+    });
   };
   const autoCounted = pendingAll.filter((k) => !pendingEvents.has(k));
   // only finished events need a score — a future booking is not a to-do
   const flagCount = pendingAll.filter((k) => {
     const end = evEnd(k);
-    return end != null && (todayMs - end) > 7 * 86400000;   // a week clear of its last date
+    const hasScores = ((SCORES[k] || {}).matches || []).some((m) => m.score);
+    return end != null && (todayMs - end) > 7 * 86400000 && !hasScores;
   }).length;
   const seen = new Set();
   const M = [...(window.__matches || []), ...typed].filter((m) => {
