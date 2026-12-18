@@ -263,6 +263,8 @@
   .stats3 b { display: block; font-size: 17px; font-family: var(--display); color: var(--ink); }
   .stats3 i { font-style: normal; font-family: var(--mono); font-size: 8.5px; letter-spacing: .04em;
     text-transform: uppercase; color: var(--ink-dim); }
+  .evscroll { max-height: 70vh; overflow-y: auto; }
+  .scroller { max-height: 330px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
   .formbig { font-size: 27px; font-weight: 800; color: var(--ink); margin: 0; line-height: 1.15; }
   .band { margin: 0 0 14px; }
   .brow { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
@@ -2952,7 +2954,9 @@ function viewPathway() {
   const _sameHarvest = _seenAll.stamp === _stamp;
   let chipDirty = false;
 
-  const evBody = calBar + (running ? "" : pullLine) + homeNote + runChip + hiddenNote + shown.map((e) => {
+  const EV_LIMIT = 10;
+  const evBody = calBar + (running ? "" : pullLine) + homeNote + runChip + hiddenNote
+    + `<div class="scroller evscroll">` + shown.slice(0, EV_LIMIT).map((e) => {
     const whyLabel = (r) => {
       if (!r) return null;
       if (/^only \d+U$/.test(r)) return { label: r.replace("only ", "") + " only", cls: "no" };
@@ -3119,19 +3123,21 @@ function viewPathway() {
         : `<div class="bbar"><span class="bwho">Last 3 events</span><div class="btrack"><div class="bfill" style="width:${last}%;background:${tint}"></div></div></div>`}
     </div>`;
   };
-  const formCard = M.length ? `<div class="card">
+  const formCard = M.length ? `<details class="fold"><summary>How he is doing</summary><div class="fbody">
     <p class="label">How he is doing</p>
-    <p class="formbig">${Math.round(overallLast3 / 10)} games in 10 now</p>
-    <p class="caption" style="margin:2px 0 14px">Across his last 3 events. Over all his events he wins ${Math.round(overallNow / 10)} in 10.</p>
+    <p class="formbig">${Math.round(overallLast3 / 10)} in 10</p>
+    <p class="caption" style="margin:2px 0 2px">games won in his last 3 events.</p>
+    <p class="caption" style="margin:0 0 14px">Across all his events: ${Math.round(overallNow / 10)} in 10.</p>
     ${bandRow("Below his level", "below", "#9dbfe0")}
     ${bandRow("At his level", "at", "#6d9ecb")}
     ${bandRow("Above his level", "above", "#2f6fb5")}
-  </div>` : "";
+  </div></details>` : "";
 
   const ballSvg = (c) => `<svg width="13" height="13" style="color:${c === "yellow" ? "#e0b83c" : c === "green" ? "#3fae63" : "#b9c6bd"};flex:0 0 auto" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="M3 4.5c3.2 2.4 5 6 5.4 12M17 15.5c-3.2-2.4-5-6-5.4-12" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg>`;
-  const matchesCard = M.length ? `<div class="card">
+  const matchesCard = M.length ? `<details class="fold"><summary>His matches</summary><div class="fbody">
     <p class="label">His matches</p>
-    ${byEvent.map((e, i) => {
+    <div class="scroller">
+    ${byEvent.slice(0, 5).map((e, i) => {
       const wins = e.ms.filter((m) => m.res === "W").length;
       const open = window.__openEv === e.name;
       const ds = e.ms.map((m) => m.d).sort();
@@ -3151,7 +3157,9 @@ function viewPathway() {
           ${ballSvg((m.ball || "").toLowerCase())}</div>`).join("")}</div>` : ""}
       </div>`;
     }).join("")}
-  </div>` : "";
+    </div>
+    ${byEvent.length > 5 ? `<p class="caption" style="margin:8px 0 0">${byEvent.length - 5} more — scroll inside the card.</p>` : ""}
+  </div></details>` : "";
 
   return dash
     + formCard
