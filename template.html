@@ -263,7 +263,7 @@
   .stats3 b { display: block; font-size: 17px; font-family: var(--display); color: var(--ink); }
   .stats3 i { font-style: normal; font-family: var(--mono); font-size: 8.5px; letter-spacing: .04em;
     text-transform: uppercase; color: var(--ink-dim); }
-  .evscroll { max-height: 460px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+  .evscroll { max-height: 760px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
   .subcard { margin-top: 4px; }
   .subfold { margin-top: 14px; border-top: 1px solid var(--line-soft); padding-top: 12px; }
   .subfold > summary { font-family: var(--display); font-size: 15px; font-weight: 700; color: var(--ink);
@@ -3143,7 +3143,7 @@ function viewPathway() {
   </div>` : "";
 
   const ballSvg = (c) => `<svg width="13" height="13" style="color:${c === "yellow" ? "#e0b83c" : c === "green" ? "#3fae63" : "#b9c6bd"};flex:0 0 auto" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="M3 4.5c3.2 2.4 5 6 5.4 12M17 15.5c-3.2-2.4-5-6-5.4-12" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg>`;
-  const matchesCard = M.length ? `<details class="subfold"><summary>His matches</summary>
+  const matchesCard = M.length ? `<details class="subfold"${window.__matchesOpen ? " open" : ""} data-mopen="1"><summary>His matches</summary>
     <p class="label">His matches</p>
     <div class="scroller">
     ${byEvent.slice(0, 5).map((e, i) => {
@@ -3173,25 +3173,9 @@ function viewPathway() {
 
   return dash
     + fold("events", "All events", `${up.length} ahead`, evBody, false)
-    + `<div class="card"><p class="label">My performance</p>${formCard}${matchesCard}</div>`
-    + fold("matches", "My Score Card", `${t.w}W · ${t.l}L`,
-        `<p class="label">His UTR over time</p>
-        ${historySVG()}
-        ${(() => {
-          const h = utrDaily();
-          if (h.length < 2) return "";
-          const first = h[0], last = h[h.length - 1];
-          const months = Math.max(1, Math.round((new Date(last.d) - new Date(first.d)) / 2629800000));
-          const gain = last.v - first.v;
-          const perYear = (gain / months) * 12;
-          const toGo = (2.5 - last.v);
-          const eta = perYear > 0.01 ? Math.max(1, Math.round((toGo / perYear) * 12)) : null;
-          return `<p class="projnote">${gain >= 0 ? "+" : ""}${gain.toFixed(1)} in ${months} month${months === 1 ? "" : "s"}
-            · about ${perYear >= 0 ? "+" : ""}${perYear.toFixed(1)} a year${eta ? ` — 2.5 is roughly ${eta} months away` : ""}.</p>`;
-        })()}
-        <p class="label" style="margin-top:18px">His record</p>
-        ${matchBody}
-`, false)
+    + `<details class="fold"${window.__perfOpen ? " open" : ""} data-perf="1"><summary>My performance</summary><div class="fbody">
+        <p class="label">My performance</p>${formCard}${matchesCard}</div></details>`
+
     + fold("ladder", "The Ladder", `${MY_UTR != null ? MY_UTR.toFixed(1) : "—"} UTR · ${esc(STAGES[stageIndex(MY_UTR || 0)].name)}`, ladderCard(up), false)
     + `<p class="plansrc">Drive times are estimates from Carnegie 3163. Confirm every deadline on the tournament page before paying.</p>`;
 }
@@ -4694,6 +4678,13 @@ function openScoreSheet(n) {
     };
   });
 }
+
+document.addEventListener("toggle", (ev) => {
+  const t = ev.target;
+  if (!t || !t.dataset) return;
+  if (t.dataset.perf) window.__perfOpen = t.open;
+  if (t.dataset.mopen) window.__matchesOpen = t.open;
+}, true);
 
 document.addEventListener("click", (ev) => {
   const mv = ev.target && ev.target.closest ? ev.target.closest("[data-mev]") : null;
