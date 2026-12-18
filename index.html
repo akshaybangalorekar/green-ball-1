@@ -3109,8 +3109,8 @@ function viewPathway() {
     const d = [ev && ev.d, ...rows].filter(Boolean).sort().pop();
     return d ? new Date(d).getTime() : null;
   };
-  const pendingAll = Object.keys(SCORES || {})
-    .filter((k) => isEntered(k) && !(SCORES[k] || {}).outcome);
+  const pendingAll = Object.keys(ENTERED || {})
+    .filter((k) => !(SCORES[k] || {}).outcome);
   // held back only while it could still be running — 7 days past its last date
   const pendingEvents = new Set(pendingAll.filter((k) => {
     const end = evEnd(k);
