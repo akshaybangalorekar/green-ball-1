@@ -287,6 +287,7 @@
   .crow em { font-style: normal; font-family: var(--mono); font-size: 10px; color: var(--ink); text-align: right; }
   .formbig { font-size: 27px; font-weight: 800; color: var(--ink); margin: 0; line-height: 1.15; }
   .band { margin: 0 0 14px; }
+  .bcups { font-size: 11px; letter-spacing: .5px; flex: 1 1 auto; white-space: nowrap; overflow: hidden; }
   .brow { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
   .brow b { font-size: 13px; color: var(--ink); }
   .brow em { font-style: normal; font-family: var(--mono); font-size: 10px; color: var(--ink-dim); }
@@ -3131,11 +3132,17 @@ function viewPathway() {
   };
   const autoCounted = pendingAll.filter((k) => !pendingEvents.has(k));
   // only finished events need a score — a future booking is not a to-do
-  const flagCount = pendingAll.filter((k) => {
-    const end = evEnd(k);
-    const hasScores = ((SCORES[k] || {}).matches || []).some((m) => m.score);
-    return end != null && (todayMs - end) > 7 * 86400000 && !hasScores;
-  }).length;
+  const stillIn = (k) => {
+    const rows = ((SCORES[k] || {}).matches || []).filter((m) => m.score);
+    const hist = (window.__matches || []).filter((m) => isPendingEvent(k) && m.event === m.event);
+    if (!rows.length) return true;                    // nothing entered at all
+    const last = rows[rows.length - 1];
+    const nums = (String(last.score).match(/\d+/g) || []).map(Number);
+    let mine = 0, theirs = 0;
+    for (let i = 0; i + 1 < nums.length; i += 2) { mine += nums[i]; theirs += nums[i + 1]; }
+    return mine > theirs;                             // last match won — still going
+  };
+  const flagCount = pendingAll.filter((k) => stillIn(k)).length;
   const seen = new Set();
   const M = [...(window.__matches || []), ...typed].filter((m) => {
     if (pendingEvents.has(m.event)) return false;
@@ -3189,8 +3196,16 @@ function viewPathway() {
     const all = pctFor(key, false), last = pctFor(key, true);
     if (all == null && last == null) return "";
     const none = last == null;
+    const medals = byEvent.filter((e) => {
+      const bands = e.ms.map(bandOf).filter(Boolean);
+      if (!bands.length) return false;
+      const top = bands.sort((x, y) => bands.filter((b) => b === y).length - bands.filter((b) => b === x).length)[0];
+      if (top !== key) return false;
+      return e.ms.every((m) => m.res === "W") || e.ms.some((m) => String(m.round || "").toLowerCase().includes("final") || String(m.round || "").toLowerCase().includes("semi"));
+    }).map((e) => (e.ms.every((m) => m.res === "W") ? "🏆"
+      : e.ms.some((m) => { const r = String(m.round || "").toLowerCase(); return r.includes("final") && !r.includes("semi"); }) ? "🥇" : "🥈")).join("");
     return `<div class="band">
-      <div class="brow"><b>${label}</b><em>${all != null ? all : "—"}%${(!none && all != null && last !== all) ? " → " + last + "%" : ""}</em></div>
+      <div class="brow"><b>${label}</b><span class="bcups">${medals}</span><em>${all != null ? all : "—"}%${(!none && all != null && last !== all) ? " → " + last + "%" : ""}</em></div>
       <div class="bbar"><span class="bwho">All events</span><div class="btrack"><div class="bfill" style="width:${all || 0}%;background:${tint}"></div></div></div>
       ${none ? `<p class="bnote">None of his last 3 events was at this level.</p>`
         : `<div class="bbar"><span class="bwho">Last 3 events</span><div class="btrack"><div class="bfill" style="width:${last}%;background:${tint}"></div></div></div>`}
