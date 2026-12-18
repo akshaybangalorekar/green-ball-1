@@ -3107,9 +3107,10 @@ function viewPathway() {
     if (!e) { e = { name: m.event, ms: [] }; byEvent.push(e); }
     e.ms.push(m);
   });
+  byEvent.forEach((e) => e.ms.sort((x, y) => (x.d < y.d ? 1 : x.d > y.d ? -1 : 0)));
   byEvent.sort((a, b) => {
-    const da = a.ms.map((m) => m.d).sort()[0], db = b.ms.map((m) => m.d).sort()[0];
-    return da < db ? 1 : da > db ? -1 : 0;   // newest first, so the year groups fall in order
+    const da = a.ms[0].d, db = b.ms[0].d;    // each event's latest match
+    return da < db ? 1 : da > db ? -1 : 0;   // newest at the top, oldest at the bottom
   });
   const last3 = byEvent.slice(0, 3).map((e) => e.name);
   const pctFor = (band, onlyLast3) => {
@@ -3171,7 +3172,7 @@ function viewPathway() {
       </div>`;
     }).join("")}
     </div>
-    ${byEvent.length > 5 ? `<p class="caption" style="margin:8px 0 0">${byEvent.length - 5} more — scroll inside the card.</p>` : ""}
+
   </details>` : "";
 
   return dash
