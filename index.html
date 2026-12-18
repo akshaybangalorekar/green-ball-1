@@ -3157,7 +3157,7 @@ function viewPathway() {
   };
   const formCard = M.length ? `<div class="subcard">
     <div class="kpi">
-      <div class="krow"><span>Games won</span><b>${Math.round(overallLast3 / 10)} in 10</b></div>
+      <div class="krow"><span>Events won</span><b>${byEvent.filter((e) => e.ms.every((m) => m.res === "W")).length} of ${byEvent.length}</b></div>
       <div class="krow"><span>Matches won</span><b>${M.filter((m) => m.res === "W").length} of ${M.length}</b></div>
     </div>
     <div class="cmp">
