@@ -291,6 +291,8 @@
   .mpill { font-family: var(--mono); font-size: 8.5px; text-transform: uppercase; border-radius: 99px; padding: 2px 7px; }
   .mpill.w { background: rgba(46,158,91,.14); color: #1f7a48; }
   .mpill.l { background: rgba(47,111,181,.10); color: #2f6fb5; }
+  .lvl { font-family: var(--mono); font-size: 8px; letter-spacing: .04em; text-transform: uppercase;
+    color: #fff; border-radius: 99px; padding: 2px 7px; flex: 0 0 auto; }
   .mevchev { font-family: var(--mono); font-size: 11px; color: var(--ink-dim); }
   .mevrounds { margin-top: 9px; border-top: 1px dashed var(--line); padding-top: 8px; }
   .mround { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; padding: 5px 0; }
@@ -3169,9 +3171,16 @@ function viewPathway() {
           </div>
           <span class="mevchev">${open ? "▾" : "▸"}</span>
         </div>
-        ${open ? `<div class="mevrounds">${e.ms.map((m) => `<div class="mround">
-          <i>${fmtShort(m.d)} ${String(m.d).slice(0, 4)} · ${m.res}</i><span>${esc(m.score)} · ${esc(m.opp)}</span>
-          ${ballSvg((m.ball || "").toLowerCase())}</div>`).join("")}</div>` : ""}
+        ${open ? `<div class="mevrounds">${e.ms.map((m) => {
+          const bd = bandOf(m);
+          const bc = bd === "below" ? "#9dbfe0" : bd === "at" ? "#6d9ecb" : bd === "above" ? "#2f6fb5" : "#b9c6bd";
+          const bl = bd === "below" ? "below" : bd === "at" ? "at level" : bd === "above" ? "above" : "not rated";
+          return `<div class="mround">
+          <i>${fmtShort(m.d)} ${String(m.d).slice(0, 4)} · ${m.res}</i>
+          <span>${esc(m.score)} · ${esc(m.opp)}</span>
+          <span class="lvl" style="background:${bc}">${bl}</span>
+          ${ballSvg((m.ball || "").toLowerCase())}</div>`;
+        }).join("")}</div>` : ""}
       </div>`;
     }).join("")}
     </div>
