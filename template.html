@@ -3184,8 +3184,6 @@ function viewPathway() {
       <div class="krow"><span>Events won</span><b>${byEvent.filter((e) => e.ms.every((m) => m.res === "W")).length} of ${byEvent.length}</b></div>
       <div class="krow"><span>Matches won</span><b>${M.filter((m) => m.res === "W").length} of ${M.length}</b></div>
     </div>
-    ${autoCounted.length ? `<p class="bnote" style="margin:0 0 12px">${autoCounted.length} event
-      counted automatically because its dates passed — tap it to correct the outcome if that's wrong.</p>` : ""}
     ${bandRow("Below his level", "below", "#9dbfe0")}
     ${bandRow("At his level", "at", "#6d9ecb")}
     ${bandRow("Above his level", "above", "#2f6fb5")}
@@ -3228,7 +3226,9 @@ function viewPathway() {
 
   return dash
     + fold("events", "All events", `${up.length} ahead`, evBody, false)
-    + fold("perf", "My performance", `${Math.round(overallLast3 / 10)} IN 10`, formCard + matchesCard, false)
+    + fold("perf", "My performance",
+      `${Math.round(overallLast3 / 10)} IN 10${pendingAll.length ? ` · <span class="needflag">⚠ ${pendingAll.length}</span>` : ""}`,
+      formCard + matchesCard, false)
 
     + fold("ladder", "The Ladder", `${MY_UTR != null ? MY_UTR.toFixed(1) : "—"} UTR · ${esc(STAGES[stageIndex(MY_UTR || 0)].name)}`, ladderCard(up), false)
     + `<p class="plansrc">Drive times are estimates from Carnegie 3163. Confirm every deadline on the tournament page before paying.</p>`;
