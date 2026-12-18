@@ -3176,7 +3176,7 @@ function viewPathway() {
           const bc = bd === "below" ? "#9dbfe0" : bd === "at" ? "#6d9ecb" : bd === "above" ? "#2f6fb5" : "#b9c6bd";
           const bl = bd === "below" ? "below" : bd === "at" ? "at level" : bd === "above" ? "above" : "not rated";
           return `<div class="mround">
-          <i>${fmtShort(m.d)} ${String(m.d).slice(0, 4)} · ${m.res}</i>
+          <i>${fmtShort(m.d)} ${String(m.d).slice(0, 4)} · ${m.res}${m.round ? " · " + esc(m.round) : ""}</i>
           <span>${esc(m.score)} · ${esc(m.opp)}</span>
           <span class="lvl" style="background:${bc}">${bl}</span>
           ${ballSvg((m.ball || "").toLowerCase())}</div>`;
