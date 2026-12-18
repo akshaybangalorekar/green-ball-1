@@ -783,6 +783,38 @@ run_report = {
                for e in events if e.get("dropped")][:80],
 }
 
+
+# --- Tennis Australia competitive play calendar -----------------------------
+# The finder caps at 40 results per query and gives no end date. The calendar
+# is a plain table: start, end, venue, state and the ball series.
+try:
+    import ta_calendar
+    _cal = ta_calendar.parse(ta_calendar.fetch())
+except Exception as _exc:
+    _cal = []
+    print("calendar skipped:", type(_exc).__name__, str(_exc)[:60])
+
+if _cal:
+    _have = {re.sub(r"[^a-z0-9]+", "", e["name"].lower()) for e in events}
+    _added = 0
+    for _r in _cal:
+        if _r.get("state") and _r["state"] != "VIC":
+            continue                      # Melbourne journey stays Victorian
+        if _r.get("ball") in ("orange", "red"):
+            continue                      # not his level yet
+        _key = re.sub(r"[^a-z0-9]+", "", _r["n"].lower())
+        if _key in _have:
+            continue
+        _have.add(_key)
+        events.append({
+            "name": _r["n"], "src": "ta", "d": _r["d"], "end": _r.get("end") or "",
+            "s": _r.get("venue") or "", "ball": _r.get("ball") or "",
+            "series": _r.get("series") or "", "state": _r.get("state") or "",
+            "dr": "", "url": "", "dropped": None, "calendar": True,
+        })
+        _added += 1
+    print("calendar added:", _added, "of", len(_cal), "rows")
+
 out = {"generated": datetime.datetime.utcnow().isoformat(timespec="seconds") + "Z",
        "count": len(events),
        "dropped": sum(1 for e in events if e.get("dropped")),
