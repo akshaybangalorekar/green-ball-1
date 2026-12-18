@@ -314,6 +314,11 @@
   .mround i { font-style: normal; font-family: var(--mono); font-size: 9px; color: var(--ink-dim); min-width: 66px; }
   .regacts { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 7px; align-items: center; }
   .srow { display: flex; gap: 8px; margin-bottom: 8px; }
+  .sfield { display: flex; flex-direction: column; gap: 3px; }
+  .sfield span { font-family: var(--mono); font-size: 8.5px; letter-spacing: .04em;
+    text-transform: uppercase; color: var(--ink-dim); }
+  .sfield input { height: 30px; border: 1px solid var(--line); border-radius: 8px; padding: 0 8px;
+    font-size: 11px; background: var(--surface-2); }
   .srow2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 8px; }
   .sname { height: 30px; border: 1px solid var(--line); border-radius: 8px; padding: 0 9px; font-size: 12px; }
   .sdate { height: 30px; border: 1px solid var(--line); border-radius: 8px; padding: 0 4px; font-size: 10px; }
@@ -3105,6 +3110,8 @@ function viewPathway() {
   // in the historical record.
   const todayMs = new Date(todayISO()).getTime();
   const evEnd = (k) => {
+    const stated = (SCORES[k] || {}).end;
+    if (stated) return new Date(stated).getTime();
     const ev = (liveEvents() || []).find((x) => x.n === k);
     const rows = ((SCORES[k] || {}).matches || []).map((m) => m.date).filter(Boolean);
     const d = [ev && ev.d, ...rows].filter(Boolean).sort().pop();
@@ -4740,6 +4747,12 @@ function openScoreSheet(n) {
     <button class="ovclose" data-close="1" aria-label="Close">×</button>
     <h3>${esc(n.split("\u2014")[0].trim())}</h3>
     <p class="caption" style="margin:0 0 10px">One row per match. Edit the label or the score, then tap away to save.</p>
+    <div class="srow2" style="grid-template-columns:1fr 1fr">
+      <label class="sfield"><span>Event ends</span>
+        <input type="date" id="evEnd" value="${esc((SCORES[n] || {}).end || "")}"></label>
+      <label class="sfield"><span>Outcome</span>
+        <input value="${esc((SCORES[n] || {}).outcome || "not marked")}" readonly></label>
+    </div>
     <div id="scoreRows">
       ${rows.map((m, i) => `<div class="srow2">
         <input class="slabel" data-sl="${i}" value="${esc(m.label || "")}" placeholder="Round 1">
