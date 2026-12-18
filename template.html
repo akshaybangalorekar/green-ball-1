@@ -297,7 +297,8 @@
   .mround i { font-style: normal; font-family: var(--mono); font-size: 9px; color: var(--ink-dim); min-width: 66px; }
   .regacts { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 7px; align-items: center; }
   .srow { display: flex; gap: 8px; margin-bottom: 8px; }
-  .srow2 { display: grid; grid-template-columns: 1fr 108px 92px 54px; gap: 6px; margin-bottom: 8px; }
+  .srow2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 8px; }
+  .sname { height: 30px; border: 1px solid var(--line); border-radius: 8px; padding: 0 9px; font-size: 12px; }
   .sdate { height: 30px; border: 1px solid var(--line); border-radius: 8px; padding: 0 4px; font-size: 10px; }
   .sutr { height: 30px; border: 1px solid var(--line); border-radius: 8px; padding: 0 6px;
     font-family: var(--mono); font-size: 11px; text-align: center; }
@@ -3056,7 +3057,9 @@ function viewPathway() {
   const typed = [];
   Object.keys(SCORES || {}).forEach((evName) => {
     const rec = SCORES[evName] || {};
+    if (!rec.outcome) return;                 // nothing counts until Won or Eliminated
     (rec.matches || []).forEach((m) => {
+      if (!m.opp || !m.opp.trim()) return;    // a match needs a name
       const nums = (String(m.score || "").match(/\d+/g) || []).map(Number);
       if (nums.length < 2) return;
       let mine = 0, theirs = 0;
@@ -3069,10 +3072,10 @@ function viewPathway() {
       typed.push({
         d: (m.date || fallback),
         event: evName,
-        opp: m.opp || "opponent",
+        opp: m.opp.trim(),
         oppUtr: m.oppUtr || "",
         score: m.score,
-        res: mine > theirs ? "W" : mine < theirs ? "L" : "A",
+        res: rec.outcome === "won" ? "W" : rec.outcome === "eliminated" ? "L" : "A",
         ball: (ev && ev.ball) || "",
         typed: true,
       });
@@ -4634,6 +4637,7 @@ function openScoreSheet(n) {
     <div id="scoreRows">
       ${rows.map((m, i) => `<div class="srow2">
         <input class="slabel" data-sl="${i}" value="${esc(m.label || "")}" placeholder="Round 1">
+        <input class="sname" data-sn="${i}" value="${esc(m.opp || "")}" placeholder="Opponent name">
         <input class="sdate" data-sd="${i}" type="date" value="${esc(m.date || "")}">
         <input class="sscore" data-ss="${i}" value="${esc(m.score || "")}" placeholder="6-2 6-3">
         <input class="sutr" data-su="${i}" value="${esc(m.oppUtr || "")}" placeholder="UTR">
@@ -4651,6 +4655,14 @@ function openScoreSheet(n) {
       const i = Number(inp.dataset.sl);
       const m = [...((SCORES[n] || {}).matches || [])];
       m[i] = { ...(m[i] || {}), label: inp.value.trim() };
+      SCORES[n] = { ...(SCORES[n] || {}), matches: m }; saveScores(); schedulePush();
+    };
+  });
+  document.querySelectorAll("[data-sn]").forEach((inp) => {
+    inp.onchange = () => {
+      const i = Number(inp.dataset.sn);
+      const m = [...((SCORES[n] || {}).matches || [])];
+      m[i] = { ...(m[i] || {}), opp: inp.value.trim() };
       SCORES[n] = { ...(SCORES[n] || {}), matches: m }; saveScores(); schedulePush();
     };
   });
