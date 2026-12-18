@@ -3097,7 +3097,10 @@ function viewPathway() {
     if (!e) { e = { name: m.event, ms: [] }; byEvent.push(e); }
     e.ms.push(m);
   });
-  byEvent.sort((a, b) => (a.ms[0].d < b.ms[0].d ? 1 : -1));
+  byEvent.sort((a, b) => {
+    const da = a.ms.map((m) => m.d).sort()[0], db = b.ms.map((m) => m.d).sort()[0];
+    return da < db ? 1 : da > db ? -1 : 0;   // newest first, so the year groups fall in order
+  });
   const last3 = byEvent.slice(0, 3).map((e) => e.name);
   const pctFor = (band, onlyLast3) => {
     const arr = M.filter((m) => bandOf(m) === band && (!onlyLast3 || last3.includes(m.event)))
@@ -3141,7 +3144,8 @@ function viewPathway() {
       const wins = e.ms.filter((m) => m.res === "W").length;
       const open = window.__openEv === e.name;
       const ds = e.ms.map((m) => m.d).sort();
-      const range = ds[0] === ds[ds.length - 1] ? fmtShort(ds[0]) : fmtShort(ds[0]) + " – " + fmtShort(ds[ds.length - 1]);
+      const withYear = (x) => fmtShort(x) + " " + String(x).slice(0, 4);
+      const range = ds[0] === ds[ds.length - 1] ? withYear(ds[0]) : withYear(ds[0]) + " – " + withYear(ds[ds.length - 1]);
       return `<div class="mev">
         <div class="mevhead" data-mev="${esc(e.name)}">
           <div><div class="mevname">${esc(e.name)}</div>
@@ -3153,7 +3157,7 @@ function viewPathway() {
           <span class="mevchev">${open ? "▾" : "▸"}</span>
         </div>
         ${open ? `<div class="mevrounds">${e.ms.map((m) => `<div class="mround">
-          <i>${fmtShort(m.d)} · ${m.res}</i><span>${esc(m.score)} · ${esc(m.opp)}</span>
+          <i>${fmtShort(m.d)} ${String(m.d).slice(0, 4)} · ${m.res}</i><span>${esc(m.score)} · ${esc(m.opp)}</span>
           ${ballSvg((m.ball || "").toLowerCase())}</div>`).join("")}</div>` : ""}
       </div>`;
     }).join("")}
