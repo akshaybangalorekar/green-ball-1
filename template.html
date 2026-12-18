@@ -3149,12 +3149,14 @@ function viewPathway() {
       ...(window.__matches || []).filter((m) => m.event === k).map((m) => ({ d: m.d, score: m.score, res: m.res })),
     ].sort((a, b) => (a.d < b.d ? -1 : 1));
     if (!mine.length) return false;                   // nothing played — nothing to flag
-    const last = mine[mine.length - 1];
-    if (last.res) return last.res === "W";            // last recorded match won
-    const nums = (String(last.score).match(/\d+/g) || []).map(Number);
-    let w = 0, l = 0;
-    for (let i = 0; i + 1 < nums.length; i += 2) { w += nums[i]; l += nums[i + 1]; }
-    return w > l;
+    // he is only still in it if he has won every match recorded so far
+    return mine.every((m) => {
+      if (m.res) return m.res === "W";
+      const nums = (String(m.score).match(/\d+/g) || []).map(Number);
+      let w = 0, l = 0;
+      for (let i = 0; i + 1 < nums.length; i += 2) { w += nums[i]; l += nums[i + 1]; }
+      return w > l;
+    });
   };
   const flagCount = pendingAll.filter((k) => stillIn(k)).length;
   const seen = new Set();
