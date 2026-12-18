@@ -3143,22 +3143,11 @@ function viewPathway() {
   };
   const autoCounted = pendingAll.filter((k) => !pendingEvents.has(k));
   // only finished events need a score — a future booking is not a to-do
-  const stillIn = (k) => {
-    const mine = [
-      ...((SCORES[k] || {}).matches || []).filter((m) => m.score).map((m) => ({ d: m.date || "", score: m.score })),
-      ...(window.__matches || []).filter((m) => m.event === k).map((m) => ({ d: m.d, score: m.score, res: m.res })),
-    ].sort((a, b) => (a.d < b.d ? -1 : 1));
-    if (!mine.length) return false;                   // nothing played — nothing to flag
-    // he is only still in it if he has won every match recorded so far
-    return mine.every((m) => {
-      if (m.res) return m.res === "W";
-      const nums = (String(m.score).match(/\d+/g) || []).map(Number);
-      let w = 0, l = 0;
-      for (let i = 0; i + 1 < nums.length; i += 2) { w += nums[i]; l += nums[i + 1]; }
-      return w > l;
-    });
-  };
-  const flagCount = pendingAll.filter((k) => stillIn(k)).length;
+  // flag only a finished event whose score or outcome has not been marked
+  const flagCount = pendingAll.filter((k) => {
+    const end = evEnd(k);
+    return end != null && end <= todayMs;
+  }).length;
   const seen = new Set();
   const M = [...(window.__matches || []), ...typed].filter((m) => {
     if (pendingEvents.has(m.event)) return false;
