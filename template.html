@@ -263,6 +263,29 @@
   .stats3 b { display: block; font-size: 17px; font-family: var(--display); color: var(--ink); }
   .stats3 i { font-style: normal; font-family: var(--mono); font-size: 8.5px; letter-spacing: .04em;
     text-transform: uppercase; color: var(--ink-dim); }
+  .formbig { font-size: 27px; font-weight: 800; color: var(--ink); margin: 0; line-height: 1.15; }
+  .band { margin: 0 0 14px; }
+  .brow { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+  .brow b { font-size: 13px; color: var(--ink); }
+  .brow em { font-style: normal; font-family: var(--mono); font-size: 10px; color: var(--ink-dim); }
+  .bbar { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+  .bwho { font-family: var(--mono); font-size: 8.5px; color: var(--ink-dim); width: 74px; text-transform: uppercase; }
+  .btrack { flex: 1; height: 9px; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
+  .bfill { height: 100%; border-radius: 99px; }
+  .bnote { font-size: 11.5px; color: var(--ink-dim); margin: 2px 0 0; }
+  .mev { border-bottom: 1px solid var(--line-soft); padding: 11px 0; }
+  .mev:last-child { border-bottom: 0; }
+  .mevhead { display: flex; justify-content: space-between; align-items: center; gap: 10px; cursor: pointer; }
+  .mevname { font-size: 13px; color: var(--ink); font-weight: 600; }
+  .mevmeta { display: flex; align-items: center; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
+  .mevd { font-family: var(--mono); font-size: 9px; color: var(--ink-dim); text-transform: uppercase; }
+  .mpill { font-family: var(--mono); font-size: 8.5px; text-transform: uppercase; border-radius: 99px; padding: 2px 7px; }
+  .mpill.w { background: rgba(46,158,91,.14); color: #1f7a48; }
+  .mpill.l { background: rgba(47,111,181,.10); color: #2f6fb5; }
+  .mevchev { font-family: var(--mono); font-size: 11px; color: var(--ink-dim); }
+  .mevrounds { margin-top: 9px; border-top: 1px dashed var(--line); padding-top: 8px; }
+  .mround { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; padding: 5px 0; }
+  .mround i { font-style: normal; font-family: var(--mono); font-size: 9px; color: var(--ink-dim); min-width: 66px; }
   .regacts { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 7px; align-items: center; }
   .srow { display: flex; gap: 8px; margin-bottom: 8px; }
   .slabel { flex: 1 1 auto; min-width: 0; height: 30px; border: 1px solid var(--line); border-radius: 8px;
@@ -3016,7 +3039,91 @@ function viewPathway() {
     </details>`;
 
 
+  const M = (window.__matches || []).filter((m) => m.res && m.res !== "A");
+  const gPct = (m) => {
+    const a = (String(m.score || "").match(/\d+/g) || []).map(Number);
+    if (a.length < 2) return null;
+    let mine = 0, tot = 0;
+    for (let i = 0; i + 1 < a.length; i += 2) { mine += a[i]; tot += a[i] + a[i + 1]; }
+    return tot ? Math.round((mine / tot) * 100) : null;
+  };
+  const bandOf = (m) => {
+    const v = parseFloat(String(m.oppUtr || "").replace(/[^0-9.]/g, ""));
+    if (isNaN(v)) return null;
+    const me = MY_UTR || 2;
+    if (v < me - 0.4) return "below";
+    if (v > me + 0.4) return "above";
+    return "at";
+  };
+  const byEvent = [];
+  M.forEach((m) => {
+    let e = byEvent.find((x) => x.name === m.event);
+    if (!e) { e = { name: m.event, ms: [] }; byEvent.push(e); }
+    e.ms.push(m);
+  });
+  byEvent.sort((a, b) => (a.ms[0].d < b.ms[0].d ? 1 : -1));
+  const last3 = byEvent.slice(0, 3).map((e) => e.name);
+  const pctFor = (band, onlyLast3) => {
+    const arr = M.filter((m) => bandOf(m) === band && (!onlyLast3 || last3.includes(m.event)))
+      .map(gPct).filter((x) => x != null);
+    return arr.length ? Math.round(arr.reduce((a, b) => a + b, 0) / arr.length) : null;
+  };
+  const overallNow = (() => {
+    const arr = M.map(gPct).filter((x) => x != null);
+    return arr.length ? Math.round(arr.reduce((a, b) => a + b, 0) / arr.length) : 0;
+  })();
+  const overallLast3 = (() => {
+    const arr = M.filter((m) => last3.includes(m.event)).map(gPct).filter((x) => x != null);
+    return arr.length ? Math.round(arr.reduce((a, b) => a + b, 0) / arr.length) : 0;
+  })();
+  const bandRow = (label, key, tint) => {
+    const all = pctFor(key, false), last = pctFor(key, true);
+    if (all == null && last == null) return "";
+    const none = last == null;
+    return `<div class="band">
+      <div class="brow"><b>${label}</b><em>${all != null ? all : "—"}%${(!none && all != null && last !== all) ? " → " + last + "%" : ""}</em></div>
+      <div class="bbar"><span class="bwho">All events</span><div class="btrack"><div class="bfill" style="width:${all || 0}%;background:${tint}"></div></div></div>
+      ${none ? `<p class="bnote">None of his last 3 events was at this level.</p>`
+        : `<div class="bbar"><span class="bwho">Last 3 events</span><div class="btrack"><div class="bfill" style="width:${last}%;background:${tint}"></div></div></div>`}
+    </div>`;
+  };
+  const formCard = M.length ? `<div class="card">
+    <p class="label">How he is doing</p>
+    <p class="formbig">${Math.round(overallLast3 / 10)} games in 10 now</p>
+    <p class="caption" style="margin:2px 0 14px">Across his last 3 events. Over all his events he wins ${Math.round(overallNow / 10)} in 10.</p>
+    ${bandRow("Below his level", "below", "#9dbfe0")}
+    ${bandRow("At his level", "at", "#6d9ecb")}
+    ${bandRow("Above his level", "above", "#2f6fb5")}
+  </div>` : "";
+
+  const ballSvg = (c) => `<svg width="13" height="13" style="color:${c === "yellow" ? "#e0b83c" : c === "green" ? "#3fae63" : "#b9c6bd"};flex:0 0 auto" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="M3 4.5c3.2 2.4 5 6 5.4 12M17 15.5c-3.2-2.4-5-6-5.4-12" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg>`;
+  const matchesCard = M.length ? `<div class="card">
+    <p class="label">His matches</p>
+    ${byEvent.map((e, i) => {
+      const wins = e.ms.filter((m) => m.res === "W").length;
+      const open = window.__openEv === e.name;
+      const ds = e.ms.map((m) => m.d).sort();
+      const range = ds[0] === ds[ds.length - 1] ? fmtShort(ds[0]) : fmtShort(ds[0]) + " – " + fmtShort(ds[ds.length - 1]);
+      return `<div class="mev">
+        <div class="mevhead" data-mev="${esc(e.name)}">
+          <div><div class="mevname">${esc(e.name)}</div>
+            <div class="mevmeta"><span class="mevd">${range}</span>
+              ${e.ms.map((m) => `<span class="mpill ${m.res === "W" ? "w" : "l"}">${m.res} ${esc(m.score)}</span>`).join("")}
+              ${ballSvg((e.ms[0].ball || "").toLowerCase())}
+            </div>
+          </div>
+          <span class="mevchev">${open ? "▾" : "▸"}</span>
+        </div>
+        ${open ? `<div class="mevrounds">${e.ms.map((m) => `<div class="mround">
+          <i>${fmtShort(m.d)} · ${m.res}</i><span>${esc(m.score)} · ${esc(m.opp)}</span>
+          ${ballSvg((m.ball || "").toLowerCase())}</div>`).join("")}</div>` : ""}
+      </div>`;
+    }).join("")}
+  </div>` : "";
+
   return dash
+    + formCard
+    + matchesCard
     + fold("events", "All events", `${up.length} ahead`, evBody, false)
     + fold("matches", "My Score Card", `${t.w}W · ${t.l}L`,
         `<p class="label">His UTR over time</p>
@@ -4521,6 +4628,13 @@ function openScoreSheet(n) {
 }
 
 document.addEventListener("click", (ev) => {
+  const mv = ev.target && ev.target.closest ? ev.target.closest("[data-mev]") : null;
+  if (mv) {
+    const n = mv.dataset.mev;
+    window.__openEv = (window.__openEv === n) ? null : n;
+    renderAll();
+    return;
+  }
   const so = ev.target && ev.target.closest ? ev.target.closest("[data-scoreopen]") : null;
   if (so) { openScoreSheet(so.dataset.scoreopen); return; }
   const am = ev.target && ev.target.closest ? ev.target.closest("#addScoreRow") : null;
