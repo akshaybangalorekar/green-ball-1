@@ -2793,7 +2793,9 @@ function viewPathway() {
   const SOURCE = liveEvents() || [];
   const up = SOURCE.filter((e) => e.d >= today || isEntered(e.n)).sort((a, b) => (a.d < b.d ? -1 : a.d > b.d ? 1 : 0));
   const ok = up.filter((e) => !e.dropped && !PASSED.includes(e.n));   // eligible and not passed over
-  const enteredUp = ok.filter((e) => isEntered(e.n));
+  // every event you ticked — including ones that have passed but still need a result
+  const enteredAll = SOURCE.filter((e) => isEntered(e.n));
+  const enteredUp = enteredAll.filter((e) => e.d >= today || !(SCORES[e.n] || {}).outcome);
   window.__regMarks = enteredUp.map((e) => ({
     months: Math.max(0, (new Date(e.d) - new Date()) / (1000 * 60 * 60 * 24 * 30.44)),
   })).filter((m) => m.months <= 6);
