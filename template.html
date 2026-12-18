@@ -3175,7 +3175,6 @@ function viewPathway() {
 
   const ballSvg = (c) => `<svg width="13" height="13" style="color:${c === "yellow" ? "#e0b83c" : c === "green" ? "#3fae63" : "#b9c6bd"};flex:0 0 auto" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="M3 4.5c3.2 2.4 5 6 5.4 12M17 15.5c-3.2-2.4-5-6-5.4-12" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg>`;
   const matchesCard = M.length ? `<details class="subfold"${window.__matchesOpen ? " open" : ""} data-mopen="1"><summary>His matches</summary>
-    <p class="label">His matches</p>
     <div class="scroller">
     ${byEvent.map((e, i) => {
       const wins = e.ms.filter((m) => m.res === "W").length;
