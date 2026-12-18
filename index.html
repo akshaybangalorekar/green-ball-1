@@ -306,6 +306,7 @@
   .mpill.l { background: rgba(47,111,181,.10); color: #2f6fb5; }
   .lvl { font-family: var(--mono); font-size: 8px; letter-spacing: .04em; text-transform: uppercase;
     color: #fff; border-radius: 99px; padding: 2px 7px; flex: 0 0 auto; }
+  .cup { font-size: 12px; margin-left: 3px; }
   .mevchev { font-family: var(--mono); font-size: 11px; color: var(--ink-dim); }
   .mevrounds { margin-top: 9px; border-top: 1px dashed var(--line); padding-top: 8px; }
   .mround { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; padding: 5px 0; }
@@ -3184,7 +3185,7 @@ function viewPathway() {
       const range = ds[0] === ds[ds.length - 1] ? withYear(ds[0]) : withYear(ds[0]) + " – " + withYear(ds[ds.length - 1]);
       return `<div class="mev">
         <div class="mevhead" data-mev="${esc(e.name)}">
-          <div><div class="mevname">${esc(e.name)}</div>
+          <div><div class="mevname">${esc(e.name)}${e.ms.every((m) => m.res === "W") ? ` <span class="cup" title="Won every match">🏆</span>` : ""}</div>
             <div class="mevmeta"><span class="mevd">${range}</span>
               ${e.ms.map((m) => `<span class="mpill ${m.res === "W" ? "w" : "l"}">${m.res} ${esc(m.score)}</span>`).join("")}
               ${ballSvg((e.ms[0].ball || "").toLowerCase())}
