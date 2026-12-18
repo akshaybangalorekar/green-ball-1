@@ -3097,8 +3097,14 @@ function viewPathway() {
       });
     });
   });
+  // An event still running must not move the card. If it is registered in the app
+  // and has no outcome yet, none of its matches count — including the ones already
+  // in the historical record.
+  const pendingEvents = new Set(
+    Object.keys(SCORES || {}).filter((k) => isEntered(k) && !(SCORES[k] || {}).outcome));
   const seen = new Set();
   const M = [...(window.__matches || []), ...typed].filter((m) => {
+    if (pendingEvents.has(m.event)) return false;
     if (!m.res || m.res === "A") return false;
     const k = (m.d || "") + "|" + (m.event || "") + "|" + (m.score || "");
     if (seen.has(k)) return false;
