@@ -3133,10 +3133,9 @@ function viewPathway() {
     </div>`;
   };
   const formCard = M.length ? `<div class="subcard">
-    <p class="label">How he is doing</p>
-    <p class="formbig">${Math.round(overallLast3 / 10)} in 10</p>
-    <p class="caption" style="margin:2px 0 2px">games won in his last 3 events.</p>
-    <p class="caption" style="margin:0 0 14px">Across all his events: ${Math.round(overallNow / 10)} in 10.</p>
+    <p class="formbig">${Math.round(overallLast3 / 10)} games won out of 10</p>
+    <p class="caption" style="margin:2px 0 14px">In his last 3 events. All his events together:
+      ${Math.round(overallNow / 10)} out of 10.</p>
     ${bandRow("Below his level", "below", "#9dbfe0")}
     ${bandRow("At his level", "at", "#6d9ecb")}
     ${bandRow("Above his level", "above", "#2f6fb5")}
@@ -3173,8 +3172,7 @@ function viewPathway() {
 
   return dash
     + fold("events", "All events", `${up.length} ahead`, evBody, false)
-    + `<details class="fold"${window.__perfOpen ? " open" : ""} data-perf="1"><summary>My performance</summary><div class="fbody">
-        <p class="label">My performance</p>${formCard}${matchesCard}</div></details>`
+    + fold("perf", "My performance", `${Math.round(overallLast3 / 10)} IN 10`, formCard + matchesCard, false)
 
     + fold("ladder", "The Ladder", `${MY_UTR != null ? MY_UTR.toFixed(1) : "—"} UTR · ${esc(STAGES[stageIndex(MY_UTR || 0)].name)}`, ladderCard(up), false)
     + `<p class="plansrc">Drive times are estimates from Carnegie 3163. Confirm every deadline on the tournament page before paying.</p>`;
