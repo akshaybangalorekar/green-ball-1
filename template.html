@@ -3161,14 +3161,6 @@ function viewPathway() {
       <div class="krow"><span>Events won</span><b>${byEvent.filter((e) => e.ms.every((m) => m.res === "W")).length} of ${byEvent.length}</b></div>
       <div class="krow"><span>Matches won</span><b>${M.filter((m) => m.res === "W").length} of ${M.length}</b></div>
     </div>
-    <div class="cmp">
-      <div class="crow"><span>Last 3 events</span>
-        <div class="ctrack"><div class="cfill" style="width:${overallLast3}%"></div></div>
-        <em>${Math.round(overallLast3 / 10)} in 10</em></div>
-      <div class="crow"><span>All events</span>
-        <div class="ctrack"><div class="cfill" style="width:${overallNow}%"></div></div>
-        <em>${Math.round(overallNow / 10)} in 10</em></div>
-    </div>
     ${bandRow("Below his level", "below", "#9dbfe0")}
     ${bandRow("At his level", "at", "#6d9ecb")}
     ${bandRow("Above his level", "above", "#2f6fb5")}
