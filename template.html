@@ -3145,10 +3145,29 @@ function viewPathway() {
   };
   const autoCounted = pendingAll.filter((k) => !pendingEvents.has(k));
   // only finished events need a score — a future booking is not a to-do
-  // flag only a finished event whose score or outcome has not been marked
+  // Flag only what genuinely needs you: an event with no outcome whose matches are
+  // all wins (he is still in it), and recent enough to matter. Past events stay quiet.
+  const allWins = (k) => {
+    const rows = [
+      ...((SCORES[k] || {}).matches || []).filter((m) => m.score).map((m) => ({ score: m.score })),
+      ...(window.__matches || []).filter((m) => norm(m.event).includes(norm(k)) || norm(k).includes(norm(m.event)))
+        .map((m) => ({ score: m.score, res: m.res })),
+    ];
+    if (!rows.length) return true;
+    return rows.every((r) => {
+      if (r.res) return r.res === "W";
+      const nums = (String(r.score).match(/\d+/g) || []).map(Number);
+      let w = 0, l = 0;
+      for (let i = 0; i + 1 < nums.length; i += 2) { w += nums[i]; l += nums[i + 1]; }
+      return w > l;
+    });
+  };
   const flagCount = pendingAll.filter((k) => {
     const end = evEnd(k);
-    return end != null && end <= todayMs;
+    if (end == null) return false;
+    if (end > todayMs) return false;              // future events never flag
+    if ((todayMs - end) > 7 * 86400000) return false;  // past events stay quiet
+    return allWins(k);
   }).length;
   const seen = new Set();
   const M = [...(window.__matches || []), ...typed].filter((m) => {
