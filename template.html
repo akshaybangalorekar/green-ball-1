@@ -3155,7 +3155,7 @@ function viewPathway() {
   const matchesCard = M.length ? `<details class="subfold"${window.__matchesOpen ? " open" : ""} data-mopen="1"><summary>His matches</summary>
     <p class="label">His matches</p>
     <div class="scroller">
-    ${byEvent.slice(0, 5).map((e, i) => {
+    ${byEvent.map((e, i) => {
       const wins = e.ms.filter((m) => m.res === "W").length;
       const open = window.__openEv === e.name;
       const ds = e.ms.map((m) => m.d).sort();
