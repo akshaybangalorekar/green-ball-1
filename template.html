@@ -287,6 +287,8 @@
   .crow em { font-style: normal; font-family: var(--mono); font-size: 10px; color: var(--ink); text-align: right; }
   .formbig { font-size: 27px; font-weight: 800; color: var(--ink); margin: 0; line-height: 1.15; }
   .band { margin: 0 0 14px; }
+  .bcups { font-size: 11px; letter-spacing: .5px; flex: 1 1 auto; white-space: nowrap; overflow: hidden;
+    color: var(--ink); }
   .brow { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
   .brow b { font-size: 13px; color: var(--ink); }
   .brow em { font-style: normal; font-family: var(--mono); font-size: 10px; color: var(--ink-dim); }
@@ -3155,8 +3157,10 @@ function viewPathway() {
     const all = pctFor(key, false), last = pctFor(key, true);
     if (all == null && last == null) return "";
     const none = last == null;
+    const wins = M.filter((m) => bandOf(m) === key && m.res === "W").length;
+    const cups = wins > 8 ? `🏆 ×${wins}` : "🏆".repeat(wins);
     return `<div class="band">
-      <div class="brow"><b>${label}</b><em>${all != null ? all : "—"}%${(!none && all != null && last !== all) ? " → " + last + "%" : ""}</em></div>
+      <div class="brow"><b>${label}</b><span class="bcups">${cups}</span><em>${all != null ? all : "—"}%${(!none && all != null && last !== all) ? " → " + last + "%" : ""}</em></div>
       <div class="bbar"><span class="bwho">All events</span><div class="btrack"><div class="bfill" style="width:${all || 0}%;background:${tint}"></div></div></div>
       ${none ? `<p class="bnote">None of his last 3 events was at this level.</p>`
         : `<div class="bbar"><span class="bwho">Last 3 events</span><div class="btrack"><div class="bfill" style="width:${last}%;background:${tint}"></div></div></div>`}
