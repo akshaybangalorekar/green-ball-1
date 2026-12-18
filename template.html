@@ -288,6 +288,10 @@
   .mround i { font-style: normal; font-family: var(--mono); font-size: 9px; color: var(--ink-dim); min-width: 66px; }
   .regacts { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 7px; align-items: center; }
   .srow { display: flex; gap: 8px; margin-bottom: 8px; }
+  .srow2 { display: grid; grid-template-columns: 1fr 108px 92px 54px; gap: 6px; margin-bottom: 8px; }
+  .sdate { height: 30px; border: 1px solid var(--line); border-radius: 8px; padding: 0 4px; font-size: 10px; }
+  .sutr { height: 30px; border: 1px solid var(--line); border-radius: 8px; padding: 0 6px;
+    font-family: var(--mono); font-size: 11px; text-align: center; }
   .slabel { flex: 1 1 auto; min-width: 0; height: 30px; border: 1px solid var(--line); border-radius: 8px;
     padding: 0 9px; font-size: 12px; }
   .sscore { width: 104px; height: 30px; border: 1px solid var(--line); border-radius: 8px; padding: 0 9px;
@@ -3039,7 +3043,35 @@ function viewPathway() {
     </details>`;
 
 
-  const M = (window.__matches || []).filter((m) => m.res && m.res !== "A");
+  const typed = [];
+  Object.keys(SCORES || {}).forEach((evName) => {
+    const rec = SCORES[evName] || {};
+    (rec.matches || []).forEach((m) => {
+      const nums = (String(m.score || "").match(/\d+/g) || []).map(Number);
+      if (nums.length < 2) return;
+      let mine = 0, theirs = 0;
+      for (let i = 0; i + 1 < nums.length; i += 2) { mine += nums[i]; theirs += nums[i + 1]; }
+      const ev = (liveEvents() || []).find((x) => x.n === evName);
+      typed.push({
+        d: (m.date || (ev && ev.d) || todayISO()),
+        event: evName,
+        opp: m.opp || "opponent",
+        oppUtr: m.oppUtr || "",
+        score: m.score,
+        res: mine > theirs ? "W" : mine < theirs ? "L" : "A",
+        ball: (ev && ev.ball) || "",
+        typed: true,
+      });
+    });
+  });
+  const seen = new Set();
+  const M = [...(window.__matches || []), ...typed].filter((m) => {
+    if (!m.res || m.res === "A") return false;
+    const k = (m.d || "") + "|" + (m.event || "") + "|" + (m.score || "");
+    if (seen.has(k)) return false;
+    seen.add(k);
+    return true;
+  });
   const gPct = (m) => {
     const a = (String(m.score || "").match(/\d+/g) || []).map(Number);
     if (a.length < 2) return null;
@@ -4596,9 +4628,11 @@ function openScoreSheet(n) {
     <h3>${esc(n.split("\u2014")[0].trim())}</h3>
     <p class="caption" style="margin:0 0 10px">One row per match. Edit the label or the score, then tap away to save.</p>
     <div id="scoreRows">
-      ${rows.map((m, i) => `<div class="srow">
+      ${rows.map((m, i) => `<div class="srow2">
         <input class="slabel" data-sl="${i}" value="${esc(m.label || "")}" placeholder="Round 1">
+        <input class="sdate" data-sd="${i}" type="date" value="${esc(m.date || "")}">
         <input class="sscore" data-ss="${i}" value="${esc(m.score || "")}" placeholder="6-2 6-3">
+        <input class="sutr" data-su="${i}" value="${esc(m.oppUtr || "")}" placeholder="UTR">
       </div>`).join("") || `<p class="caption">No matches yet.</p>`}
     </div>
     <button class="btn ghost small" id="addScoreRow" onclick="window.addScoreRow()" style="margin-top:10px">+ Add another match</button>
@@ -4614,6 +4648,23 @@ function openScoreSheet(n) {
       const m = [...((SCORES[n] || {}).matches || [])];
       m[i] = { ...(m[i] || {}), label: inp.value.trim() };
       SCORES[n] = { ...(SCORES[n] || {}), matches: m }; saveScores(); schedulePush();
+    };
+  });
+  document.querySelectorAll("[data-sd]").forEach((inp) => {
+    inp.onchange = () => {
+      const i = Number(inp.dataset.sd);
+      const m = [...((SCORES[n] || {}).matches || [])];
+      m[i] = { ...(m[i] || {}), date: inp.value };
+      SCORES[n] = { ...(SCORES[n] || {}), matches: m }; saveScores(); schedulePush();
+    };
+  });
+  document.querySelectorAll("[data-su]").forEach((inp) => {
+    inp.onchange = () => {
+      const i = Number(inp.dataset.su);
+      const m = [...((SCORES[n] || {}).matches || [])];
+      m[i] = { ...(m[i] || {}), oppUtr: inp.value.trim() };
+      SCORES[n] = { ...(SCORES[n] || {}), matches: m }; saveScores(); schedulePush();
+      showToast("Saved");
     };
   });
   document.querySelectorAll("[data-ss]").forEach((inp) => {
