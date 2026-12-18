@@ -3118,7 +3118,7 @@ function viewPathway() {
   // only finished events need a score — a future booking is not a to-do
   const flagCount = pendingAll.filter((k) => {
     const end = evEnd(k);
-    return end != null && end <= todayMs;
+    return end != null && (todayMs - end) > 7 * 86400000;   // a week clear of its last date
   }).length;
   const seen = new Set();
   const M = [...(window.__matches || []), ...typed].filter((m) => {
@@ -3201,7 +3201,14 @@ function viewPathway() {
       const range = ds[0] === ds[ds.length - 1] ? withYear(ds[0]) : withYear(ds[0]) + " – " + withYear(ds[ds.length - 1]);
       return `<div class="mev">
         <div class="mevhead" data-mev="${esc(e.name)}">
-          <div><div class="mevname">${esc(e.name)}${(e.ms.every((m) => m.res === "W") && !pendingEvents.has(e.name)) ? ` <span class="cup" title="Won the event">🏆</span>` : ""}</div>
+          <div><div class="mevname">${esc(e.name)}${(() => {
+            if (pendingEvents.has(e.name)) return ` <span class="needflag" title="Needs a score or outcome">⚠</span>`;
+            if (e.ms.every((m) => m.res === "W")) return ` <span class="cup" title="Won the event">🏆</span>`;
+            const rounds = e.ms.map((m) => String(m.round || "").toLowerCase());
+            if (rounds.some((r) => r.includes("final") && !r.includes("semi"))) return ` <span class="cup" title="Runner-up">🥇</span>`;
+            if (rounds.some((r) => r.includes("semi"))) return ` <span class="cup" title="Reached the semi-final">🥈</span>`;
+            return "";
+          })()}</div>
             <div class="mevmeta"><span class="mevd">${range}</span>
               ${e.ms.map((m) => `<span class="mpill ${m.res === "W" ? "w" : "l"}">${m.res} ${esc(m.score)}</span>`).join("")}
               ${ballSvg((e.ms[0].ball || "").toLowerCase())}
