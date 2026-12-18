@@ -3119,6 +3119,17 @@ function viewPathway() {
   const words = (x) => String(x || "").toLowerCase().match(/[a-z]+|\d{4}/g) || [];
   const STOP = new Set(["club", "tennis", "the", "and", "of", "tournament", "championships", "championship", "series"]);
   const key = (x) => words(x).filter((w) => !STOP.has(w));
+  const hasRound = (e, word) => e.ms.some((m) => {
+    const r = String(m.round || "").toLowerCase();
+    return word === "final" ? (r.includes("final") && !r.includes("semi")) : r.includes(word);
+  });
+  const medalFor = (e) => {
+    if (isPendingEvent(e.name)) return "⚠";
+    if (e.ms.every((m) => m.res === "W")) return "🏆";
+    if (hasRound(e, "final")) return "🥇";
+    if (hasRound(e, "semi")) return "🥈";
+    return "";
+  };
   const isPendingEvent = (name) => {
     const a = key(name);
     if (!a.length) return false;
@@ -3133,14 +3144,17 @@ function viewPathway() {
   const autoCounted = pendingAll.filter((k) => !pendingEvents.has(k));
   // only finished events need a score — a future booking is not a to-do
   const stillIn = (k) => {
-    const rows = ((SCORES[k] || {}).matches || []).filter((m) => m.score);
-    const hist = (window.__matches || []).filter((m) => isPendingEvent(k) && m.event === m.event);
-    if (!rows.length) return true;                    // nothing entered at all
-    const last = rows[rows.length - 1];
+    const mine = [
+      ...((SCORES[k] || {}).matches || []).filter((m) => m.score).map((m) => ({ d: m.date || "", score: m.score })),
+      ...(window.__matches || []).filter((m) => m.event === k).map((m) => ({ d: m.d, score: m.score, res: m.res })),
+    ].sort((a, b) => (a.d < b.d ? -1 : 1));
+    if (!mine.length) return false;                   // nothing played — nothing to flag
+    const last = mine[mine.length - 1];
+    if (last.res) return last.res === "W";            // last recorded match won
     const nums = (String(last.score).match(/\d+/g) || []).map(Number);
-    let mine = 0, theirs = 0;
-    for (let i = 0; i + 1 < nums.length; i += 2) { mine += nums[i]; theirs += nums[i + 1]; }
-    return mine > theirs;                             // last match won — still going
+    let w = 0, l = 0;
+    for (let i = 0; i + 1 < nums.length; i += 2) { w += nums[i]; l += nums[i + 1]; }
+    return w > l;
   };
   const flagCount = pendingAll.filter((k) => stillIn(k)).length;
   const seen = new Set();
@@ -3199,11 +3213,11 @@ function viewPathway() {
     const medals = byEvent.filter((e) => {
       const bands = e.ms.map(bandOf).filter(Boolean);
       if (!bands.length) return false;
-      const top = bands.sort((x, y) => bands.filter((b) => b === y).length - bands.filter((b) => b === x).length)[0];
-      if (top !== key) return false;
-      return e.ms.every((m) => m.res === "W") || e.ms.some((m) => String(m.round || "").toLowerCase().includes("final") || String(m.round || "").toLowerCase().includes("semi"));
-    }).map((e) => (e.ms.every((m) => m.res === "W") ? "🏆"
-      : e.ms.some((m) => { const r = String(m.round || "").toLowerCase(); return r.includes("final") && !r.includes("semi"); }) ? "🥇" : "🥈")).join("");
+      const counts = {};
+      bands.forEach((b) => { counts[b] = (counts[b] || 0) + 1; });
+      const top = Object.keys(counts).sort((x, y) => counts[y] - counts[x])[0];
+      return top === key && medalFor(e) && medalFor(e) !== "⚠";
+    }).map((e) => medalFor(e)).join("");
     return `<div class="band">
       <div class="brow"><b>${label}</b><span class="bcups">${medals}</span><em>${all != null ? all : "—"}%${(!none && all != null && last !== all) ? " → " + last + "%" : ""}</em></div>
       <div class="bbar"><span class="bwho">All events</span><div class="btrack"><div class="bfill" style="width:${all || 0}%;background:${tint}"></div></div></div>
@@ -3213,7 +3227,7 @@ function viewPathway() {
   };
   const formCard = M.length ? `<div class="subcard">
     <div class="perfkpi">
-      <div class="krow"><span>Events won</span><b>${byEvent.filter((e) => e.ms.every((m) => m.res === "W")).length} of ${byEvent.length}</b></div>
+      <div class="krow"><span>Events won</span><b>${byEvent.filter((e) => medalFor(e) === "🏆").length} of ${byEvent.length}</b></div>
       <div class="krow"><span>Matches won</span><b>${M.filter((m) => m.res === "W").length} of ${M.length}</b></div>
     </div>
     ${bandRow("Below his level", "below", "#9dbfe0")}
@@ -3232,14 +3246,7 @@ function viewPathway() {
       const range = ds[0] === ds[ds.length - 1] ? withYear(ds[0]) : withYear(ds[0]) + " – " + withYear(ds[ds.length - 1]);
       return `<div class="mev">
         <div class="mevhead" data-mev="${esc(e.name)}">
-          <div><div class="mevname">${esc(e.name)}${(() => {
-            if (isPendingEvent(e.name)) return ` <span class="needflag" title="Needs a score or outcome">⚠</span>`;
-            if (e.ms.every((m) => m.res === "W")) return ` <span class="cup" title="Won the event">🏆</span>`;
-            const rounds = e.ms.map((m) => String(m.round || "").toLowerCase());
-            if (rounds.some((r) => r.includes("final") && !r.includes("semi"))) return ` <span class="cup" title="Runner-up">🥇</span>`;
-            if (rounds.some((r) => r.includes("semi"))) return ` <span class="cup" title="Reached the semi-final">🥈</span>`;
-            return "";
-          })()}</div>
+          <div><div class="mevname">${esc(e.name)}${medalFor(e) ? ` <span class="cup">${medalFor(e)}</span>` : ""}</div>
             <div class="mevmeta"><span class="mevd">${range}</span>
               ${e.ms.map((m) => `<span class="mpill ${m.res === "W" ? "w" : "l"}">${m.res} ${esc(m.score)}</span>`).join("")}
               ${ballSvg((e.ms[0].ball || "").toLowerCase())}
