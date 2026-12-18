@@ -3102,12 +3102,25 @@ function viewPathway() {
   // An event still running must not move the card. If it is registered in the app
   // and has no outcome yet, none of its matches count — including the ones already
   // in the historical record.
-  const pendingEvents = new Set(
-    Object.keys(SCORES || {}).filter((k) => isEntered(k) && !(SCORES[k] || {}).outcome));
+  const todayMs = new Date(todayISO()).getTime();
+  const evEnd = (k) => {
+    const ev = (liveEvents() || []).find((x) => x.n === k);
+    const rows = ((SCORES[k] || {}).matches || []).map((m) => m.date).filter(Boolean);
+    const d = [ev && ev.d, ...rows].filter(Boolean).sort().pop();
+    return d ? new Date(d).getTime() : null;
+  };
+  const pendingAll = Object.keys(SCORES || {})
+    .filter((k) => isEntered(k) && !(SCORES[k] || {}).outcome);
+  // held back only while it could still be running — 7 days past its last date
+  const pendingEvents = new Set(pendingAll.filter((k) => {
+    const end = evEnd(k);
+    return end != null && (todayMs - end) < 7 * 86400000;
+  }));
+  const autoCounted = pendingAll.filter((k) => !pendingEvents.has(k));
   const seen = new Set();
   const M = [...(window.__matches || []), ...typed].filter((m) => {
     if (pendingEvents.has(m.event)) return false;
-    if (!m.res || m.res === "A") return false;
+    if (!m.res) return false;
     const k = (m.d || "") + "|" + (m.event || "") + "|" + (m.score || "");
     if (seen.has(k)) return false;
     seen.add(k);
@@ -3171,6 +3184,8 @@ function viewPathway() {
       <div class="krow"><span>Events won</span><b>${byEvent.filter((e) => e.ms.every((m) => m.res === "W")).length} of ${byEvent.length}</b></div>
       <div class="krow"><span>Matches won</span><b>${M.filter((m) => m.res === "W").length} of ${M.length}</b></div>
     </div>
+    ${autoCounted.length ? `<p class="bnote" style="margin:0 0 12px">${autoCounted.length} event
+      counted automatically because its dates passed — tap it to correct the outcome if that's wrong.</p>` : ""}
     ${bandRow("Below his level", "below", "#9dbfe0")}
     ${bandRow("At his level", "at", "#6d9ecb")}
     ${bandRow("Above his level", "above", "#2f6fb5")}
