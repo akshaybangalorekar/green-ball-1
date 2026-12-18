@@ -3175,10 +3175,8 @@ function viewPathway() {
     const all = pctFor(key, false), last = pctFor(key, true);
     if (all == null && last == null) return "";
     const none = last == null;
-    const wins = M.filter((m) => bandOf(m) === key && m.res === "W").length;
-    const cups = wins > 8 ? `🏆 ×${wins}` : "🏆".repeat(wins);
     return `<div class="band">
-      <div class="brow"><b>${label}</b><span class="bcups">${cups}</span><em>${all != null ? all : "—"}%${(!none && all != null && last !== all) ? " → " + last + "%" : ""}</em></div>
+      <div class="brow"><b>${label}</b><em>${all != null ? all : "—"}%${(!none && all != null && last !== all) ? " → " + last + "%" : ""}</em></div>
       <div class="bbar"><span class="bwho">All events</span><div class="btrack"><div class="bfill" style="width:${all || 0}%;background:${tint}"></div></div></div>
       ${none ? `<p class="bnote">None of his last 3 events was at this level.</p>`
         : `<div class="bbar"><span class="bwho">Last 3 events</span><div class="btrack"><div class="bfill" style="width:${last}%;background:${tint}"></div></div></div>`}
@@ -3205,7 +3203,7 @@ function viewPathway() {
       const range = ds[0] === ds[ds.length - 1] ? withYear(ds[0]) : withYear(ds[0]) + " – " + withYear(ds[ds.length - 1]);
       return `<div class="mev">
         <div class="mevhead" data-mev="${esc(e.name)}">
-          <div><div class="mevname">${esc(e.name)}${e.ms.every((m) => m.res === "W") ? ` <span class="cup" title="Won every match">🏆</span>` : ""}</div>
+          <div><div class="mevname">${esc(e.name)}${(e.ms.every((m) => m.res === "W") && !pendingEvents.has(e.name)) ? ` <span class="cup" title="Won the event">🏆</span>` : ""}</div>
             <div class="mevmeta"><span class="mevd">${range}</span>
               ${e.ms.map((m) => `<span class="mpill ${m.res === "W" ? "w" : "l"}">${m.res} ${esc(m.score)}</span>`).join("")}
               ${ballSvg((e.ms[0].ball || "").toLowerCase())}
