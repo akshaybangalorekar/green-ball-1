@@ -3062,8 +3062,12 @@ function viewPathway() {
       let mine = 0, theirs = 0;
       for (let i = 0; i + 1 < nums.length; i += 2) { mine += nums[i]; theirs += nums[i + 1]; }
       const ev = (liveEvents() || []).find((x) => x.n === evName);
+      // undated rows take the date of the latest match already in this event,
+      // so a new round sits with the event rather than jumping to today
+      const evDates = (rec.matches || []).map((x) => x.date).filter(Boolean).sort();
+      const fallback = evDates.length ? evDates[evDates.length - 1] : ((ev && ev.d) || todayISO());
       typed.push({
-        d: (m.date || (ev && ev.d) || todayISO()),
+        d: (m.date || fallback),
         event: evName,
         opp: m.opp || "opponent",
         oppUtr: m.oppUtr || "",
