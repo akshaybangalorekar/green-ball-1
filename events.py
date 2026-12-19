@@ -602,6 +602,102 @@ def dedupe_key(e):
     return (re.sub(r"[^a-z0-9]", "", e["name"].lower())[:26], e["date"])
 
 
+_TID = re.compile(r"[?&]id=([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})", re.I)
+
+
+def tournament_id(url):
+    """The GUID in a Tennis Australia URL — the same tournament whatever page it is."""
+    m = _TID.search(url or "")
+    return m.group(1).lower() if m else ""
+
+
+def clean_pinned_title(t):
+    """A page title carries the site name. "2026 OC JC Bulleen ... | All Tournaments
+    – Tennis Australia" is the same event as "2026 OC JC Bulleen ..."."""
+    t = re.sub(r"\s*[|\u2013\u2014-]\s*All Tournaments.*$", "", t or "", flags=re.I)
+    t = re.sub(r"^All Tournaments\s*[\u2013\u2014-]\s*Tennis Australia\s*[\u2013\u2014-]\s*", "", t, flags=re.I)
+    t = re.sub(r"\s*[|\u2013\u2014-]\s*Draws\s*$", "", t, flags=re.I)
+    t = re.sub(r"\s*[|\u2013\u2014-]\s*Tennis Australia\s*$", "", t, flags=re.I)
+    return re.sub(r"\s+", " ", t).strip()
+
+
+def sane_date(d):
+    """A date scraped off a page can be a footer year: one pinned event came back
+    as 2011-10-31. Only keep a date close to today."""
+    if not d:
+        return None
+    try:
+        return d if abs(int(str(d)[:4]) - int(today_iso[:4])) <= 2 else None
+    except Exception:
+        return None
+
+
+def merge_calendar(events, rows, state="VIC"):
+    """Fold the competitive-play calendar into the list.
+
+    The calendar is the only source that states both an end date and the ball
+    series. It used to be add-only, so an event the finder already had (Bulleen)
+    never picked either up, and a row it did add used the keys "d"/"s" while
+    everything else reads "date"/"where" — the first added row would have crashed
+    the sort. Both are fixed here.
+    """
+    def key(n):
+        return re.sub(r"[^a-z0-9]+", "", (n or "").lower())
+
+    by_key = {key(e.get("name")): e for e in events}
+    added = merged = 0
+    for r in rows or []:
+        if r.get("state") and r["state"] != state:
+            continue                       # the Melbourne journey stays Victorian
+        if r.get("ball") in ("orange", "red"):
+            continue                       # not his level yet
+        k = key(r.get("n"))
+        if not k:
+            continue
+        e = by_key.get(k)
+        if e is not None:
+            changed = False
+            if r.get("end") and not e.get("end"):
+                e["end"] = r["end"]; changed = True
+            if r.get("ball") and (not e.get("ball") or e.get("ball") == "?"):
+                e["ball"] = r["ball"]; changed = True
+            if r.get("series") and not e.get("series"):
+                e["series"] = r["series"]; changed = True
+            if changed:
+                merged += 1
+            continue
+        new = {"name": r["n"], "src": "ta", "date": r["d"], "end": r.get("end") or "",
+               "where": r.get("venue") or "", "ball": r.get("ball") or "",
+               "series": r.get("series") or "", "state": r.get("state") or "",
+               "url": "", "dropped": None, "calendar": True}
+        events.append(new)
+        by_key[k] = new
+        added += 1
+    return added, merged
+
+def dedupe_by_tournament(events):
+    """One tournament arrives up to three ways: harvested, a pinned tournament link,
+    and a pinned draws link. Keep the fullest record, drop the rest."""
+    def rank(e):
+        return (1 if not e.get("pinned") else 0,
+                1 if e.get("ball") else 0,
+                1 if e.get("divisionCount") else 0,
+                1 if e.get("saw_divisions") else 0,
+                len(e.get("name") or ""))
+    out, at = [], {}
+    for e in events:
+        tid = tournament_id(e.get("url"))
+        if not tid:
+            out.append(e)
+            continue
+        if tid not in at:
+            at[tid] = len(out)
+            out.append(e)
+        elif rank(e) > rank(out[at[tid]]):
+            out[at[tid]] = e
+    return out
+
+
 load_home()
 load_clubs()
 raw_utr = utr_events()
@@ -689,6 +785,7 @@ try:
 except Exception:
     _pinned = {}
 _have = {(e.get("name") or "").strip().lower() for e in events}
+_have_ids = {tournament_id(e.get("url")) for e in events} - {""}
 _links = list(_state.get("links") or [])
 try:
     for _line in pathlib.Path("pinned_links.txt").read_text().splitlines():
@@ -704,10 +801,13 @@ for _link in _links[:60]:
     if len(_page) < 300:
         print("link: could not read", _link[-40:])
         continue
-    _t = re.search(r"<title[^>]*>([^<]{5,120})</title>", _page, re.I)
-    _title = re.sub(r"\s+", " ", _t.group(1)).strip() if _t else ""
-    _title = re.sub(r"\s*[|—-]\s*Tennis.*$", "", _title, flags=re.I)
+    _t = re.search(r"<title[^>]*>([^<]{5,160})</title>", _page, re.I)
+    _title = clean_pinned_title(_t.group(1)) if _t else ""
     if not _title or _title.lower() in _have:
+        continue
+    _tid = tournament_id(_link)
+    if _tid and _tid in _have_ids:
+        print("link: already listed, not adding a second copy", _link[-40:])
         continue
     _m = re.search(r"(\d{1,2}\s+[A-Z][a-z]{2}\s+\d{2,4})", _page)
     _d = None
@@ -717,9 +817,11 @@ for _link in _links[:60]:
                 _d = datetime.datetime.strptime(_m.group(1), _f).date().isoformat(); break
             except Exception:
                 pass
-    events.append({"name": _title[:110], "date": _d or today_iso, "src": "ta", "url": _link,
+    events.append({"name": _title[:110], "date": sane_date(_d) or today_iso, "src": "ta", "url": _link,
                    "note": "added by you — not in the listings", "pinned": True})
     _have.add(_title.lower())
+    if _tid:
+        _have_ids.add(_tid)
     print("link: kept", _title[:50])
 for _name, _url in _pinned.items():
     if not _name or not _url or _name.strip().lower() in _have:
@@ -736,7 +838,7 @@ for _name, _url in _pinned.items():
                 _d = datetime.datetime.strptime(_m.group(1), _f).date().isoformat(); break
             except Exception:
                 pass
-    events.append({"name": _name[:110], "date": _d or today_iso, "src": "ta", "url": _url,
+    events.append({"name": clean_pinned_title(_name)[:110], "date": sane_date(_d) or today_iso, "src": "ta", "url": _url,
                    "note": "registered — not in the current listings", "pinned": True})
     print("pinned: kept", _name[:44])
 
@@ -750,6 +852,7 @@ for ce in club_events:
     events.append(ce)
     have.add(key)
 
+events = dedupe_by_tournament(events)   # one tournament, one row
 events.sort(key=lambda e: (e["date"], e["src"] != "utr", e["name"]))  # by date, merged
 print("after eligibility + dedupe:", len(events), "of", len(pool))
 
@@ -795,25 +898,9 @@ except Exception as _exc:
     print("calendar skipped:", type(_exc).__name__, str(_exc)[:60])
 
 if _cal:
-    _have = {re.sub(r"[^a-z0-9]+", "", e["name"].lower()) for e in events}
-    _added = 0
-    for _r in _cal:
-        if _r.get("state") and _r["state"] != "VIC":
-            continue                      # Melbourne journey stays Victorian
-        if _r.get("ball") in ("orange", "red"):
-            continue                      # not his level yet
-        _key = re.sub(r"[^a-z0-9]+", "", _r["n"].lower())
-        if _key in _have:
-            continue
-        _have.add(_key)
-        events.append({
-            "name": _r["n"], "src": "ta", "d": _r["d"], "end": _r.get("end") or "",
-            "s": _r.get("venue") or "", "ball": _r.get("ball") or "",
-            "series": _r.get("series") or "", "state": _r.get("state") or "",
-            "dr": "", "url": "", "dropped": None, "calendar": True,
-        })
-        _added += 1
-    print("calendar added:", _added, "of", len(_cal), "rows")
+    _added, _merged = merge_calendar(events, _cal)
+    print("calendar added:", _added, "of", len(_cal), "rows",
+          "| calendar merged into listed events:", _merged)
 
 out = {"generated": datetime.datetime.utcnow().isoformat(timespec="seconds") + "Z",
        "count": len(events),

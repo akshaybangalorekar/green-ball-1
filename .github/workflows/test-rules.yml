@@ -1,7 +1,7 @@
 name: Test harvest rules
 on:
   push:
-    paths: ["rules.py", "tests/rules_suite.py", ".github/workflows/test-rules.yml", "events.py"]
+    paths: ["rules.py", "tests/rules_suite.py", "tests/pinned_suite.py", "tests/calendar_suite.py", "ta_calendar.py", ".github/workflows/test-rules.yml", "events.py"]
   workflow_dispatch:
 jobs:
   rules:
@@ -14,3 +14,9 @@ jobs:
         run: python tests/rules_suite.py
       - name: Adaptive windows — no gaps, no truncation
         run: python tests/window_suite.py
+      - name: Pinned links — one tournament, one row
+        run: python tests/pinned_suite.py
+      - name: The calendar merge — end date and ball series
+        run: python tests/calendar_suite.py
+      - name: Calendar parser selftest
+        run: python ta_calendar.py

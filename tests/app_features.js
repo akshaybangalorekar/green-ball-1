@@ -223,6 +223,27 @@ const kpi = (html, label) => {
   ok("unnamed round shows a placeholder", u.includes("opponent not named"));
   ok("unnamed round does not invent a win", kpi(u, "Matches won") === "8 of 11", "got " + JSON.stringify(kpi(u, "Matches won")));
 
+  /* ---------- 7. a typed round that repeats the history counts once ---------- */
+  dom = boot({
+    seed: {
+      "em-gb1-entered": { "Hist Semifinalist": day(1) },
+      "em-gb1-scores": {
+        "Hist Semifinalist": {
+          outcome: "eliminated",
+          matches: [
+            { label: "Semi Final", opp: "", score: "3-6" },   // already in the history
+            { label: "Final", opp: "", score: "4-6" },        // a new round, same event
+          ],
+        },
+      },
+    },
+  });
+  await settle(220);
+  const dup = view(dom);
+  ok("a typed round already in the history is not counted twice", kpi(dup, "Matches won") === "8 of 12",
+    "got " + JSON.stringify(kpi(dup, "Matches won")));
+  ok("a new round in the same event still counts", /L 4-6/.test(dup), dup.match(/mpill[^>]*>[^<]*/g) ? "" : "");
+
   dom.window.close();
   console.log(`\n${checks - fails} of ${checks} checks pass` + (fails ? `, ${fails} failed` : ""));
   process.exit(fails ? 1 : 0);

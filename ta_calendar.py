@@ -59,10 +59,19 @@ def parse(html):
             series = mse.group(1).strip()
         ball = ""
         low = blob.lower()
+        # Word boundaries, not substring: "coloured ball" contains "red ball",
+        # which made every coloured-ball event read as red and get dropped.
         for colour in ("green", "orange", "red", "yellow"):
-            if colour + " ball" in low:
+            if re.search(r"\b%s\s*ball\b" % colour, low):
                 ball = colour
                 break
+        if not ball:
+            # TA marks coloured-ball events explicitly: "Type: Coloured Ball Comp |
+            # Series: Green Ball". An endorsed event that is not one of those is
+            # played with yellow balls — that is how Bulleen reads (Junior, Series:
+            # Community, no coloured-ball row), while the green-ball events on the
+            # same weekend all carry one.
+            ball = "?" if "coloured ball" in low else "yellow"
         out.append({
             "n": name.split(" Venue:")[0].strip(),
             "d": start,
@@ -81,13 +90,14 @@ FIXTURE = """
 <tr><td>19 Dec 2026</td><td>19 Dec 2026</td><td>2026 OC JC Bulleen Tennis Club Summer Tournament Venue: Bulleen Tennis Club, VIC</td><td>Junior</td><td>Hard</td><td>M</td><td>Type: Junior | Series: Community | Surface: Hard</td></tr>
 <tr><td>18 Dec 2026</td><td>20 Dec 2026</td><td>2026 J125 CBC Playford Tennis Gear Venue: TennisGear - Playford Tennis, SA</td><td>Coloured Ball Comp</td><td>Hard</td><td>M</td><td>Type: Coloured Ball Comp | Series: Green Ball | Surface: Hard</td></tr>
 <tr><td>14 Dec 2026</td><td>19 Dec 2026</td><td>2026 J1000 12U &amp; 14U Australian Grasscourt Championships Venue: Shepparton Lawn Tennis Club, VIC</td><td>Junior</td><td>Natural Grass</td><td>R</td><td>Type: Junior | Series: National | Surface: Natural Grass</td></tr>
+<tr><td>20 Dec 2026</td><td>21 Dec 2026</td><td>2026 JC Unnamed Coloured Comp Venue: Somewhere, VIC</td><td>Coloured Ball Comp</td><td>Hard</td><td>M</td><td>Type: Coloured Ball Comp | Series: Community | Surface: Hard</td></tr>
 </table>
 """
 
 
 def selftest():
     rows = parse(FIXTURE)
-    assert len(rows) == 3, rows
+    assert len(rows) == 4, rows
     b = [r for r in rows if "Bulleen" in r["n"]][0]
     assert b["d"] == "2026-12-19" and b["state"] == "VIC", b
     assert b["venue"] == "Bulleen Tennis Club", b["venue"]
@@ -96,6 +106,11 @@ def selftest():
     assert g["series"] == "Green Ball", g["series"]
     v = [r for r in rows if "Grasscourt" in r["n"]][0]
     assert v["state"] == "VIC" and v["end"] == "2026-12-19", v
+    # an event with no coloured-ball row is a yellow-ball event
+    assert b["ball"] == "yellow", b["ball"]
+    assert v["ball"] == "yellow", v["ball"]
+    u = [r for r in rows if "Unnamed Coloured" in r["n"]][0]
+    assert u["ball"] == "?", u["ball"]   # a coloured-ball row with no colour named
     print("selftest OK:", len(rows), "rows")
 
 

@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-19T17:00:04Z",
- "count": 157,
+ "count": 155,
  "dropped": 16,
  "run": {
   "added": [],
@@ -1301,13 +1301,28 @@
  "ta": 121,
  "events": [
   {
-   "name": "2026 OC JC Bulleen Tennis Club Summer Tournament | All Tournaments – Tennis Australia",
-   "date": "2011-10-31",
-   "src": "ta",
+   "name": "2026 OC JC Bulleen Tennis Club Summer Tournament",
+   "date": "2026-12-19",
    "url": "https://tournaments.tennis.com.au/sport/tournament?id=C5416E2D-0024-4CA7-ACD5-0C0E95E8A3D3",
-   "note": "added by you — not in the listings",
-   "pinned": true,
-   "carried": true
+   "src": "ta",
+   "km": 15,
+   "where": "Templestowe Lower",
+   "saw_divisions": true,
+   "tabs_read": [
+    "Overview",
+    "Matches",
+    "Players"
+   ],
+   "regEnd": "2026-12-17",
+   "opens": "2026-10-31",
+   "divisionCount": 3,
+   "ages": [
+    12,
+    16
+   ],
+   "ball": "yellow",
+   "end": "2026-12-19",
+   "series": "Community"
   },
   {
    "name": "2024 Millennium Tennis Labour Day Singles Championships",
@@ -1738,15 +1753,6 @@
    "carried": true
   },
   {
-   "name": "All Tournaments – Tennis Australia - 2026 OC JC Bulleen Tennis Club Summer Tournament - Draws",
-   "date": "2026-12-15",
-   "src": "ta",
-   "url": "https://tournaments.tennis.com.au/sport/draws.aspx?id=c5416e2d-0024-4ca7-acd5-0c0e95e8a3d3",
-   "note": "added by you — not in the listings",
-   "pinned": true,
-   "carried": true
-  },
-  {
    "name": "2026 Kooyong Lawn TC December Match Play",
    "date": "2026-12-18",
    "url": "https://tournaments.tennis.com.au/sport/tournament?id=252248A2-49D8-48D2-B98A-961B71ECC4A5",
@@ -1810,28 +1816,6 @@
     18
    ],
    "ball": "yellow"
-  },
-  {
-   "name": "2026 OC JC Bulleen Tennis Club Summer Tournament",
-   "date": "2026-12-19",
-   "url": "https://tournaments.tennis.com.au/sport/tournament?id=C5416E2D-0024-4CA7-ACD5-0C0E95E8A3D3",
-   "src": "ta",
-   "km": 15,
-   "where": "Templestowe Lower",
-   "saw_divisions": true,
-   "tabs_read": [
-    "Overview",
-    "Matches",
-    "Players"
-   ],
-   "regEnd": "2026-12-17",
-   "opens": "2026-10-31",
-   "divisionCount": 3,
-   "ages": [
-    12,
-    16
-   ],
-   "ball": "?"
   },
   {
    "ages": [],

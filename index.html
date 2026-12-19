@@ -170,6 +170,15 @@
   .evfacts { margin: 10px 0 0; display: grid; gap: 5px; }
   .evfacts span { font-size: 12.5px; color: var(--ink-dim); display: flex; gap: 6px; }
   .evfacts b { color: var(--ink); font-weight: 600; min-width: 68px; }
+  .ballpick { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 10px 0 0; }
+  .ballpicklbl { font-size: 12.5px; color: var(--ink-dim); min-width: 68px; }
+  .ballbtn { appearance: none; border: 1px solid var(--line); background: transparent; cursor: pointer;
+    font: inherit; font-size: 11.5px; color: var(--ink-dim); border-radius: 99px; padding: 4px 10px; }
+  .ballbtn.on { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .ballbtn[data-ball$="|green"].on { background: #3fae63; border-color: #3fae63; }
+  .ballbtn[data-ball$="|yellow"].on { background: #c99a1e; border-color: #c99a1e; }
+  .ballbtn[data-ball$="|orange"].on { background: #cf7a2c; border-color: #cf7a2c; }
+  .ballbtn[data-ball$="|red"].on { background: #c14b40; border-color: #c14b40; }
   .fresh { margin: 0 0 12px; padding: 10px 12px; border-radius: 10px; font-size: 13px; line-height: 1.5; }
   .fresh.running { background: rgba(217,114,47,.16); color: #9c4d18; font-weight: 600;
     animation: blink 1.6s ease-in-out infinite; }
@@ -1865,6 +1874,7 @@ function localSnapshot() {
     clubs: getClubs(),
     pinned: PINNED,
     scores: SCORES,
+    balls: BALLS,
     links: (() => { try { return JSON.parse(localStorage.getItem("em-gb1-links") || "[]"); } catch (e) { return []; } })(),
     categories: (() => { try { return JSON.parse(localStorage.getItem("em-gb1-categories") || "{}"); } catch (e) { return {}; } })(),
     teamName: (() => { try { return localStorage.getItem("em-gb1-team") || null; } catch (e) { return null; } })(),
@@ -1895,6 +1905,7 @@ function applySnapshot(s) {
     if (Array.isArray(s.clubs)) setClubs(s.clubs);
     if (s.pinned && typeof s.pinned === "object") { PINNED = s.pinned; savePinned(); }
     if (s.scores && typeof s.scores === "object") { SCORES = s.scores; saveScores(); }
+    if (s.balls && typeof s.balls === "object") { BALLS = s.balls; saveBalls(); }
     localStorage.setItem("em-gb1-updated", s.updated || "");
   } catch (e) {}
 }
@@ -2105,7 +2116,62 @@ const PIN_KEY2 = "em-gb1-pinned";
 let PINNED = (() => { try { return JSON.parse(localStorage.getItem(PIN_KEY2) || "{}"); } catch (e) { return {}; } })();
 const savePinned = () => { try { localStorage.setItem(PIN_KEY2, JSON.stringify(PINNED)); } catch (e) {} };
 const SCORE_KEY = "em-gb1-scores";
-let SCORES = (() => { try { return JSON.parse(localStorage.getItem(SCORE_KEY) || "{}"); } catch (e) { return {}; } })();
+// A ball colour the user has stated for an event. "?" from the harvester means
+// the tournament page states both colours or neither — it is not a colour, and
+// showing it as yellow claimed something nobody said.
+const BALLS_KEY = "em-gb1-balls";
+const BALL_OK = (b) => ["green", "yellow", "orange", "red"].includes(String(b || "").toLowerCase());
+let BALLS = (() => { try { return JSON.parse(localStorage.getItem(BALLS_KEY) || "{}"); } catch (e) { return {}; } })();
+const saveBalls = () => { try { localStorage.setItem(BALLS_KEY, JSON.stringify(BALLS)); } catch (e) {} };
+// His word beats the sheet's, which beats the listing's. Empty means nobody knows.
+const ballFor = (name, listed) => {
+  if (BALL_OK(BALLS[name])) return String(BALLS[name]).toLowerCase();
+  const fromSheet = (SCORES[name] || {}).ball;
+  if (BALL_OK(fromSheet)) return String(fromSheet).toLowerCase();
+  return BALL_OK(listed) ? String(listed).toLowerCase() : "";
+};
+
+// Rounds typed into the old sheet sometimes landed in the other box ("8-3" in
+// Round, "Semi Final" in Score). Swap them back on read rather than lose them.
+const looksScore = (s) => /^\s*\d+(\s*[-\u2013]\s*\d+)+\s*$/.test(String(s || ""));
+const looksRound = (s) => /[a-z]{3,}/i.test(String(s || "")) && !/\d+\s*[-\u2013]\s*\d+/.test(String(s || ""));
+const fixSwapped = (m) => {
+  if (!m || typeof m !== "object") return m;
+  const label = String(m.label || "").trim();
+  const score = String(m.score || "").trim();
+  if (!score) return m;
+  // A score with no digits in it is not a score — the round name landed in the
+  // wrong box. "8-3" / "Semi Final" was the exact pair found in the wild.
+  if (!/\d/.test(score)) {
+    if (!label) return { ...m, label: score, score: "" };
+    if (/\d/.test(label)) return { ...m, label: score, score: label };
+    return m;
+  }
+  if (looksScore(label) && looksRound(score)) return { ...m, label: score, score: label };
+  return m;
+};
+const repairScores = (all) => {
+  let changed = false;
+  const out = {};
+  Object.keys(all || {}).forEach((k) => {
+    const rec = all[k] || {};
+    const ms = (rec.matches || []).map((m) => {
+      const fixed = fixSwapped(m);
+      if (fixed !== m) changed = true;
+      return fixed;
+    });
+    out[k] = { ...rec, matches: ms };
+  });
+  return { out, changed };
+};
+let SCORES = (() => {
+  try {
+    const raw = JSON.parse(localStorage.getItem(SCORE_KEY) || "{}");
+    const { out, changed } = repairScores(raw);
+    if (changed) { try { localStorage.setItem(SCORE_KEY, JSON.stringify(out)); } catch (e) {} }
+    return out;
+  } catch (e) { return {}; }
+})();
 const saveScores = () => { try { localStorage.setItem(SCORE_KEY, JSON.stringify(SCORES)); } catch (e) {} };
 const outcomeOf = (n) => (SCORES[n] || {}).outcome || "";
 const TRACK_KEY = "em-gb1-track";
@@ -2451,8 +2517,10 @@ function liveEvents() {
     t: /jds/i.test(e.name) ? "JDS" : /j?250/i.test(e.name) ? "J250"
       : /j?125/i.test(e.name) ? "J125" : /jc\b/i.test(e.name) ? "JC"
       : e.src === "utr" ? "UTR" : "Open",
-    ball: e.ball || "yellow",
-    ballStated: e.ball || "",
+    // "?" is the harvester saying the page states both colours or neither. Keep
+    // that as "unknown" rather than dressing it up as yellow.
+    ball: BALL_OK(e.ball) ? String(e.ball).toLowerCase() : "",
+    ballStated: BALL_OK(e.ball) ? String(e.ball).toLowerCase() : "",
     dropped: (() => {
       const age = MY_AGE();
       const ages = Array.isArray(e.ages) ? e.ages : null;
@@ -3064,13 +3132,19 @@ function viewPathway() {
           <span><b>Matches</b>${esc((e.info && e.info.matches) || matchesOf(e))}</span>
           <span><b>UTR</b>${e.src === "utr"
             ? "counts — this event is listed on UTR"
-            : (e.ball === "green" ? "green ball — counts only if the club lists it with UTR" : "counts")}</span>
+            : (ballFor(e.n, e.ball) === "green" ? "green ball — counts only if the club lists it with UTR"
+              : ballFor(e.n, e.ball) ? "counts" : "check the ball colour before entering")}</span>
           <span><b>Enter by</b>${e.regEnd ? fmtShort(e.regEnd) : "not published"}</span>
           <span><b>Club round</b>${clubClash(e) ? "round " + clubClash(e) + " that day" : "none that day"}</span>
           <span><b>Level</b>${e.utrMin != null ? e.utrMin + "–" + e.utrMax : (e.info && e.info.standard ? esc(e.info.standard) : "not published")}</span>
           ${e.info && e.info.time ? `<span><b>Time</b>${esc(e.info.time)}</span>` : ""}
           ${e.info && e.info.age ? `<span><b>Age</b>${esc(e.info.age)}</span>` : ""}
           ${e.info && e.info.verified ? `<span><b>Verified</b>counts as a verified UTR result</span>` : ""}
+        </div>
+        <div class="ballpick">
+          <span class="ballpicklbl">Ball</span>
+          ${["green", "yellow", "orange", "red"].map((b) => `<button class="ballbtn${ballFor(e.n, e.ball) === b ? " on" : ""}" data-ball="${esc(e.n)}|${b}">${b[0].toUpperCase() + b.slice(1)}</button>`).join("")}
+          <button class="ballbtn${ballFor(e.n, e.ball) ? "" : " on"}" data-ball="${esc(e.n)}|">Not known</button>
         </div>
         ${e.dropped
           ? `<p class="evwhy">He cannot enter this one — ${esc(e.dropped)}.</p>`
@@ -3154,7 +3228,7 @@ function viewPathway() {
         // over, the score says what happened in that round. No invented wins.
         res: withdrew ? "A" : (roundResult(m) || "A"),
         withdrew: withdrew || undefined,
-        ball: rec.ball || (ev && ev.ball) || "",
+        ball: ballFor(evName, ev && ev.ball),
         typed: true,
       });
     });
@@ -3243,9 +3317,21 @@ function viewPathway() {
     return end != null && end <= todayMs;
   }).length;
   const seen = new Set();
+  // A round typed in the app can repeat a match already in the UTR history — same
+  // event, same score, same stage. Count it once, and never drop a history row.
+  const histRows = window.__matches || [];
+  const repeatsHistory = (m) => {
+    if (!m.typed || !m.score) return false;
+    const nm = String(m.opp || "").trim().toLowerCase();
+    return histRows.some((h) => h.event === m.event
+      && String(h.score || "").trim() === String(m.score || "").trim()
+      && roundKind(h) && roundKind(h) === roundKind(m)
+      && (!nm || nm === "opponent not named" || String(h.opp || "").trim().toLowerCase() === nm));
+  };
   const M = [...(window.__matches || []), ...typed].filter((m) => {
     if (pendingEvents.has(m.event)) return false;
     if (!m.res) return false;
+    if (repeatsHistory(m)) return false;
     const k = (m.d || "") + "|" + (m.event || "") + "|" + (m.score || "") + "|" + (m.round || "") + "|" + (m.opp || "");
     if (seen.has(k)) return false;
     seen.add(k);
@@ -3335,7 +3421,7 @@ function viewPathway() {
           <div><div class="mevname">${esc(e.name)}${medalFor(e) && medalFor(e) !== "⚠" ? ` <span class="cup">${medalFor(e)}</span>` : ""}${e.ms.every((m) => m.res === "A") ? ` <span class="wchip">${e.ms[0].withdrew ? "Withdrew" : "No score yet"}</span>` : ""}</div>
             <div class="mevmeta"><span class="mevd">${range}</span>
               ${e.ms.map((m) => `<span class="mpill ${m.res === "W" ? "w" : m.res === "L" ? "l" : "a"}">${m.res === "A" ? "–" : m.res} ${esc(m.score)}</span>`).join("")}
-              ${ballSvg(String((SCORES[e.name] || {}).ball || e.ms[0].ball || "").toLowerCase())}
+              ${ballSvg(ballFor(e.name, e.ms[0].ball))}
             </div>
           </div>
           <span class="mevchev">${open ? "▾" : "▸"}</span>
@@ -4825,11 +4911,11 @@ function openScoreSheet(n) {
   // The harvester already knows the colour for most events; offer it as the
   // default so he only touches this when the club says something different.
   const listed = (liveEvents() || []).find((x) => x.n === n);
-  // Only pre-fill a colour the listing actually states: liveEvents() defaults an
-  // unknown ball to yellow for display, which would quietly claim this event is
-  // yellow when nobody said so.
+  // Only pre-fill a colour the listing actually states: "?" from the harvester
+  // means the page gives both or neither, so it is not a colour.
   const listedBall = (listed && (listed.ballStated || "")) || "";
-  const ballNow = ev.ball || listedBall;
+  const ballNow = ballFor(n, listedBall);
+  const fromListing = !BALL_OK(BALLS[n]) && !BALL_OK(ev.ball) && !!listedBall;
   const ballOpt = (v, label) => `<option value="${v}"${ballNow === v ? " selected" : ""}>${label}</option>`;
   openSheet(`<div class="grab"></div>
     <button class="ovclose" data-close="1" aria-label="Close">×</button>
@@ -4847,14 +4933,20 @@ function openScoreSheet(n) {
           ${ballOpt("red", "Red")}
         </select></label>
     </div>
-    ${!ev.ball && listedBall ? `<p class="caption" style="margin:0 0 10px">Ball taken from the event listing — change it if the club says otherwise.</p>` : ""}
+    ${fromListing ? `<p class="caption" style="margin:0 0 10px">Ball taken from the event listing — change it if the club says otherwise.</p>`
+      : (!ballNow ? `<p class="caption" style="margin:0 0 10px">This tournament does not publish a ball colour. Pick one and it is used everywhere.</p>` : "")}
     <div id="scoreRows">
       ${rows.map((m, i) => `<div class="srow2">
-        <input class="slabel" data-sl="${i}" value="${esc(m.label || "")}" placeholder="Round 1">
-        <input class="sname" data-sn="${i}" value="${esc(m.opp || "")}" placeholder="Opponent name">
-        <input class="sdate" data-sd="${i}" type="date" value="${esc(m.date || "")}">
-        <input class="sscore" data-ss="${i}" value="${esc(m.score || "")}" placeholder="6-2 6-3">
-        <input class="sutr" data-su="${i}" value="${esc(m.oppUtr || "")}" placeholder="UTR">
+        <label class="sfield"><span>Round</span>
+          <input class="slabel" data-sl="${i}" value="${esc(m.label || "")}" placeholder="Final"></label>
+        <label class="sfield"><span>Opponent</span>
+          <input class="sname" data-sn="${i}" value="${esc(m.opp || "")}" placeholder="Name"></label>
+        <label class="sfield"><span>Score</span>
+          <input class="sscore" data-ss="${i}" value="${esc(m.score || "")}" placeholder="6-2 6-3"></label>
+        <label class="sfield"><span>Opponent UTR</span>
+          <input class="sutr" data-su="${i}" value="${esc(m.oppUtr || "")}" placeholder="optional"></label>
+        <label class="sfield"><span>Date</span>
+          <input class="sdate" data-sd="${i}" type="date" value="${esc(m.date || "")}"></label>
         <button class="sdel" data-sdel="${i}" title="Delete this round">×</button>
       </div>`).join("") || `<p class="caption">No matches yet.</p>`}
     </div>
@@ -4869,8 +4961,12 @@ function openScoreSheet(n) {
   // the ball and the end date were silently dropped.
   const ballSel = document.getElementById("evBall");
   if (ballSel) ballSel.onchange = () => {
-    SCORES[n] = { ...(SCORES[n] || {}), ball: ballSel.value };
-    saveScores(); schedulePush(); renderAll();
+    if (ballSel.value) BALLS[n] = ballSel.value; else delete BALLS[n];
+    // keep the sheet's own copy in step, so old builds agree with this one
+    const r = { ...(SCORES[n] || {}) };
+    if (ballSel.value) r.ball = ballSel.value; else delete r.ball;
+    SCORES[n] = r;
+    saveBalls(); saveScores(); schedulePush(); renderAll();
     showToast(ballSel.value ? "Ball saved · " + ballSel.value : "Ball cleared");
   };
   const endInp = document.getElementById("evEnd");
@@ -4962,6 +5058,22 @@ document.addEventListener("click", (ev) => {
 }, true);
 
 document.addEventListener("click", (ev) => {
+  // Event names can contain "|" (a pinned page title does), so split at the last one.
+  const bb = ev.target && ev.target.closest ? ev.target.closest("[data-ball]") : null;
+  if (bb) {
+    ev.preventDefault(); ev.stopPropagation();
+    const raw = bb.dataset.ball || "";
+    const cut = raw.lastIndexOf("|");
+    const name = raw.slice(0, cut), val = raw.slice(cut + 1);
+    if (!name) return;
+    if (val) BALLS[name] = val;
+    else delete BALLS[name];
+    // "Not known" must also clear the sheet's colour, or the old one keeps winning.
+    if (!val && SCORES[name] && SCORES[name].ball) { const r = { ...SCORES[name] }; delete r.ball; SCORES[name] = r; saveScores(); }
+    saveBalls(); schedulePush(); renderAll();
+    showToast(val ? "Ball set to " + val : "Ball cleared — not published");
+    return;
+  }
   const o = ev.target && ev.target.closest ? ev.target.closest("[data-out]") : null;
   if (o) {
     const n = o.dataset.out;
