@@ -1,7 +1,7 @@
 name: Test browser harvest
 on:
   push:
-    paths: ["tests/harvest_check.py", "tests/age_rule.py", "events.py", "index.html"]
+    paths: ["tests/harvest_check.py", "tests/age_rule.py", "tests/presentation.js", "tests/tag_rules.js", "events.py", "index.html"]
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -10,8 +10,16 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install playwright && python -m playwright install --with-deps chromium
-      - run: python tests/age_rule.py
-      - run: python tests/harvest_check.py
-      - run: node tests/tag_rules.js index.html
-      - run: node tests/presentation.js index.html
+      # Cheap, deterministic checks first: a failure here must not be hidden
+      # behind the slow network test, which is what used to happen.
+      - name: Age rule
+        run: python tests/age_rule.py
+      - name: Tag rules
+        run: node tests/tag_rules.js index.html
+      - name: Presentation
+        run: node tests/presentation.js index.html
+      - name: Live harvest check (network, slow)
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+          python tests/harvest_check.py

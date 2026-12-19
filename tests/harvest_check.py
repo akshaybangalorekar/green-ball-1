@@ -1,8 +1,13 @@
 """Regression test for the eligibility rule. Runs the real verify_on_page against known URLs."""
-import json, re, sys, urllib.request
+import json, os, re, sys, urllib.request
 from playwright.sync_api import sync_playwright
 
-src = open("events.py").read()
+# events.py imports rules from the repo root; running this file as tests/harvest_check.py
+# puts tests/ on sys.path, not the root.
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+
+src = open(os.path.join(ROOT, "events.py")).read()
 prefix = src[:src.index("raw_utr = utr_events()")]     # everything except the harvest run itself
 ns = {}
 exec(compile(prefix, "events.py", "exec"), ns)
