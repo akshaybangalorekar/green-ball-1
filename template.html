@@ -317,6 +317,8 @@
   .sfield { display: flex; flex-direction: column; gap: 3px; }
   .sfield span { font-family: var(--mono); font-size: 8.5px; letter-spacing: .04em;
     text-transform: uppercase; color: var(--ink-dim); }
+  .sfield select { height: 30px; border: 1px solid var(--line); border-radius: 8px;
+    padding: 0 6px; font-size: 11px; background: var(--surface-2); }
   .sfield input { height: 30px; border: 1px solid var(--line); border-radius: 8px; padding: 0 8px;
     font-size: 11px; background: var(--surface-2); }
   .sdel { width: 26px; height: 30px; border-radius: 8px; border: 1px solid var(--line);
@@ -3101,7 +3103,7 @@ function viewPathway() {
         oppUtr: m.oppUtr || "",
         score: m.score,
         res: !scored ? "A" : rec.outcome === "won" ? "W" : rec.outcome === "eliminated" ? "L" : "A",
-        ball: (ev && ev.ball) || "",
+        ball: (SCORES[evName] || {}).ball || (ev && ev.ball) || "",
         typed: true,
       });
     });
@@ -4749,8 +4751,12 @@ function openScoreSheet(n) {
     <div class="srow2" style="grid-template-columns:1fr 1fr">
       <label class="sfield"><span>Event ends</span>
         <input type="date" id="evEnd" value="${esc((SCORES[n] || {}).end || "")}"></label>
-      <label class="sfield"><span>Outcome</span>
-        <input value="${esc((SCORES[n] || {}).outcome || "not marked")}" readonly></label>
+      <label class="sfield"><span>Ball</span>
+        <select id="evBall">
+          <option value=""${!(SCORES[n] || {}).ball ? " selected" : ""}>not set</option>
+          <option value="green"${(SCORES[n] || {}).ball === "green" ? " selected" : ""}>Green</option>
+          <option value="yellow"${(SCORES[n] || {}).ball === "yellow" ? " selected" : ""}>Yellow</option>
+        </select></label>
     </div>
     <div id="scoreRows">
       ${rows.map((m, i) => `<div class="srow2">
