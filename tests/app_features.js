@@ -244,6 +244,28 @@ const kpi = (html, label) => {
     "got " + JSON.stringify(kpi(dup, "Matches won")));
   ok("a new round in the same event still counts", /L 4-6/.test(dup), dup.match(/mpill[^>]*>[^<]*/g) ? "" : "");
 
+  /* ---------- 8. a blank row is not a round ---------- */
+  dom = boot({
+    seed: {
+      "em-gb1-entered": { "Test Green Event": day(1), "Test Yellow Event": day(2) },
+      "em-gb1-scores": {
+        // one real round, one blank the sheet left behind
+        "Test Green Event": { outcome: "won", matches: [{ label: "", opp: "", score: "", date: "", oppUtr: "" }, { label: "Final", score: "6-2" }] },
+        // nothing but a blank row
+        "Test Yellow Event": { outcome: "won", matches: [{ label: "", opp: "", score: "", date: "", oppUtr: "" }] },
+      },
+    },
+  });
+  await settle(220);
+  const blanks = view(dom);
+  ok("a blank row does not add a round", kpi(blanks, "Matches won") === "9 of 12", "got " + JSON.stringify(kpi(blanks, "Matches won")));
+  ok("no empty '–' chip is shown", !/mpill a">– /.test(blanks), (blanks.match(/mpill a[^<]*</g) || []).join(","));
+  ok("an event with only a blank row is not listed", !/mevname">Test Yellow Event/.test(blanks));
+  const blankBtn = [...dom.window.document.querySelectorAll("[data-scoreopen]")]
+    .find((b) => b.dataset.scoreopen === "Test Yellow Event");
+  ok("its Score button carries no count", blankBtn && blankBtn.textContent.trim() === "Score",
+    blankBtn ? JSON.stringify(blankBtn.textContent) : "no button");
+
   dom.window.close();
   console.log(`\n${checks - fails} of ${checks} checks pass` + (fails ? `, ${fails} failed` : ""));
   process.exit(fails ? 1 : 0);

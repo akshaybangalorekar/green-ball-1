@@ -2918,7 +2918,7 @@ function viewPathway() {
             <div class="regname">${esc(e.n.split("\u2014")[0].trim())}</div>
             <div class="regmeta">${fmtShort(e.d)} ${fmtDay(e.d)}${e.s ? " · " + esc(e.s) : ""}${e.dr ? " · " + esc(e.dr) : ""}${oc ? " · " + esc(oc) : ""}</div>
             <div class="regacts">
-              <button class="actbtn" data-scoreopen="${esc(e.n)}">Score${(sc.matches || []).length ? " · " + (sc.matches || []).length : ""}</button>
+              <button class="actbtn" data-scoreopen="${esc(e.n)}">Score${(() => { const n2 = (sc.matches || []).filter((m) => [m.label, m.opp, m.score, m.date, m.oppUtr].some((v) => String(v || "").trim() !== "")).length; return n2 ? " · " + n2 : ""; })()}</button>
             </div>
           </div>`;
           }).join("")}
@@ -3212,6 +3212,11 @@ function viewPathway() {
     if (!rec.outcome) return;                 // nothing counts until Won or Eliminated
     const withdrew = rec.outcome === "withdrew";
     (rec.matches || []).forEach((m) => {
+      // A row with nothing in it at all is a blank the sheet left behind, not a
+      // round. Drop it instead of showing an empty "–" chip against the event.
+      const filled = [m.label, m.opp, m.score, m.date, m.oppUtr]
+        .some((v) => String(v || "").trim() !== "");
+      if (!filled) return;
       const ev = (liveEvents() || []).find((x) => x.n === evName);
       // undated rows take the date of the latest match already in this event,
       // so a new round sits with the event rather than jumping to today
