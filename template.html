@@ -3086,9 +3086,9 @@ function viewPathway() {
     if (!rec.outcome) return;                 // nothing counts until Won or Eliminated
     (rec.matches || []).forEach((m) => {
       const nums = (String(m.score || "").match(/\d+/g) || []).map(Number);
-      if (nums.length < 2) return;
       let mine = 0, theirs = 0;
       for (let i = 0; i + 1 < nums.length; i += 2) { mine += nums[i]; theirs += nums[i + 1]; }
+      const scored = nums.length >= 2;
       const ev = (liveEvents() || []).find((x) => x.n === evName);
       // undated rows take the date of the latest match already in this event,
       // so a new round sits with the event rather than jumping to today
@@ -3100,7 +3100,7 @@ function viewPathway() {
         opp: (m.opp || "").trim() || "opponent not named",
         oppUtr: m.oppUtr || "",
         score: m.score,
-        res: rec.outcome === "won" ? "W" : rec.outcome === "eliminated" ? "L" : "A",
+        res: !scored ? "A" : rec.outcome === "won" ? "W" : rec.outcome === "eliminated" ? "L" : "A",
         ball: (ev && ev.ball) || "",
         typed: true,
       });
