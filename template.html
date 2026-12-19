@@ -3085,7 +3085,6 @@ function viewPathway() {
     const rec = SCORES[evName] || {};
     if (!rec.outcome) return;                 // nothing counts until Won or Eliminated
     (rec.matches || []).forEach((m) => {
-      if (!m.opp || !m.opp.trim()) return;    // a match needs a name
       const nums = (String(m.score || "").match(/\d+/g) || []).map(Number);
       if (nums.length < 2) return;
       let mine = 0, theirs = 0;
@@ -3098,7 +3097,7 @@ function viewPathway() {
       typed.push({
         d: (m.date || fallback),
         event: evName,
-        opp: m.opp.trim(),
+        opp: (m.opp || "").trim() || "opponent not named",
         oppUtr: m.oppUtr || "",
         score: m.score,
         res: rec.outcome === "won" ? "W" : rec.outcome === "eliminated" ? "L" : "A",
@@ -3173,10 +3172,7 @@ function viewPathway() {
   };
   const flagCount = pendingAll.filter((k) => {
     const end = evEnd(k);
-    if (end == null) return false;
-    if (end > todayMs) return false;              // future events never flag
-    if ((todayMs - end) > 7 * 86400000) return false;  // past events stay quiet
-    return allWins(k);
+    return end != null && end <= todayMs;
   }).length;
   const seen = new Set();
   const M = [...(window.__matches || []), ...typed].filter((m) => {
