@@ -1,15 +1,10 @@
 {
- "generated": "2026-12-19T10:25:42Z",
+ "generated": "2026-12-19T17:00:04Z",
  "count": 157,
  "dropped": 16,
  "run": {
-  "added": [
-   "FDTENNIS Open Singles Match Play Circuit",
-   "St Andrews Christmas Junior Prize Money Event ($300 prize pool)"
-  ],
-  "gone": [
-   "Lakeview TC Reservoir -  Singles Classic ($200/$100 prize for the winner, $100/$50 for runner up)"
-  ],
+  "added": [],
+  "gone": [],
   "tagged": [
    {
     "name": "2026 CBC Vida Altona Green Ball Tournament #4",
@@ -79,39 +74,15 @@
  },
  "rejected": [
   {
-   "name": "Nanjng Tongben UTR  Event",
-   "reason": "outside Victoria"
-  },
-  {
-   "name": "TD TENNIS UTR 积分赛·新网体育第一站（12月19日）",
-   "reason": "outside Victoria"
-  },
-  {
-   "name": "TORNEO PROFESIONAL DE TENIS FEMENIL “Club Alemán / AMTP 2026” Bolsa $8,000.",
-   "reason": "outside Victoria"
-  },
-  {
-   "name": "II TORNEO FEMENIL ABIERTO CLUB DEPORTIVO EL SABINAL TLAXCALA/AMTP 2026 Bols",
-   "reason": "outside Victoria"
-  },
-  {
-   "name": "FLORHAM PARK & CHATHAM:UTR Singles Match Play-All Ages & Levels-SAT, DEC 19",
-   "reason": "outside Victoria"
-  },
-  {
-   "name": "Birchwood UTR One-Day Open – Singles & Doubles",
-   "reason": "outside Victoria"
-  },
-  {
    "name": "Saturday | UTR Verified (1–7) Junior Singles | Medals |",
    "reason": "outside Victoria"
   },
   {
-   "name": "The Beasts Tennis Academy UTR",
+   "name": "[Mendon] UTR 1-3 & 3-7, Junior Grand Prix (verified)",
    "reason": "outside Victoria"
   },
   {
-   "name": "[Mendon] UTR 1-3 & 3-7, Junior Grand Prix (verified)",
+   "name": "December 19 - Life Time Crosstown JR. Singles Event - UTR 1-2",
    "reason": "outside Victoria"
   },
   {
@@ -147,15 +118,7 @@
    "reason": "outside Victoria"
   },
   {
-   "name": "跃利UTR网球星战赛（青少年）1-3",
-   "reason": "outside Victoria"
-  },
-  {
    "name": "JUNIORS UTR RATING CHALLENGE (Below 14 years) – 2026",
-   "reason": "outside Victoria"
-  },
-  {
-   "name": "Junior U8, U9 & U10 Tennis Energy Tour CH2",
    "reason": "outside Victoria"
   },
   {
@@ -199,10 +162,6 @@
    "reason": "outside Victoria"
   },
   {
-   "name": "LNRC Verified Matchplay (2 matches in 2 hours)",
-   "reason": "outside Victoria"
-  },
-  {
    "name": "PACC Junior Sunday Match Play",
    "reason": "outside Victoria"
   },
@@ -211,7 +170,15 @@
    "reason": "outside Victoria"
   },
   {
+   "name": "FULL-Dec 20-Life Time St. Louis Park JR. Verified Singles Event UTR 1-2.5",
+   "reason": "outside Victoria"
+  },
+  {
    "name": "Junior Circuits by Asics - Centercourt - NJ FALL DISTRICT SLAM: UTR 1.00-4.99, Green & Orange ball *Prizes for Division Winners* (December 20, 2026)",
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "CourtSense at Tenafly Racquet Club Match Play Dec 20",
    "reason": "outside Victoria"
   },
   {
@@ -231,15 +198,15 @@
    "reason": "outside Victoria"
   },
   {
-   "name": "UTR School Holidays Yellow Performance Camp - Meadowbank",
-   "reason": "outside Victoria"
-  },
-  {
    "name": "UTR School Holidays Yellow Performance Camp - Rockdale",
    "reason": "outside Victoria"
   },
   {
    "name": "VBTA Junior School holiday UTR match and squad programme Dec 21-24 Week 1",
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "UTR School Holidays Yellow Performance Camp - Meadowbank",
    "reason": "outside Victoria"
   },
   {
@@ -439,10 +406,6 @@
    "reason": "outside Victoria"
   },
   {
-   "name": "TD Tennis UTR积分赛 爱力无限站 Event",
-   "reason": "outside Victoria"
-  },
-  {
    "name": "Men's Singles Tournament",
    "reason": "outside Victoria"
   },
@@ -459,7 +422,39 @@
    "reason": "outside Victoria"
   },
   {
+   "name": "Men' Singles Open with Prize Money",
+   "reason": "outside Victoria"
+  },
+  {
    "name": "U14 & U16 boys",
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "Noah Sports Singles & Doubles UTR Match Play (Dec 2026 - Week 4)",
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "JWTS Bahrain Junior Open 3",
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "UTR ONE DAY 25/12",
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "CHECKBOM Tennis Academy | U10 Boys & Girls",
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "TD Tennis UTR积分赛 超新星站",
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "Men Open Single Tournament",
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "CHRISTMAS DAY Matchplay at TTC Hosted by Kareem",
    "reason": "outside Victoria"
   },
   {
@@ -575,15 +570,11 @@
    "reason": "outside Victoria"
   },
   {
-   "name": "Blue Gum TE Cup Green ball & UTR 1-7 | Saturday 19 th Dec | Max 24 Players",
+   "name": "Riviera Junior Series – Red, Orange & Green Ball Divisions | Riviera Tennis",
    "reason": "outside Victoria"
   },
   {
    "name": "December School Holidays HVTC and MVTC Yellow and Green ball Clinic.",
-   "reason": "outside Victoria"
-  },
-  {
-   "name": "Riviera Junior Series – Red, Orange & Green Ball Divisions | Riviera Tennis",
    "reason": "outside Victoria"
   },
   {
@@ -724,6 +715,10 @@
   },
   {
    "name": "AITA Winter Match Play Series [GREEN BALL]",
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "Junior Circuits - New Orleans Spring Qualifier UTR 1-4.99 + Green Ball",
    "reason": "outside Victoria"
   },
   {
@@ -882,36 +877,16 @@
  "uncertain": [],
  "clubs": [
   {
-   "id": 1781512,
-   "name": "Nanjing Tongben Tennis Center"
-  },
-  {
-   "id": 1919737,
-   "name": "TD Tennis Club"
-  },
-  {
-   "id": 12574,
-   "name": "Asociacion Mexicana de Tenistas Profesionales"
-  },
-  {
-   "id": 80,
-   "name": "Centercourt Club & Sports"
-  },
-  {
-   "id": 838319,
-   "name": "Birchwood Racquet Club"
-  },
-  {
    "id": 13900,
    "name": "Stonebridge Ranch Country Club"
   },
   {
-   "id": 1922652,
-   "name": "The Beasts Tennis Squad"
-  },
-  {
    "id": 1667118,
    "name": "Mendon Racquet Club"
+  },
+  {
+   "id": 75,
+   "name": "Life Time Tennis — Minnesota"
   },
   {
    "id": 3127,
@@ -942,10 +917,6 @@
    "name": "The Riviera Tennis Club"
   },
   {
-   "id": 1944030,
-   "name": "Shanghai Yueli Tennis Club"
-  },
-  {
    "id": 1025003,
    "name": "In2tennis"
   },
@@ -954,8 +925,8 @@
    "name": "White Lines Tour"
   },
   {
-   "id": 1458671,
-   "name": "Tennis Knights Calpe"
+   "id": 1919737,
+   "name": "TD Tennis Club"
   },
   {
    "id": 1511466,
@@ -974,6 +945,10 @@
    "name": "Fault Tennis"
   },
   {
+   "id": 80,
+   "name": "Centercourt Club & Sports"
+  },
+  {
    "id": 138,
    "name": "The Atlantic Club"
   },
@@ -988,10 +963,6 @@
   {
    "id": 6798,
    "name": "Stratton Mountain Resort"
-  },
-  {
-   "id": 9841,
-   "name": "Lake Norman Racquet and Social Club"
   },
   {
    "id": 841698,
@@ -1114,12 +1085,12 @@
    "name": "Eagles Amman"
   },
   {
-   "id": 1607978,
-   "name": "Melbourne Tennis Academy"
-  },
-  {
    "id": 1058746,
    "name": "Bear Republic Racquet and Tennis"
+  },
+  {
+   "id": 1607978,
+   "name": "Melbourne Tennis Academy"
   },
   {
    "id": 9101,
@@ -1186,8 +1157,32 @@
    "name": "SSS Tennis Academy"
   },
   {
+   "id": 9936,
+   "name": "Rackets Academy"
+  },
+  {
    "id": 1720665,
    "name": "Fighters Academy"
+  },
+  {
+   "id": 1951245,
+   "name": "Noah Sports Centre"
+  },
+  {
+   "id": 1275291,
+   "name": "Junior World Tennis Series"
+  },
+  {
+   "id": 1930543,
+   "name": "REFAEL TENNIS CLUB "
+  },
+  {
+   "id": 1953221,
+   "name": "Checkbom Tennis Life"
+  },
+  {
+   "id": 1671262,
+   "name": "Strategy Sports Club"
   },
   {
    "id": 1098149,
@@ -1244,10 +1239,6 @@
   {
    "id": 7657,
    "name": "Midtown Athletic Club Rochester"
-  },
-  {
-   "id": 75,
-   "name": "Life Time Tennis — Minnesota"
   },
   {
    "id": 8658,
