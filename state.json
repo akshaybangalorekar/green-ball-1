@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T00:01:44.137Z",
+ "updated": "2026-12-19T00:01:52.934Z",
  "entered": {
   "2026 OC JC Bulleen Tennis Club Summer Tournament": "2026-12-08",
   "2026 J125 Dingley Tournament": "2026-12-08",
@@ -112,11 +112,13 @@
      "label": "Round 1",
      "score": "",
      "opp": "Hollie Zirobwa",
-     "oppUtr": "1.xx"
+     "oppUtr": "1.xx",
+     "date": "2026-12-19"
     },
     {
      "label": "",
-     "score": ""
+     "score": "",
+     "date": "2026-12-19"
     },
     {
      "label": "",
