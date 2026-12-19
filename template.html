@@ -319,6 +319,8 @@
     text-transform: uppercase; color: var(--ink-dim); }
   .sfield input { height: 30px; border: 1px solid var(--line); border-radius: 8px; padding: 0 8px;
     font-size: 11px; background: var(--surface-2); }
+  .sdel { width: 26px; height: 30px; border-radius: 8px; border: 1px solid var(--line);
+    background: var(--surface-2); color: #b45a1e; font-size: 15px; line-height: 1; cursor: pointer; }
   .srow2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 8px; }
   .sname { height: 30px; border: 1px solid var(--line); border-radius: 8px; padding: 0 9px; font-size: 12px; }
   .sdate { height: 30px; border: 1px solid var(--line); border-radius: 8px; padding: 0 4px; font-size: 10px; }
@@ -3180,12 +3182,13 @@ function viewPathway() {
   const M = [...(window.__matches || []), ...typed].filter((m) => {
     if (pendingEvents.has(m.event)) return false;
     if (!m.res) return false;
-    const k = (m.d || "") + "|" + (m.event || "") + "|" + (m.score || "");
+    const k = (m.d || "") + "|" + (m.event || "") + "|" + (m.score || "") + "|" + (m.round || "");
     if (seen.has(k)) return false;
     seen.add(k);
     return true;
   });
   const gPct = (m) => {
+    if (m.res === "A") return null;
     const a = (String(m.score || "").match(/\d+/g) || []).map(Number);
     if (a.length < 2) return null;
     let mine = 0, tot = 0;
@@ -3218,11 +3221,11 @@ function viewPathway() {
     return arr.length ? Math.round(arr.reduce((a, b) => a + b, 0) / arr.length) : null;
   };
   const overallNow = (() => {
-    const arr = M.map(gPct).filter((x) => x != null);
+    const arr = M.filter((m) => m.res !== "A").map(gPct).filter((x) => x != null);
     return arr.length ? Math.round(arr.reduce((a, b) => a + b, 0) / arr.length) : 0;
   })();
   const overallLast3 = (() => {
-    const arr = M.filter((m) => last3.includes(m.event)).map(gPct).filter((x) => x != null);
+    const arr = M.filter((m) => last3.includes(m.event) && m.res !== "A").map(gPct).filter((x) => x != null);
     return arr.length ? Math.round(arr.reduce((a, b) => a + b, 0) / arr.length) : 0;
   })();
   const bandRow = (label, key, tint) => {
@@ -4760,6 +4763,7 @@ function openScoreSheet(n) {
         <input class="sdate" data-sd="${i}" type="date" value="${esc(m.date || "")}">
         <input class="sscore" data-ss="${i}" value="${esc(m.score || "")}" placeholder="6-2 6-3">
         <input class="sutr" data-su="${i}" value="${esc(m.oppUtr || "")}" placeholder="UTR">
+        <button class="sdel" data-sdel="${i}" title="Delete this round">×</button>
       </div>`).join("") || `<p class="caption">No matches yet.</p>`}
     </div>
     <button class="btn ghost small" id="addScoreRow" onclick="window.addScoreRow()" style="margin-top:10px">+ Add another match</button>
@@ -4783,6 +4787,16 @@ function openScoreSheet(n) {
       const m = [...((SCORES[n] || {}).matches || [])];
       m[i] = { ...(m[i] || {}), opp: inp.value.trim() };
       SCORES[n] = { ...(SCORES[n] || {}), matches: m }; saveScores(); schedulePush();
+    };
+  });
+  document.querySelectorAll("[data-sdel]").forEach((btn) => {
+    btn.onclick = (e) => {
+      e.preventDefault();
+      const i = Number(btn.dataset.sdel);
+      const m = [...((SCORES[n] || {}).matches || [])];
+      m.splice(i, 1);
+      SCORES[n] = { ...(SCORES[n] || {}), matches: m }; saveScores(); schedulePush();
+      openScoreSheet(n); renderAll(); showToast("Round deleted");
     };
   });
   document.querySelectorAll("[data-sd]").forEach((inp) => {
