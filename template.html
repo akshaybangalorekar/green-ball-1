@@ -305,6 +305,8 @@
   .mpill { font-family: var(--mono); font-size: 8.5px; text-transform: uppercase; border-radius: 99px; padding: 2px 7px; }
   .mpill.w { background: rgba(46,158,91,.14); color: #1f7a48; }
   .mpill.l { background: rgba(47,111,181,.10); color: #2f6fb5; }
+  .mpill.a { background: rgba(120,130,125,.12); color: #6b7a72; }
+  .wchip { font-family: var(--mono); font-size: 8.5px; text-transform: uppercase; border-radius: 99px; padding: 2px 7px; background: rgba(120,130,125,.14); color: #6b7a72; }
   .lvl { font-family: var(--mono); font-size: 8px; letter-spacing: .04em; text-transform: uppercase;
     color: #fff; border-radius: 99px; padding: 2px 7px; flex: 0 0 auto; }
   .cup { font-size: 12px; margin-left: 3px; }
@@ -2450,6 +2452,7 @@ function liveEvents() {
       : /j?125/i.test(e.name) ? "J125" : /jc\b/i.test(e.name) ? "JC"
       : e.src === "utr" ? "UTR" : "Open",
     ball: e.ball || "yellow",
+    ballStated: e.ball || "",
     dropped: (() => {
       const age = MY_AGE();
       const ages = Array.isArray(e.ages) ? e.ages : null;
@@ -2890,6 +2893,7 @@ function viewPathway() {
                  <b>${esc(next.name)} · ${next.at.toFixed(1)} UTR</b>
                  <small>${Math.max(0, next.at - u).toFixed(1)} to go · entry by ${esc(next.need)}</small>
                  ${firsts.length ? firsts.map(evRow).join("") : `<p class="caption">Nothing open right now.</p>`}
+                 ${PASS_UNDO.length ? `<p class="caption" style="margin-top:8px">Passed ${PASS_UNDO.length === 1 ? esc(String(PASS_UNDO[0]).split("\u2014")[0].trim().slice(0, 34)) : PASS_UNDO.length + " events"} · <button class="linkbtn" id="undoPass">Undo</button></p>` : ""}
                  ${moreCount ? `<p class="caption" style="margin-top:10px">+ ${moreCount} more in All events.</p>` : ""}
                </div>`
             : `<div class="vnode goal"><span class="vdot"></span><b>Top of the ladder</b>
@@ -3030,6 +3034,7 @@ function viewPathway() {
       return { label: "Not eligible", cls: "no" };
     };
     const pr = isEntered(e.n) ? { label: "Registered", cls: "reg" }
+      : PASSED.includes(e.n) ? { label: "Passed", cls: "" }
       : e.club ? { label: "Your club", cls: "club" }
       : e.closed ? { label: "Entries closed", cls: "no closed" }
       : e.dropped ? (whyLabel(e.dropped) || { label: "Not eligible", cls: "no" })
@@ -3043,6 +3048,7 @@ function viewPathway() {
       <div class="evtop"><span class="evdate">${fmtShort(e.d)}<i class="dow">${fmtDay(e.d)}</i></span><span class="evtier">${esc(e.t)}</span>
         ${srcChip(e)}
         <button class="whybtn" data-whybtn="1">Why</button>
+        ${PASSED.includes(e.n) && !isEntered(e.n) ? `<button class="whybtn" data-unpass="${esc(e.n)}">Unpass</button>` : ""}
         <button class="fav${FAVS.has(e.n) ? " on" : ""}" data-fav="${esc(e.n)}"
           aria-label="Favourite">${FAVS.has(e.n) ? "\u2665" : "\u2661"}</button>
         <span class="evpri ${pr.cls}">${esc(pr.label)}</span></div>
@@ -3109,15 +3115,29 @@ function viewPathway() {
     </details>`;
 
 
+  // One round's result, from its own score: sets first, then games on a tie.
+  // The event's outcome is only a fallback for a round that has no score — using
+  // it for every round turned a finalist's two wins into two losses.
+  const roundResult = (m) => {
+    if (m.res === "W" || m.res === "L") return m.res;
+    const n = (String(m.score || "").match(/\d+/g) || []).map(Number);
+    if (n.length < 2) return null;
+    let sw = 0, sl = 0, gw = 0, gl = 0;
+    for (let i = 0; i + 1 < n.length; i += 2) {
+      gw += n[i]; gl += n[i + 1];
+      if (n[i] > n[i + 1]) sw++; else if (n[i] < n[i + 1]) sl++;
+    }
+    if (sw !== sl) return sw > sl ? "W" : "L";
+    if (gw === gl) return null;
+    return gw > gl ? "W" : "L";
+  };
+
   const typed = [];
   Object.keys(SCORES || {}).forEach((evName) => {
     const rec = SCORES[evName] || {};
     if (!rec.outcome) return;                 // nothing counts until Won or Eliminated
+    const withdrew = rec.outcome === "withdrew";
     (rec.matches || []).forEach((m) => {
-      const nums = (String(m.score || "").match(/\d+/g) || []).map(Number);
-      let mine = 0, theirs = 0;
-      for (let i = 0; i + 1 < nums.length; i += 2) { mine += nums[i]; theirs += nums[i + 1]; }
-      const scored = nums.length >= 2;
       const ev = (liveEvents() || []).find((x) => x.n === evName);
       // undated rows take the date of the latest match already in this event,
       // so a new round sits with the event rather than jumping to today
@@ -3126,11 +3146,15 @@ function viewPathway() {
       typed.push({
         d: (m.date || fallback),
         event: evName,
+        round: (m.label || "").trim(),
         opp: (m.opp || "").trim() || "opponent not named",
         oppUtr: m.oppUtr || "",
         score: m.score,
-        res: !scored ? "A" : rec.outcome === "won" ? "W" : rec.outcome === "eliminated" ? "L" : "A",
-        ball: (SCORES[evName] || {}).ball || (ev && ev.ball) || "",
+        // A round with no score counts in nothing — the outcome says the event is
+        // over, the score says what happened in that round. No invented wins.
+        res: withdrew ? "A" : (roundResult(m) || "A"),
+        withdrew: withdrew || undefined,
+        ball: rec.ball || (ev && ev.ball) || "",
         typed: true,
       });
     });
@@ -3158,15 +3182,31 @@ function viewPathway() {
   const words = (x) => String(x || "").toLowerCase().match(/[a-z]+|\d{4}/g) || [];
   const STOP = new Set(["club", "tennis", "the", "and", "of", "tournament", "championships", "championship", "series"]);
   const key = (x) => words(x).filter((w) => !STOP.has(w));
-  const hasRound = (e, word) => e.ms.some((m) => {
+  // A round's place in the draw. Word boundaries matter: "quarterfinal" and
+  // "semifinal" both contain the letters of "final", and used to read as one.
+  const roundKind = (m) => {
     const r = String(m.round || "").toLowerCase();
-    return word === "final" ? (r.includes("final") && !r.includes("semi")) : r.includes(word);
-  });
+    if (!r) return null;
+    if (/consolation|plate|play-?off|classification/.test(r)) return "other";
+    if (/quarter/.test(r)) return "qf";
+    if (/semi/.test(r)) return "sf";
+    if (/\bfinals?\b/.test(r)) return "f";
+    return null;
+  };
+  // 🏆 won the event · 🥇 reached and lost the final · 🥈 reached and lost a semi.
+  // A knockout can only be called won from a won final: one recorded semi-final
+  // win used to earn a trophy for an event he actually lost in the final.
   const medalFor = (e) => {
-    if (e.ms.every((m) => m.res === "W")) return "🏆";
-    if (hasRound(e, "final")) return "🥇";
-    if (hasRound(e, "semi")) return "🥈";
-    return "";
+    const main = e.ms.filter((m) => roundKind(m) !== "other");
+    if (!main.length) return "";
+    const lostIn = (kind) => main.some((m) => roundKind(m) === kind && roundResult(m) === "L");
+    const wonIn = (kind) => main.some((m) => roundKind(m) === kind && roundResult(m) === "W");
+    if (lostIn("f")) return "🥇";
+    if (lostIn("sf")) return "🥈";
+    const knockout = main.some((m) => ["f", "sf", "qf"].includes(roundKind(m)));
+    if (knockout) return wonIn("f") ? "🏆" : "";
+    // group / round-robin events have no final: every match won is the event won
+    return main.every((m) => roundResult(m) === "W") ? "🏆" : "";
   };
   const isPendingEvent = (name) => {
     const a = key(name);
@@ -3273,8 +3313,8 @@ function viewPathway() {
   };
   const formCard = M.length ? `<div class="subcard">
     <div class="perfkpi">
-      <div class="krow"><span>Events won</span><b>${byEvent.filter((e) => medalFor(e) === "🏆").length} of ${byEvent.length}</b></div>
-      <div class="krow"><span>Matches won</span><b>${M.filter((m) => m.res === "W").length} of ${M.length}</b></div>
+      <div class="krow"><span>Events won</span><b>${byEvent.filter((e) => medalFor(e) === "🏆").length} of ${byEvent.filter((e) => e.ms.some((m) => m.res === "W" || m.res === "L")).length}</b></div>
+      <div class="krow"><span>Matches won</span><b>${M.filter((m) => m.res === "W").length} of ${M.filter((m) => m.res === "W" || m.res === "L").length}</b></div>
     </div>
     ${bandRow("Below his level", "below", "#9dbfe0")}
     ${bandRow("At his level", "at", "#6d9ecb")}
@@ -3292,9 +3332,9 @@ function viewPathway() {
       const range = ds[0] === ds[ds.length - 1] ? withYear(ds[0]) : withYear(ds[0]) + " – " + withYear(ds[ds.length - 1]);
       return `<div class="mev">
         <div class="mevhead" data-mev="${esc(e.name)}">
-          <div><div class="mevname">${esc(e.name)}${medalFor(e) && medalFor(e) !== "⚠" ? ` <span class="cup">${medalFor(e)}</span>` : ""}</div>
+          <div><div class="mevname">${esc(e.name)}${medalFor(e) && medalFor(e) !== "⚠" ? ` <span class="cup">${medalFor(e)}</span>` : ""}${e.ms.every((m) => m.res === "A") ? ` <span class="wchip">${e.ms[0].withdrew ? "Withdrew" : "No score yet"}</span>` : ""}</div>
             <div class="mevmeta"><span class="mevd">${range}</span>
-              ${e.ms.map((m) => `<span class="mpill ${m.res === "W" ? "w" : "l"}">${m.res} ${esc(m.score)}</span>`).join("")}
+              ${e.ms.map((m) => `<span class="mpill ${m.res === "W" ? "w" : m.res === "L" ? "l" : "a"}">${m.res === "A" ? "–" : m.res} ${esc(m.score)}</span>`).join("")}
               ${ballSvg(String((SCORES[e.name] || {}).ball || e.ms[0].ball || "").toLowerCase())}
             </div>
           </div>
@@ -3965,7 +4005,19 @@ function bind() {
       ev.stopPropagation();
       PASS_UNDO.push(b.dataset.pass); saveUndo();
       passEvent(b.dataset.pass); schedulePush(); renderAll();
-      showToast("Passed — Undo is at the top of the list");
+      showToast("Passed — Undo is just above");
+    };
+  });
+  document.querySelectorAll("[data-unpass]").forEach((b) => {
+    b.onclick = (ev) => {
+      ev.stopPropagation();
+      const name = b.dataset.unpass;
+      PASSED = PASSED.filter((n) => n !== name);
+      PASS_UNDO = PASS_UNDO.filter((n) => n !== name);
+      saveUndo();
+      try { localStorage.setItem(PASS_KEY, JSON.stringify(PASSED)); } catch (e) {}
+      schedulePush(); renderAll();
+      showToast("Back on the list");
     };
   });
   const ub = $("#undoPass");
@@ -3974,7 +4026,7 @@ function bind() {
     let restored = null, skipped = 0;
     while (PASS_UNDO.length) {
       const name = PASS_UNDO.pop();
-      const ev2 = (SOURCE || []).find((x) => x.n === name);
+      const ev2 = (liveEvents() || []).find((x) => x.n === name);
       if (ev2 && ev2.d < today) { skipped++; continue; }   // never restore a past event
       restored = name; break;
     }
@@ -4770,20 +4822,32 @@ function openScoreSheet(n) {
   window.__scoreFor = n;
   const ev = SCORES[n] || {};
   const rows = ev.matches || [];
+  // The harvester already knows the colour for most events; offer it as the
+  // default so he only touches this when the club says something different.
+  const listed = (liveEvents() || []).find((x) => x.n === n);
+  // Only pre-fill a colour the listing actually states: liveEvents() defaults an
+  // unknown ball to yellow for display, which would quietly claim this event is
+  // yellow when nobody said so.
+  const listedBall = (listed && (listed.ballStated || "")) || "";
+  const ballNow = ev.ball || listedBall;
+  const ballOpt = (v, label) => `<option value="${v}"${ballNow === v ? " selected" : ""}>${label}</option>`;
   openSheet(`<div class="grab"></div>
     <button class="ovclose" data-close="1" aria-label="Close">×</button>
     <h3>${esc(n.split("\u2014")[0].trim())}</h3>
     <p class="caption" style="margin:0 0 10px">One row per match. Edit the label or the score, then tap away to save.</p>
     <div class="srow2" style="grid-template-columns:1fr 1fr">
       <label class="sfield"><span>Event ends</span>
-        <input type="date" id="evEnd" value="${esc((SCORES[n] || {}).end || "")}"></label>
+        <input type="date" id="evEnd" value="${esc(ev.end || "")}"></label>
       <label class="sfield"><span>Ball</span>
         <select id="evBall">
-          <option value=""${!(SCORES[n] || {}).ball ? " selected" : ""}>not set</option>
-          <option value="green"${(SCORES[n] || {}).ball === "green" ? " selected" : ""}>Green</option>
-          <option value="yellow"${(SCORES[n] || {}).ball === "yellow" ? " selected" : ""}>Yellow</option>
+          <option value=""${ballNow ? "" : " selected"}>not set</option>
+          ${ballOpt("green", "Green")}
+          ${ballOpt("yellow", "Yellow")}
+          ${ballOpt("orange", "Orange")}
+          ${ballOpt("red", "Red")}
         </select></label>
     </div>
+    ${!ev.ball && listedBall ? `<p class="caption" style="margin:0 0 10px">Ball taken from the event listing — change it if the club says otherwise.</p>` : ""}
     <div id="scoreRows">
       ${rows.map((m, i) => `<div class="srow2">
         <input class="slabel" data-sl="${i}" value="${esc(m.label || "")}" placeholder="Round 1">
@@ -4794,19 +4858,33 @@ function openScoreSheet(n) {
         <button class="sdel" data-sdel="${i}" title="Delete this round">×</button>
       </div>`).join("") || `<p class="caption">No matches yet.</p>`}
     </div>
-    <button class="btn ghost small" id="addScoreRow" onclick="window.addScoreRow()" style="margin-top:10px">+ Add another match</button>
+    <button class="btn ghost small" id="addScoreRow" style="margin-top:10px">+ Add another match</button>
     <div class="regacts" style="margin-top:14px">
       <button class="actbtn ok" onclick="window.setOutcome('won')">Won</button>
       <button class="actbtn" onclick="window.setOutcome('withdrew')">Withdrew</button>
       <button class="actbtn no" onclick="window.setOutcome('eliminated')">Eliminated</button>
     </div>`);
   bindSheet();
+  // Event-level fields. These inputs existed but nothing was bound to them, so
+  // the ball and the end date were silently dropped.
+  const ballSel = document.getElementById("evBall");
+  if (ballSel) ballSel.onchange = () => {
+    SCORES[n] = { ...(SCORES[n] || {}), ball: ballSel.value };
+    saveScores(); schedulePush(); renderAll();
+    showToast(ballSel.value ? "Ball saved · " + ballSel.value : "Ball cleared");
+  };
+  const endInp = document.getElementById("evEnd");
+  if (endInp) endInp.onchange = () => {
+    SCORES[n] = { ...(SCORES[n] || {}), end: endInp.value };
+    saveScores(); schedulePush(); renderAll();
+    showToast(endInp.value ? "End date saved" : "End date cleared");
+  };
   document.querySelectorAll("[data-sl]").forEach((inp) => {
     inp.onchange = () => {
       const i = Number(inp.dataset.sl);
       const m = [...((SCORES[n] || {}).matches || [])];
       m[i] = { ...(m[i] || {}), label: inp.value.trim() };
-      SCORES[n] = { ...(SCORES[n] || {}), matches: m }; saveScores(); schedulePush();
+      SCORES[n] = { ...(SCORES[n] || {}), matches: m }; saveScores(); schedulePush(); renderAll();
     };
   });
   document.querySelectorAll("[data-sn]").forEach((inp) => {
@@ -4814,7 +4892,7 @@ function openScoreSheet(n) {
       const i = Number(inp.dataset.sn);
       const m = [...((SCORES[n] || {}).matches || [])];
       m[i] = { ...(m[i] || {}), opp: inp.value.trim() };
-      SCORES[n] = { ...(SCORES[n] || {}), matches: m }; saveScores(); schedulePush();
+      SCORES[n] = { ...(SCORES[n] || {}), matches: m }; saveScores(); schedulePush(); renderAll();
     };
   });
   document.querySelectorAll("[data-sdel]").forEach((btn) => {
@@ -4832,7 +4910,7 @@ function openScoreSheet(n) {
       const i = Number(inp.dataset.sd);
       const m = [...((SCORES[n] || {}).matches || [])];
       m[i] = { ...(m[i] || {}), date: inp.value };
-      SCORES[n] = { ...(SCORES[n] || {}), matches: m }; saveScores(); schedulePush();
+      SCORES[n] = { ...(SCORES[n] || {}), matches: m }; saveScores(); schedulePush(); renderAll();
     };
   });
   document.querySelectorAll("[data-su]").forEach((inp) => {
@@ -4840,7 +4918,7 @@ function openScoreSheet(n) {
       const i = Number(inp.dataset.su);
       const m = [...((SCORES[n] || {}).matches || [])];
       m[i] = { ...(m[i] || {}), oppUtr: inp.value.trim() };
-      SCORES[n] = { ...(SCORES[n] || {}), matches: m }; saveScores(); schedulePush();
+      SCORES[n] = { ...(SCORES[n] || {}), matches: m }; saveScores(); schedulePush(); renderAll();
       showToast("Saved");
     };
   });
@@ -4849,7 +4927,7 @@ function openScoreSheet(n) {
       const i = Number(inp.dataset.ss);
       const m = [...((SCORES[n] || {}).matches || [])];
       m[i] = { ...(m[i] || {}), score: inp.value.trim() };
-      SCORES[n] = { ...(SCORES[n] || {}), matches: m }; saveScores(); schedulePush();
+      SCORES[n] = { ...(SCORES[n] || {}), matches: m }; saveScores(); schedulePush(); renderAll();
       showToast("Score saved");
     };
   });

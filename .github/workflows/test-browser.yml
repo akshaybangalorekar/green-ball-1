@@ -1,7 +1,7 @@
 name: Test browser harvest
 on:
   push:
-    paths: ["tests/harvest_check.py", "tests/age_rule.py", "tests/presentation.js", "tests/tag_rules.js", "tests/clean_name.js", "events.py", "index.html"]
+    paths: ["tests/harvest_check.py", "tests/age_rule.py", "tests/presentation.js", "tests/tag_rules.js", "tests/clean_name.js", "tests/app_features.js", "tests/app_flows.js", "events.py", "index.html"]
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -20,6 +20,12 @@ jobs:
         run: node tests/clean_name.js index.html
       - name: Presentation
         run: node tests/presentation.js index.html
+      - name: Install jsdom
+        run: npm install jsdom --no-fund --no-audit
+      - name: The performance card, medals and score entry
+        run: node tests/app_features.js index.html
+      - name: The flows — code, pass/undo, edit, delete
+        run: node tests/app_flows.js index.html
       - name: Live harvest check (network, slow)
         run: |
           pip install playwright
