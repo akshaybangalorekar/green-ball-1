@@ -3178,7 +3178,7 @@ function viewPathway() {
   const M = [...(window.__matches || []), ...typed].filter((m) => {
     if (pendingEvents.has(m.event)) return false;
     if (!m.res) return false;
-    const k = (m.d || "") + "|" + (m.event || "") + "|" + (m.score || "") + "|" + (m.round || "");
+    const k = (m.d || "") + "|" + (m.event || "") + "|" + (m.score || "") + "|" + (m.round || "") + "|" + (m.opp || "");
     if (seen.has(k)) return false;
     seen.add(k);
     return true;
