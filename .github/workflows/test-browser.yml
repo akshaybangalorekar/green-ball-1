@@ -1,7 +1,7 @@
 name: Test browser harvest
 on:
   push:
-    paths: ["tests/harvest_check.py", "tests/age_rule.py", "tests/presentation.js", "tests/tag_rules.js", "events.py", "index.html"]
+    paths: ["tests/harvest_check.py", "tests/age_rule.py", "tests/presentation.js", "tests/tag_rules.js", "tests/clean_name.js", "events.py", "index.html"]
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -16,6 +16,8 @@ jobs:
         run: python tests/age_rule.py
       - name: Tag rules
         run: node tests/tag_rules.js index.html
+      - name: Sync name repair
+        run: node tests/clean_name.js index.html
       - name: Presentation
         run: node tests/presentation.js index.html
       - name: Live harvest check (network, slow)

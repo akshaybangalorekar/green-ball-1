@@ -1826,10 +1826,19 @@ const b64dec = (str) => decodeURIComponent(escape(atob(str.replace(/\n/g, ""))))
 // copy of the same event. Safe on clean text: an invalid byte sequence throws and we stop.
 const cleanName = (s) => {
   if (typeof s !== "string" || !/[^\x00-\x7f]/.test(s)) return s;
+  const once = (str) => { try { return decodeURIComponent(escape(str)); } catch (e) { return null; } };
   let prev = s;
   for (let i = 0; i < 24; i++) {
-    let next;
-    try { next = decodeURIComponent(escape(prev)); } catch (e) { break; }
+    let next = once(prev);
+    if (next === null) {
+      // A clean character can have been appended to a corrupted prefix (a name
+      // edited after the damage was done). Repair the prefix, keep the tail.
+      for (let cut = 1; cut <= 64 && cut < prev.length; cut++) {
+        const head = once(prev.slice(0, prev.length - cut));
+        if (head !== null) { next = head + prev.slice(prev.length - cut); break; }
+      }
+      if (next === null) break;
+    }
     if (next === prev) break;
     prev = next;
   }

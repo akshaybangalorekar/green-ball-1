@@ -1,8 +1,8 @@
 /* East Malvern — Green Ball 1
    Service worker: offline shell, update checks, notifications. */
 
-const SHELL = "gb1-shell-v8";
-const META = "gb1-meta-v8";
+const SHELL = "gb1-shell-v9";
+const META = "gb1-meta-v9";
 const SHELL_FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", (e) => {
