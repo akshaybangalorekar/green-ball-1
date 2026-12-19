@@ -3136,7 +3136,6 @@ function viewPathway() {
     return word === "final" ? (r.includes("final") && !r.includes("semi")) : r.includes(word);
   });
   const medalFor = (e) => {
-    if (isPendingEvent(e.name)) return "⚠";
     if (e.ms.every((m) => m.res === "W")) return "🏆";
     if (hasRound(e, "final")) return "🥇";
     if (hasRound(e, "semi")) return "🥈";
@@ -3266,10 +3265,10 @@ function viewPathway() {
       const range = ds[0] === ds[ds.length - 1] ? withYear(ds[0]) : withYear(ds[0]) + " – " + withYear(ds[ds.length - 1]);
       return `<div class="mev">
         <div class="mevhead" data-mev="${esc(e.name)}">
-          <div><div class="mevname">${esc(e.name)}${medalFor(e) ? ` <span class="cup">${medalFor(e)}</span>` : ""}</div>
+          <div><div class="mevname">${esc(e.name)}${medalFor(e) && medalFor(e) !== "⚠" ? ` <span class="cup">${medalFor(e)}</span>` : ""}</div>
             <div class="mevmeta"><span class="mevd">${range}</span>
               ${e.ms.map((m) => `<span class="mpill ${m.res === "W" ? "w" : "l"}">${m.res} ${esc(m.score)}</span>`).join("")}
-              ${ballSvg((e.ms[0].ball || "").toLowerCase())}
+              ${ballSvg(String((SCORES[e.name] || {}).ball || e.ms[0].ball || "").toLowerCase())}
             </div>
           </div>
           <span class="mevchev">${open ? "▾" : "▸"}</span>
@@ -3293,7 +3292,7 @@ function viewPathway() {
   return dash
     + fold("events", "All events", `${up.length} ahead`, evBody, false)
     + fold("perf", "My performance",
-      `${byEvent.length} EVENTS${flagCount ? ` · <span class="needflag">⚠ ${flagCount}</span>` : ""}`,
+      `${byEvent.length} EVENTS`,
       formCard + matchesCard, false)
 
     + fold("ladder", "The Ladder", `${MY_UTR != null ? MY_UTR.toFixed(1) : "—"} UTR · ${esc(STAGES[stageIndex(MY_UTR || 0)].name)}`, ladderCard(up), false)
