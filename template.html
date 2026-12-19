@@ -1821,6 +1821,20 @@ const setSyncState = (msg) => {
 
 const b64enc = (str) => btoa(unescape(encodeURIComponent(str)));
 const b64dec = (str) => decodeURIComponent(escape(atob(str.replace(/\n/g, ""))));
+// Names that went through an old latin-1 sync round trip come back mojibake-doubled.
+// Unwind it on the way in, so the union cannot keep both the clean and the corrupted
+// copy of the same event. Safe on clean text: an invalid byte sequence throws and we stop.
+const cleanName = (s) => {
+  if (typeof s !== "string" || !/[^\x00-\x7f]/.test(s)) return s;
+  let prev = s;
+  for (let i = 0; i < 24; i++) {
+    let next;
+    try { next = decodeURIComponent(escape(prev)); } catch (e) { break; }
+    if (next === prev) break;
+    prev = next;
+  }
+  return prev;
+};
 
 function localSnapshot() {
   return {
@@ -2020,9 +2034,13 @@ async function pushState() {
       // Merge with what is already on the server before writing, so this device
       // can never erase a registration another device added.
       try {
-        const remote = JSON.parse(atob(String(hd.content || "").replace(/\s/g, "")));
-        const unionObj = (a, b) => ({ ...(b || {}), ...(a || {}) });
-        const unionArr = (a, b) => [...new Set([...(b || []), ...(a || [])])];
+        const remote = JSON.parse(b64dec(String(hd.content || "")));
+        const unionObj = (a, b) => {
+          const out = {};
+          for (const src of [b || {}, a || {}]) for (const k of Object.keys(src)) out[cleanName(k)] = src[k];
+          return out;
+        };
+        const unionArr = (a, b) => [...new Set([...(b || []), ...(a || [])].map(cleanName))];
         ENTERED = unionObj(ENTERED, remote.entered);
         PASSED = unionArr(PASSED, remote.passed);
         FAVS = new Set([...(remote.favs || []), ...FAVS]);
@@ -2059,7 +2077,7 @@ const saveUndo = () => { try { localStorage.setItem(UNDO_KEY, JSON.stringify(PAS
 let PICKED_DAY = null;
 let HIDE = (() => { try { return JSON.parse(localStorage.getItem(HIDE_KEY) || "{}"); } catch (e) { return {}; } })();
 const setHide = (k, v) => { HIDE[k] = v; try { localStorage.setItem(HIDE_KEY, JSON.stringify(HIDE)); } catch (e) {} };
-let PASSED = (() => { try { return JSON.parse(localStorage.getItem(PASS_KEY) || "[]"); } catch (e) { return []; } })();
+let PASSED = (() => { try { return [...new Set(JSON.parse(localStorage.getItem(PASS_KEY) || "[]").map(cleanName))]; } catch (e) { return []; } })();
 const passEvent = (n) => {
   if (!PASSED.includes(n)) PASSED.push(n);
   try { localStorage.setItem(PASS_KEY, JSON.stringify(PASSED)); } catch (e) {}

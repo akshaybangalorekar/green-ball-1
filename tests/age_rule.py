@@ -1,6 +1,10 @@
 """Unit test for the minimum-age rule. Run: python tests/age_rule.py"""
-import sys
-src = open("events.py").read()
+import os, sys
+# events.py imports rules from the repo root; running this file as tests/age_rule.py
+# puts tests/ on sys.path, not the root. Run from anywhere and still import it.
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+src = open(os.path.join(ROOT, "events.py")).read()
 ns = {}
 exec(compile(src[:src.index("raw_utr = utr_events()")], "events.py", "exec"), ns)
 min_age_from, AGE = ns["min_age_from"], ns["AGE"]

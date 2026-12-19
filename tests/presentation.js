@@ -17,11 +17,14 @@ global.history = { replaceState(){} }; global.location = { hash: "" };
 
 const api = new Function(src + "; return { viewPathway, setLIVE:(v)=>{LIVE=v;} };")();
 
+// Dates are relative to today: the app hides events that have already started,
+// so a hard-coded date makes this test pass today and fail silently next week.
+const inDays = (n) => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10);
 const EVENTS = [
-  { name: "Test Dropped Event", date: "2026-12-10", src: "ta", ball: "yellow", dropped: "no age groups published", p: "Start here" },
-  { name: "Test Members Event", date: "2026-12-11", src: "ta", ball: "yellow", note: "members only — check before entering", p: "Start here" },
-  { name: "Test Green Ball Event", date: "2026-12-12", src: "ta", ball: "green", p: "Start here" },
-  { name: "Test Plain Event", date: "2026-12-13", src: "ta", ball: "yellow", p: "Start here" },
+  { name: "Test Dropped Event", date: inDays(7), src: "ta", ball: "yellow", dropped: "no age groups published", p: "Start here" },
+  { name: "Test Members Event", date: inDays(8), src: "ta", ball: "yellow", note: "members only — check before entering", p: "Start here" },
+  { name: "Test Green Ball Event", date: inDays(9), src: "ta", ball: "green", p: "Start here" },
+  { name: "Test Plain Event", date: inDays(10), src: "ta", ball: "yellow", p: "Start here" },
 ];
 api.setLIVE(EVENTS);
 const html = api.viewPathway();
