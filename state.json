@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T13:25:01.009Z",
+ "updated": "2026-12-19T13:26:05.621Z",
  "entered": {
   "2026 OC JC Bulleen Tennis Club Summer Tournament": "2026-12-08",
   "2026 J125 Dingley Tournament": "2026-12-08",
@@ -111,6 +111,9 @@
     }
    ],
    "outcome": "eliminated"
+  },
+  "2026 J125 Dingley Tournament": {
+   "outcome": "withdrew"
   }
  },
  "links": [],
