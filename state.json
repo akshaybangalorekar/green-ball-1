@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T20:29:29.248Z",
+ "updated": "2026-12-20T09:21:16.442Z",
  "entered": {
   "2026 OC JC Bulleen Tennis Club Summer Tournament": "2026-12-08",
   "2026 J125 Dingley Tournament": "2026-12-08",
@@ -72,13 +72,13 @@
   "East Malvern Tennis Club - Club Championships 2026": {
    "matches": [
     {
-     "label": "8-3",
-     "score": "Semi Final",
+     "label": "Semi Final",
+     "score": "8-3",
      "date": "2026-12-18"
     },
     {
-     "label": "",
-     "score": "Final"
+     "label": "Final",
+     "score": ""
     }
    ]
   },
@@ -113,9 +113,11 @@
    "outcome": "eliminated"
   },
   "2026 J125 Dingley Tournament": {
-   "outcome": "withdrew"
+   "outcome": "withdrew",
+   "matches": []
   }
  },
+ "balls": {},
  "links": [],
  "categories": {},
  "teamName": null,
