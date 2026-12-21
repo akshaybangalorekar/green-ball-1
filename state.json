@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T08:34:29.654Z",
+ "updated": "2026-12-21T08:34:56.207Z",
  "entered": {
   "2026 OC JC Bulleen Tennis Club Summer Tournament": "2026-12-08",
   "2026 J125 Dingley Tournament": "2026-12-08",
@@ -78,8 +78,9 @@
     },
     {
      "label": "Final",
-     "score": "",
-     "opp": "James Balentine"
+     "score": "0-6, 0-6",
+     "opp": "James Balentine",
+     "date": "2026-12-21"
     }
    ]
   },
