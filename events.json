@@ -1,10 +1,19 @@
 {
- "generated": "2026-12-21T21:16:26Z",
- "count": 152,
+ "generated": "2026-12-22T11:32:52Z",
+ "count": 153,
  "dropped": 15,
  "run": {
-  "added": [],
-  "gone": [],
+  "added": [
+   "2027 J125 GBS125 94th MCC Glen Iris Tournament",
+   "2027 JC Vida MCC Glen Iris Yellow Ball Tournament #2",
+   "2027 OC NRT7 Rosebud",
+   "Wayne Arthurs | Alicia Molik Cup 2027"
+  ],
+  "gone": [
+   "2027 CBC JC Vida MCC Glen Iris Yellow Ball Tournament #2",
+   "2027 J125 GBS125 MCC Glen Iris Tournament",
+   "2027 JC Vida MCC Glen Yellow Ball Tournament #1"
+  ],
   "tagged": [
    {
     "name": "2026 CBC Vida Altona Green Ball Tournament #4",
@@ -70,35 +79,11 @@
  },
  "rejected": [
   {
-   "name": "UTR School Holidays Yellow Performance Camp - Gosford",
-   "reason": "outside Victoria"
-  },
-  {
-   "name": "UTR School Holidays Yellow Performance Camp - Seaforth",
-   "reason": "outside Victoria"
-  },
-  {
-   "name": "Bogota Holidays: Liga Flexible Sencillos  21 Diembre- Enero 19",
-   "reason": "outside Victoria"
-  },
-  {
-   "name": "Matchplay at TTC Hosted by Kareem",
-   "reason": "outside Victoria"
-  },
-  {
-   "name": "Live-ball Clinic (90 mins) @Woburn 9pm (Age 14+ Advanced/Intermediate)",
-   "reason": "outside Victoria"
-  },
-  {
    "name": "Lance Vodicka Paid Hit",
    "reason": "outside Victoria"
   },
   {
    "name": "Eagles Amman - Verified Match Play (19Dec- 4Jan)",
-   "reason": "outside Victoria"
-  },
-  {
-   "name": "Green Ball Tournament",
    "reason": "outside Victoria"
   },
   {
@@ -111,10 +96,6 @@
   },
   {
    "name": "KTP Sports Wednesday night PRIZE MONEY UTR",
-   "reason": "outside Victoria"
-  },
-  {
-   "name": "GGE Sports Avenue UTR Super 30s and over",
    "reason": "outside Victoria"
   },
   {
@@ -131,10 +112,6 @@
   },
   {
    "name": "Match play at Carlton University Tennis Centre",
-   "reason": "outside Victoria"
-  },
-  {
-   "name": "SPORTIME Port Washington Intelligence Series powered by 135TI",
    "reason": "outside Victoria"
   },
   {
@@ -246,15 +223,11 @@
    "reason": "outside Victoria"
   },
   {
-   "name": "Eastern UTR Open Series #13 - 2026 Singles: Pre - Inter & Advanced",
+   "name": "Ranabhoomi MatchPlay 4 matches",
    "reason": "outside Victoria"
   },
   {
    "name": "GUTS - Space Circle Club, Kolkata, 26th December 2026",
-   "reason": "outside Victoria"
-  },
-  {
-   "name": "Ranabhoomi MatchPlay 4 matches",
    "reason": "outside Victoria"
   },
   {
@@ -270,6 +243,10 @@
    "reason": "outside Victoria"
   },
   {
+   "name": "RBTA UTR Open (Yellow Ball) Tennis Tournament - December 2026 II",
+   "reason": "outside Victoria"
+  },
+  {
    "name": "Willetton UTR Sat Boxing Afternoon Verified Singles Event, Co-Ed 26th December",
    "reason": "outside Victoria"
   },
@@ -278,11 +255,11 @@
    "reason": "outside Victoria"
   },
   {
-   "name": "Shanghai Moore Tennis UTR 2-4 Tournament",
+   "name": "UTR Academy Cup",
    "reason": "outside Victoria"
   },
   {
-   "name": "UTR Academy Cup",
+   "name": "Shanghai Moore Tennis UTR 2-4 Tournament",
    "reason": "outside Victoria"
   },
   {
@@ -298,10 +275,6 @@
    "reason": "outside Victoria"
   },
   {
-   "name": "O$RC Prize Money $600 12/26-12/27",
-   "reason": "outside Victoria"
-  },
-  {
    "name": "UTR Sports College Circuit at Sportime Roslyn",
    "reason": "outside Victoria"
   },
@@ -310,11 +283,11 @@
    "reason": "outside Victoria"
   },
   {
-   "name": "Giammalva Competitive Series",
+   "name": "O$RC Prize Money $600 12/26-12/27",
    "reason": "outside Victoria"
   },
   {
-   "name": "King Daddy Sports/Racquet Pro (Prize $$ division & UTR 1-5 division)",
+   "name": "Giammalva Competitive Series",
    "reason": "outside Victoria"
   },
   {
@@ -322,23 +295,19 @@
    "reason": "outside Victoria"
   },
   {
-   "name": "Junior Verified 2 in 2",
-   "reason": "outside Victoria"
-  },
-  {
-   "name": "Holly \"Jiali\" After Christmas Tournament (2 Days)",
-   "reason": "outside Victoria"
-  },
-  {
-   "name": "King Daddy Sports/Racquet Pro $$ Tournament Series (Singles + Doubles)",
-   "reason": "outside Victoria"
-  },
-  {
    "name": "ATA Holiday Singles Tournament",
    "reason": "outside Victoria"
   },
   {
+   "name": "Holly \"Jiali\" After Christmas Tournament",
+   "reason": "outside Victoria"
+  },
+  {
    "name": "🎄🎄☃️☃️🏅🏅 Topgun UTR Christmas Tournament Series Singles Championships",
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "Junior Verified 2 in 2",
    "reason": "outside Victoria"
   },
   {
@@ -350,7 +319,7 @@
    "reason": "outside Victoria"
   },
   {
-   "name": "SPORTIME Capital Region UTR Matchplay",
+   "name": "Junior Circuits by Asics - Bay Area Fall Qualifier UTR 1-4.99 (12/26-12/27)",
    "reason": "outside Victoria"
   },
   {
@@ -358,16 +327,12 @@
    "reason": "outside Victoria"
   },
   {
+   "name": "SPORTIME Capital Region UTR Matchplay",
+   "reason": "outside Victoria"
+  },
+  {
    "name": "NEWPORT BEACH $25,000 WILD CARD TOURNAMENT + $2000 PRIZE MONEY (Dec 26-28)",
    "reason": "outside Victoria"
-  },
-  {
-   "name": "Junior Circuits by Asics - Bay Area Fall Qualifier UTR 1-4.99 (12/26-12/27)",
-   "reason": "outside Victoria"
-  },
-  {
-   "name": "Eastside TC Dec 26-27 UTR 1.0-7.5 B&G Round Robin Tournaments",
-   "reason": "another state — Kirkland, WA"
   },
   {
    "name": "Battle at the Lake $1,400 Holiday Prize Money Open III",
@@ -378,11 +343,11 @@
    "reason": "outside Victoria"
   },
   {
-   "name": "Saturday | UTR Verified (1–7) Junior Singles | Medals |",
+   "name": "Lakeville Life Time Boys and Girls Verified Singles UTR 1.0-3.5",
    "reason": "outside Victoria"
   },
   {
-   "name": "Lakeville Life Time Boys and Girls Verified Singles UTR 1.0-3.5",
+   "name": "Saturday | UTR Verified (1–7) Junior Singles | Medals |",
    "reason": "outside Victoria"
   },
   {
@@ -406,15 +371,15 @@
    "reason": "outside Victoria"
   },
   {
+   "name": "$450 SPORTIME Capital Region",
+   "reason": "outside Victoria"
+  },
+  {
    "name": "Adult Singles 2 in 2",
    "reason": "outside Victoria"
   },
   {
    "name": "(Open UTR's) Jr. Matchplay - 2 or 3 Matches Guaranteed",
-   "reason": "outside Victoria"
-  },
-  {
-   "name": "$450 SPORTIME Capital Region",
    "reason": "outside Victoria"
   },
   {
@@ -438,19 +403,23 @@
    "reason": "outside Victoria"
   },
   {
-   "name": "Barclay Academy UTR Junior Match Play UTR 5.5+ and UTR 1-5 on hard & clay courts - Sunday Dec 27, 2026 (Senko Cup Series)",
-   "reason": "outside Victoria"
-  },
-  {
    "name": "RCC UTR Holiday One Day Singles Tournament",
    "reason": "outside Victoria"
   },
   {
-   "name": "Sportsmen's Saturday UTR 1-6 Match Play",
+   "name": "Boxing Day at the Mall Singles Saturday Matchplay at Club Liveball!🎉",
    "reason": "outside Victoria"
   },
   {
-   "name": "Boxing Day at the Mall Singles Saturday Matchplay at Club Liveball!🎉",
+   "name": "Riverview verified Match Play Sunday 27th December",
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "Barclay Academy UTR Junior Match Play UTR 5.5+ and UTR 1-5 on hard & clay courts - Sunday Dec 27, 2026 (Senko Cup Series)",
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "LONGFELLOW NETA UTR TOURNAMENT  at Wayland",
    "reason": "outside Victoria"
   },
   {
@@ -462,7 +431,47 @@
    "reason": "outside Victoria"
   },
   {
-   "name": "LONGFELLOW NETA UTR TOURNAMENT  at Wayland",
+   "name": "The Holiday Open",
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "Tri-City Match Play",
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "MRC UTR: Verified Junior (Yellow Ball) Singles 6pm/ 8pm (HS players)",
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "Strand Tennis 12/26 Saturday Night UTR Junior Singles",
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "Sportime Randall's Island UTR Matchplay Series December #4",
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "Saturday Evening matchplay 730-1030pm",
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "跃利UTR网球星战赛（青少年）1-3",
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "YEAR END WEEKEND FEST-2026",
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "BEAT Discovery Time-Match Play Sun Dec 27th (2 Matches)",
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "上海智胜“新星杯”青少年UTR系列挑战赛第三十七站",
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "飞羿-红土UTR（昆明）国际系列评分周末赛",
    "reason": "outside Victoria"
   },
   {
@@ -582,6 +591,10 @@
    "reason": "outside Victoria"
   },
   {
+   "name": "Green Ball Tournament",
+   "reason": "outside Victoria"
+  },
+  {
    "name": "Green Ball Match Play",
    "reason": "outside Victoria"
   },
@@ -642,11 +655,11 @@
    "reason": "outside Victoria"
   },
   {
-   "name": "Green Ball Match Play (2 matches Guaranteed)",
+   "name": "Juniors Green Ball Coed Singles UTR Tournament - January 2027",
    "reason": "outside Victoria"
   },
   {
-   "name": "Juniors Green Ball Coed Singles UTR Tournament - January 2027",
+   "name": "Green Ball Match Play (2 matches Guaranteed)",
    "reason": "outside Victoria"
   },
   {
@@ -732,10 +745,6 @@
   {
    "name": "Junior Circuits - New Orleans Spring Qualifier UTR 1-4.99 + Green Ball",
    "reason": "outside Victoria"
-  },
-  {
-   "name": "2026 JC East Coburg AATC Junior Community Round Robin #5",
-   "reason": "disability or adaptive category"
   },
   {
    "name": "2027 Oceania Para Standing Tennis Championships",
@@ -873,22 +882,6 @@
  "uncertain": [],
  "clubs": [
   {
-   "id": 243,
-   "name": "Voyager Sydney & Gosford"
-  },
-  {
-   "id": 1637654,
-   "name": "Colombia Tennis Flex Leagues"
-  },
-  {
-   "id": 12065,
-   "name": "Kareem Gobran - Tennis Newport Beach"
-  },
-  {
-   "id": 1615052,
-   "name": "Boston Tennis"
-  },
-  {
    "id": 616832,
    "name": "Lance Vodicka Paid Hit"
   },
@@ -897,24 +890,16 @@
    "name": "Eagles Amman"
   },
   {
-   "id": 1607978,
-   "name": "Melbourne Tennis Academy"
-  },
-  {
-   "id": 9101,
-   "name": "Empire Tennis Academy"
-  },
-  {
    "id": 1820144,
    "name": "Garry Robinson (The Inch Coach)"
   },
   {
-   "id": 986614,
-   "name": "Kellert Tennis "
+   "id": 12065,
+   "name": "Kareem Gobran - Tennis Newport Beach"
   },
   {
-   "id": 1946916,
-   "name": "GGE Sports Avenue"
+   "id": 986614,
+   "name": "Kellert Tennis "
   },
   {
    "id": 3109,
@@ -929,8 +914,8 @@
    "name": "Topspin Logic"
   },
   {
-   "id": 812983,
-   "name": "SPORTIME Port Washington"
+   "id": 1607978,
+   "name": "Melbourne Tennis Academy"
   },
   {
    "id": 7664,
@@ -1013,10 +998,6 @@
    "name": "White Lines Tour"
   },
   {
-   "id": 1046703,
-   "name": "Becamex Tennis Team"
-  },
-  {
    "id": 1843073,
    "name": "Ranabhoomi Tennis Club"
   },
@@ -1025,8 +1006,16 @@
    "name": "Next Gen Tennis Academy, Bangalore"
   },
   {
+   "id": 1946916,
+   "name": "GGE Sports Avenue"
+  },
+  {
    "id": 1946124,
    "name": "Net Tennis Academy"
+  },
+  {
+   "id": 8174,
+   "name": "Rohan Bopanna Tennis Academy"
   },
   {
    "id": 1159726,
@@ -1037,12 +1026,12 @@
    "name": "TennisAsia"
   },
   {
-   "id": 1731194,
-   "name": "Shanghai Moore Tennis Academy"
-  },
-  {
    "id": 1958336,
    "name": "Play The Pro"
+  },
+  {
+   "id": 1731194,
+   "name": "Shanghai Moore Tennis Academy"
   },
   {
    "id": 1458671,
@@ -1053,10 +1042,6 @@
    "name": "Spartak Tennis Academy"
   },
   {
-   "id": 1888227,
-   "name": "Old Saybrook Racquet Club"
-  },
-  {
    "id": 7670,
    "name": "SPORTIME Roslyn"
   },
@@ -1065,28 +1050,32 @@
    "name": "HotelPlanner UTR Tennis Tour (Delray)"
   },
   {
-   "id": 749,
-   "name": "Giammalva Circuit"
+   "id": 1888227,
+   "name": "Old Saybrook Racquet Club"
   },
   {
-   "id": 440,
-   "name": "King Daddy Sports"
+   "id": 749,
+   "name": "Giammalva Circuit"
   },
   {
    "id": 773,
    "name": "Magic Lincer Tennis Academy"
   },
   {
-   "id": 10648,
-   "name": "Lost Forest Tennis Club"
-  },
-  {
    "id": 10939,
    "name": "Anderson Tennis Academy"
   },
   {
+   "id": 10648,
+   "name": "Lost Forest Tennis Club"
+  },
+  {
    "id": 658,
    "name": "Argyle High School - Mixed"
+  },
+  {
+   "id": 9101,
+   "name": "Empire Tennis Academy"
   },
   {
    "id": 11463,
@@ -1097,24 +1086,20 @@
    "name": "Naperville Tennis Club"
   },
   {
-   "id": 3127,
-   "name": "SPORTIME Capital Region"
+   "id": 10642,
+   "name": "Lafayette Tennis Club"
   },
   {
    "id": 80,
    "name": "Centercourt Club & Sports"
   },
   {
+   "id": 3127,
+   "name": "SPORTIME Capital Region"
+  },
+  {
    "id": 9495,
    "name": "The Tennis & Pickleball Club at Newport Beach"
-  },
-  {
-   "id": 10642,
-   "name": "Lafayette Tennis Club"
-  },
-  {
-   "id": 11706,
-   "name": "Eastside Tennis Center"
   },
   {
    "id": 11455,
@@ -1125,12 +1110,12 @@
    "name": "Tennis Academy of Utah"
   },
   {
-   "id": 13900,
-   "name": "Stonebridge Ranch Country Club"
-  },
-  {
    "id": 11081,
    "name": "Life Time Tennis — Lakeville (LAK)"
+  },
+  {
+   "id": 13900,
+   "name": "Stonebridge Ranch Country Club"
   },
   {
    "id": 1667118,
@@ -1173,20 +1158,24 @@
    "name": "Top Court - Frisco"
   },
   {
-   "id": 10831,
-   "name": "Vince Barclay Tennis"
-  },
-  {
    "id": 12027,
    "name": "Racquet Club of Columbus"
   },
   {
-   "id": 9327,
-   "name": "Sportsmen's Tennis & Enrichment Center"
-  },
-  {
    "id": 784795,
    "name": "Sports Mall"
+  },
+  {
+   "id": 8720,
+   "name": "Saint Ignatius' College Riverview"
+  },
+  {
+   "id": 10831,
+   "name": "Vince Barclay Tennis"
+  },
+  {
+   "id": 8972,
+   "name": "Longfellow Tennis Clubs"
   },
   {
    "id": 1337409,
@@ -1197,8 +1186,36 @@
    "name": "Racket Pro Events"
   },
   {
-   "id": 8972,
-   "name": "Longfellow Tennis Clubs"
+   "id": 1193178,
+   "name": "Beyond The Baseline"
+  },
+  {
+   "id": 574,
+   "name": "Tri-City Fitness"
+  },
+  {
+   "id": 614,
+   "name": "Maywood Racquets Club"
+  },
+  {
+   "id": 174,
+   "name": "Strand Tennis"
+  },
+  {
+   "id": 7016,
+   "name": "Sportime Randall's Island / John McEnroe Tennis Academy"
+  },
+  {
+   "id": 567251,
+   "name": " Ian's UTR match play at Northampton Tennis and Fitness Center "
+  },
+  {
+   "id": 1768462,
+   "name": "Danai Tennis Academy"
+  },
+  {
+   "id": 11445,
+   "name": "Shanghai ZhiSheng Tennis Club"
   },
   {
    "id": 1098149,
@@ -1245,10 +1262,6 @@
    "name": "Highlands Tennis"
   },
   {
-   "id": 574,
-   "name": "Tri-City Fitness"
-  },
-  {
    "id": 1253044,
    "name": "Active Tennis Academy"
   },
@@ -1289,12 +1302,12 @@
    "name": "North West Sydney Tennis"
   },
   {
-   "id": 1539007,
-   "name": "Kingsbury Club - Kingston"
-  },
-  {
    "id": 1517510,
    "name": "Legend Tennis Academy"
+  },
+  {
+   "id": 1539007,
+   "name": "Kingsbury Club - Kingston"
   },
   {
    "id": 685672,
@@ -1326,7 +1339,7 @@
   }
  ],
  "utr": 33,
- "ta": 119,
+ "ta": 120,
  "events": [
   {
    "name": "2024 Millennium Tennis Labour Day Singles Championships",
@@ -1903,7 +1916,7 @@
     "format": "will be determined based on number of entries.",
     "verified": true
    },
-   "date": "2026-12-23",
+   "date": "2026-12-24",
    "url": "https://app.utrsports.net/events/413113",
    "src": "utr",
    "km": 35,
@@ -1911,11 +1924,8 @@
    "utrMin": null,
    "utrMax": null,
    "regEnd": "2026-12-23",
-   "saw_divisions": true,
-   "tabs_read": [
-    "Players",
-    "Events"
-   ]
+   "saw_divisions": false,
+   "tabs_read": []
   },
   {
    "name": "2026 J125 Dingley Tournament",
@@ -2215,6 +2225,23 @@
    "note": "divisions not shown on the event pages — check before entering"
   },
   {
+   "name": "Wayne Arthurs | Alicia Molik Cup 2027",
+   "date": "2027-01-12",
+   "url": "https://tournaments.tennis.com.au/sport/tournament?id=A15F47FD-52CF-4244-B173-6D416B7E1F54",
+   "src": "ta",
+   "km": 12,
+   "where": "Melbourne",
+   "saw_divisions": false,
+   "tabs_read": [
+    "Overview",
+    "Matches",
+    "Players"
+   ],
+   "ages": [],
+   "ball": "?",
+   "note": "divisions not shown on the event pages — check before entering"
+  },
+  {
    "name": "2027 CBC Green Netsports Summer Holiday Series - Event 1",
    "date": "2027-01-13",
    "url": "https://tournaments.tennis.com.au/sport/tournament?id=8C77105C-AF2A-4FFE-906C-01A70E9C1488",
@@ -2234,7 +2261,8 @@
     10,
     12
    ],
-   "ball": "green"
+   "ball": "green",
+   "carried": true
   },
   {
    "name": "2027 JDS Vida Junior Development Series #2 Essendon",
@@ -2856,7 +2884,7 @@
     "Matches",
     "Players"
    ],
-   "regEnd": "2027-02-18",
+   "regEnd": "2027-02-24",
    "opens": "2027-01-04",
    "divisionCount": 2,
    "ages": [
@@ -3111,30 +3139,6 @@
    ],
    "ball": "green",
    "carried": true
-  },
-  {
-   "name": "2027 JC Vida MCC Glen Yellow Ball Tournament #1",
-   "date": "2027-03-21",
-   "url": "https://tournaments.tennis.com.au/sport/tournament?id=1F2BB74B-9244-471B-9D5C-F335CBBC4552",
-   "src": "ta",
-   "km": 6,
-   "where": "Mt Waverley",
-   "saw_divisions": true,
-   "tabs_read": [
-    "Overview",
-    "Matches",
-    "Players"
-   ],
-   "regEnd": "2027-03-07",
-   "opens": "2027-01-11",
-   "divisionCount": 8,
-   "ages": [
-    10,
-    12,
-    14,
-    16
-   ],
-   "ball": "yellow"
   },
   {
    "name": "2027 OC Kooyong Lawn TC Parent/Child Doubles Tournament",
@@ -3721,15 +3725,36 @@
    "url": "https://tournaments.tennis.com.au/sport/tournament?id=A21CB756-0323-4D01-B91B-2DB761938C6C",
    "src": "ta",
    "km": 6,
-   "where": "Glen Iris Valley",
+   "where": "Mt Waverley",
    "saw_divisions": true,
    "tabs_read": [
     "Overview",
     "Matches",
     "Players"
    ],
-   "regEnd": "2027-05-23",
+   "regEnd": "2027-05-26",
    "opens": "2027-03-29",
+   "divisionCount": 2,
+   "ages": [
+    12
+   ],
+   "ball": "green"
+  },
+  {
+   "name": "2027 CBC JC Vida Bulleen Green Ball Tournament #1",
+   "date": "2027-06-05",
+   "url": "https://tournaments.tennis.com.au/sport/tournament?id=30FBBFDB-F498-464B-A022-57176AB25BDA",
+   "src": "ta",
+   "km": 14,
+   "where": "Bulleen",
+   "saw_divisions": true,
+   "tabs_read": [
+    "Overview",
+    "Matches",
+    "Players"
+   ],
+   "regEnd": "2027-06-02",
+   "opens": "2027-04-01",
    "divisionCount": 2,
    "ages": [
     12
@@ -3851,30 +3876,6 @@
    "carried": true
   },
   {
-   "name": "2027 CBC JC Vida MCC Glen Iris Yellow Ball Tournament #2",
-   "date": "2027-06-20",
-   "url": "https://tournaments.tennis.com.au/sport/tournament?id=B7ED34D1-EDB4-4D31-8535-6D0115E4E70E",
-   "src": "ta",
-   "km": 6,
-   "where": "Glen Iris Valley",
-   "saw_divisions": true,
-   "tabs_read": [
-    "Overview",
-    "Matches",
-    "Players"
-   ],
-   "regEnd": "2027-06-14",
-   "opens": "2027-04-26",
-   "divisionCount": 8,
-   "ages": [
-    10,
-    12,
-    14,
-    16
-   ],
-   "ball": "yellow"
-  },
-  {
    "name": "2027 JC Vida Epping Yellow Ball Tournament #1",
    "date": "2027-06-20",
    "url": "https://tournaments.tennis.com.au/sport/tournament?id=9302B395-D320-4118-96B3-8C7FE8080431",
@@ -3889,6 +3890,27 @@
    ],
    "regEnd": "2027-06-16",
    "opens": "2027-04-26",
+   "divisionCount": 2,
+   "ages": [
+    18
+   ],
+   "ball": "yellow"
+  },
+  {
+   "name": "2027 JC Vida MCC Glen Iris Yellow Ball Tournament #2",
+   "date": "2027-06-20",
+   "url": "https://tournaments.tennis.com.au/sport/tournament?id=B7ED34D1-EDB4-4D31-8535-6D0115E4E70E",
+   "src": "ta",
+   "km": 6,
+   "where": "Mt Waverley",
+   "saw_divisions": true,
+   "tabs_read": [
+    "Overview",
+    "Matches",
+    "Players"
+   ],
+   "regEnd": "2027-06-16",
+   "opens": "2027-03-01",
    "divisionCount": 2,
    "ages": [
     18
@@ -4074,10 +4096,10 @@
     14,
     16
    ],
-   "ball": "?"
+   "ball": "green"
   },
   {
-   "name": "2027 J125 GBS125 MCC Glen Iris Tournament",
+   "name": "2027 J125 GBS125 94th MCC Glen Iris Tournament",
    "date": "2027-07-04",
    "url": "https://tournaments.tennis.com.au/sport/tournament?id=668AA4D8-536E-4D0D-B855-61D144A028FE",
    "src": "ta",
@@ -4240,28 +4262,6 @@
    "note": "divisions not shown on the event pages — check before entering"
   },
   {
-   "name": "2027 CBC JC Vida Bulleen Green Ball Tournament #1",
-   "date": "2027-07-12",
-   "url": "https://tournaments.tennis.com.au/sport/tournament?id=30FBBFDB-F498-464B-A022-57176AB25BDA",
-   "src": "ta",
-   "km": 14,
-   "where": "Bulleen",
-   "saw_divisions": true,
-   "tabs_read": [
-    "Overview",
-    "Matches",
-    "Players"
-   ],
-   "regEnd": "2027-06-02",
-   "opens": "2027-04-19",
-   "divisionCount": 2,
-   "ages": [
-    12
-   ],
-   "ball": "green",
-   "carried": true
-  },
-  {
    "name": "2027 JC Bendigo Bank Future Aces Junior Cup Taylors Lakes #4",
    "date": "2027-07-24",
    "url": "https://tournaments.tennis.com.au/sport/tournament?id=D22580AD-4C9C-4C3B-AF0C-9C6AAFB4DED7",
@@ -4356,6 +4356,26 @@
    "ball": "?"
   },
   {
+   "name": "2027 OC NRT7 Rosebud",
+   "date": "2027-08-20",
+   "url": "https://tournaments.tennis.com.au/sport/tournament?id=E9403BE8-5190-48CE-A386-C69532BFD7FE",
+   "src": "ta",
+   "km": 55,
+   "where": "Rosebud",
+   "saw_divisions": false,
+   "tabs_read": [
+    "Overview",
+    "Matches",
+    "Players"
+   ],
+   "regEnd": "2027-08-17",
+   "opens": "2027-01-01",
+   "divisionCount": 66,
+   "ages": [],
+   "ball": "?",
+   "note": "divisions not shown on the event pages — check before entering"
+  },
+  {
    "name": "2027 JC Bendigo Bank Future Aces Junior Cup Taylors Lakes #5",
    "date": "2027-08-21",
    "url": "https://tournaments.tennis.com.au/sport/tournament?id=C5A0F35C-F01C-44F0-91E0-13671090AF06",
@@ -4404,16 +4424,16 @@
    "date": "2027-08-29",
    "url": "https://tournaments.tennis.com.au/sport/tournament?id=42DE1534-A221-45CD-8B81-78FCC243F952",
    "src": "ta",
-   "km": 4,
-   "where": "Glen iris",
+   "km": 6,
+   "where": "Mt Waverley",
    "saw_divisions": true,
    "tabs_read": [
     "Overview",
     "Matches",
     "Players"
    ],
-   "regEnd": "2027-08-19",
-   "opens": "2027-06-22",
+   "regEnd": "2027-08-25",
+   "opens": "2027-04-01",
    "divisionCount": 2,
    "ages": [
     12
