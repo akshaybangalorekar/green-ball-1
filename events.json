@@ -1,19 +1,10 @@
 {
- "generated": "2026-12-22T11:32:52Z",
+ "generated": "2026-12-22T19:12:52Z",
  "count": 153,
  "dropped": 15,
  "run": {
-  "added": [
-   "2027 J125 GBS125 94th MCC Glen Iris Tournament",
-   "2027 JC Vida MCC Glen Iris Yellow Ball Tournament #2",
-   "2027 OC NRT7 Rosebud",
-   "Wayne Arthurs | Alicia Molik Cup 2027"
-  ],
-  "gone": [
-   "2027 CBC JC Vida MCC Glen Iris Yellow Ball Tournament #2",
-   "2027 J125 GBS125 MCC Glen Iris Tournament",
-   "2027 JC Vida MCC Glen Yellow Ball Tournament #1"
-  ],
+  "added": [],
+  "gone": [],
   "tagged": [
    {
     "name": "2026 CBC Vida Altona Green Ball Tournament #4",
@@ -79,15 +70,7 @@
  },
  "rejected": [
   {
-   "name": "Lance Vodicka Paid Hit",
-   "reason": "outside Victoria"
-  },
-  {
    "name": "Eagles Amman - Verified Match Play (19Dec- 4Jan)",
-   "reason": "outside Victoria"
-  },
-  {
-   "name": "TIC Beachwalk After School Verified Matchplay (3 matches in 3 hours)",
    "reason": "outside Victoria"
   },
   {
@@ -103,23 +86,11 @@
    "reason": "outside Victoria"
   },
   {
-   "name": "Kingwood Mustang \"Doubles\" 2026 Circuit WINTER BREAK",
-   "reason": "outside Victoria"
-  },
-  {
    "name": "Forest Lake Verified Matchplay (2 matches in 2 hours) (December 23th)",
    "reason": "outside Victoria"
   },
   {
    "name": "Match play at Carlton University Tennis Centre",
-   "reason": "outside Victoria"
-  },
-  {
-   "name": "Sportime Bethpage UTR Holiday Challenge",
-   "reason": "outside Victoria"
-  },
-  {
-   "name": "Foreside FIT Evening Verified Match Play",
    "reason": "outside Victoria"
   },
   {
@@ -160,6 +131,10 @@
   },
   {
    "name": "Noah Sports Singles & Doubles UTR Match Play (Dec 2026 - Week 4)",
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "JWTS Bahrain Junior Open 3",
    "reason": "outside Victoria"
   },
   {
@@ -207,15 +182,15 @@
    "reason": "outside Victoria"
   },
   {
+   "name": "川网-飞羿(成都)UTR国际系列评分赛 （第三站）",
+   "reason": "outside Victoria"
+  },
+  {
    "name": "LE TENNIS PAKCHONG TOURNAMENT Doubles Winter Edition #1",
    "reason": "outside Victoria"
   },
   {
    "name": "BALI UTR TENNIS FESTIVAL",
-   "reason": "outside Victoria"
-  },
-  {
-   "name": "川网-飞羿(成都)UTR国际系列评分赛 （第三站）",
    "reason": "outside Victoria"
   },
   {
@@ -267,11 +242,11 @@
    "reason": "outside Victoria"
   },
   {
-   "name": "UTR Tennis Energy Tour Valencia",
+   "name": "«Гран-При «Спартака»",
    "reason": "outside Victoria"
   },
   {
-   "name": "«Гран-При «Спартака»",
+   "name": "UTR Tennis Energy Tour Valencia",
    "reason": "outside Victoria"
   },
   {
@@ -295,19 +270,27 @@
    "reason": "outside Victoria"
   },
   {
-   "name": "ATA Holiday Singles Tournament",
-   "reason": "outside Victoria"
-  },
-  {
    "name": "Holly \"Jiali\" After Christmas Tournament",
    "reason": "outside Victoria"
   },
   {
-   "name": "🎄🎄☃️☃️🏅🏅 Topgun UTR Christmas Tournament Series Singles Championships",
+   "name": "Junior Verified 2 in 2",
    "reason": "outside Victoria"
   },
   {
-   "name": "Junior Verified 2 in 2",
+   "name": "King Daddy Sports/Racquet Pro $$ Tournament Series (Singles + Doubles)",
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "King Daddy Sports/Racquet Pro (Prize $$ division & UTR 1-5 division)",
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "ATA Holiday Singles Tournament",
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "🎄🎄☃️☃️🏅🏅 Topgun UTR Christmas Tournament Series Singles Championships",
    "reason": "outside Victoria"
   },
   {
@@ -323,11 +306,11 @@
    "reason": "outside Victoria"
   },
   {
-   "name": "FLORHAM PARK & CHATHAM:UTR Singles Match Play-All Ages & Levels-SAT, DEC 26",
+   "name": "SPORTIME Capital Region UTR Matchplay",
    "reason": "outside Victoria"
   },
   {
-   "name": "SPORTIME Capital Region UTR Matchplay",
+   "name": "FLORHAM PARK & CHATHAM:UTR Singles Match Play-All Ages & Levels-SAT, DEC 26",
    "reason": "outside Victoria"
   },
   {
@@ -383,15 +366,15 @@
    "reason": "outside Victoria"
   },
   {
-   "name": "December 26-Life Time Bloomington South JR. Verified Sgls Event-UTR 1-2.5",
-   "reason": "outside Victoria"
-  },
-  {
    "name": "PRC Verified  Saturday Junior Matchplay",
    "reason": "outside Victoria"
   },
   {
    "name": "RCW Athletic Club Zenniz Verified Matchplay (2 matches in 2 hours)",
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "December 26-Life Time Bloomington South JR. Verified Sgls Event-UTR 1-2.5",
    "reason": "outside Victoria"
   },
   {
@@ -419,10 +402,6 @@
    "reason": "outside Victoria"
   },
   {
-   "name": "LONGFELLOW NETA UTR TOURNAMENT  at Wayland",
-   "reason": "outside Victoria"
-  },
-  {
    "name": "Van Nuys Singles Adult Verified Matchplay (2 matches)",
    "reason": "outside Victoria"
   },
@@ -432,6 +411,10 @@
   },
   {
    "name": "The Holiday Open",
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "LONGFELLOW NETA UTR TOURNAMENT  at Wayland",
    "reason": "outside Victoria"
   },
   {
@@ -463,15 +446,23 @@
    "reason": "outside Victoria"
   },
   {
-   "name": "BEAT Discovery Time-Match Play Sun Dec 27th (2 Matches)",
-   "reason": "outside Victoria"
-  },
-  {
    "name": "上海智胜“新星杯”青少年UTR系列挑战赛第三十七站",
    "reason": "outside Victoria"
   },
   {
    "name": "飞羿-红土UTR（昆明）国际系列评分周末赛",
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "UTR Tournament December 27th (Sun) 6-10pm",
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "UTR TENNIS ENERGY TOUR CH2 Benidorm",
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "跃利UTR网球星战赛（青少年）1-3",
    "reason": "outside Victoria"
   },
   {
@@ -719,11 +710,11 @@
    "reason": "another state — Bellingham, WA"
   },
   {
-   "name": "Laguna Creek Sports Club Green/Orange Ball February Tournament",
+   "name": "Junior Circuits - Boise District Spring Qualifier UTR 1-4.99 + Green Ball",
    "reason": "outside Victoria"
   },
   {
-   "name": "Junior Circuits - Boise District Spring Qualifier UTR 1-4.99 + Green Ball",
+   "name": "Laguna Creek Sports Club Green/Orange Ball February Tournament",
    "reason": "outside Victoria"
   },
   {
@@ -882,16 +873,8 @@
  "uncertain": [],
  "clubs": [
   {
-   "id": 616832,
-   "name": "Lance Vodicka Paid Hit"
-  },
-  {
    "id": 574144,
    "name": "Eagles Amman"
-  },
-  {
-   "id": 1820144,
-   "name": "Garry Robinson (The Inch Coach)"
   },
   {
    "id": 12065,
@@ -902,8 +885,8 @@
    "name": "Kellert Tennis "
   },
   {
-   "id": 3109,
-   "name": "Kingwood High School - Mixed"
+   "id": 616832,
+   "name": "Lance Vodicka Paid Hit"
   },
   {
    "id": 687372,
@@ -916,14 +899,6 @@
   {
    "id": 1607978,
    "name": "Melbourne Tennis Academy"
-  },
-  {
-   "id": 7664,
-   "name": "SPORTIME Bethpage"
-  },
-  {
-   "id": 12126,
-   "name": "Maine Tennis Association"
   },
   {
    "id": 1834766,
@@ -954,6 +929,10 @@
    "name": "Noah Sports Centre"
   },
   {
+   "id": 1275291,
+   "name": "Junior World Tennis Series"
+  },
+  {
    "id": 1930543,
    "name": "REFAEL TENNIS CLUB "
   },
@@ -982,16 +961,16 @@
    "name": "Haidian Foreign Language AGTA Sports Academy"
   },
   {
+   "id": 1742368,
+   "name": "Feiyi (飞羿) International Tennis Club"
+  },
+  {
    "id": 829971,
    "name": "The Agency College Recruit"
   },
   {
    "id": 11084,
    "name": "Tennisindonesia.com"
-  },
-  {
-   "id": 1742368,
-   "name": "Feiyi (飞羿) International Tennis Club"
   },
   {
    "id": 1725438,
@@ -1062,20 +1041,24 @@
    "name": "Magic Lincer Tennis Academy"
   },
   {
-   "id": 10939,
-   "name": "Anderson Tennis Academy"
-  },
-  {
    "id": 10648,
    "name": "Lost Forest Tennis Club"
   },
   {
-   "id": 658,
-   "name": "Argyle High School - Mixed"
-  },
-  {
    "id": 9101,
    "name": "Empire Tennis Academy"
+  },
+  {
+   "id": 440,
+   "name": "King Daddy Sports"
+  },
+  {
+   "id": 10939,
+   "name": "Anderson Tennis Academy"
+  },
+  {
+   "id": 658,
+   "name": "Argyle High School - Mixed"
   },
   {
    "id": 11463,
@@ -1090,12 +1073,12 @@
    "name": "Lafayette Tennis Club"
   },
   {
-   "id": 80,
-   "name": "Centercourt Club & Sports"
-  },
-  {
    "id": 3127,
    "name": "SPORTIME Capital Region"
+  },
+  {
+   "id": 80,
+   "name": "Centercourt Club & Sports"
   },
   {
    "id": 9495,
@@ -1142,16 +1125,16 @@
    "name": "Utah Valley Tennis Club"
   },
   {
-   "id": 75,
-   "name": "Life Time Tennis — Minnesota"
-  },
-  {
    "id": 1035629,
    "name": "Parker Racquet Club"
   },
   {
    "id": 1525298,
    "name": "RCW Athletic Club"
+  },
+  {
+   "id": 75,
+   "name": "Life Time Tennis — Minnesota"
   },
   {
    "id": 751256,
@@ -1174,10 +1157,6 @@
    "name": "Vince Barclay Tennis"
   },
   {
-   "id": 8972,
-   "name": "Longfellow Tennis Clubs"
-  },
-  {
    "id": 1337409,
    "name": "Mika's Tennis Academy"
   },
@@ -1188,6 +1167,10 @@
   {
    "id": 1193178,
    "name": "Beyond The Baseline"
+  },
+  {
+   "id": 8972,
+   "name": "Longfellow Tennis Clubs"
   },
   {
    "id": 574,
@@ -1208,10 +1191,6 @@
   {
    "id": 567251,
    "name": " Ian's UTR match play at Northampton Tennis and Fitness Center "
-  },
-  {
-   "id": 1768462,
-   "name": "Danai Tennis Academy"
   },
   {
    "id": 11445,
@@ -1326,12 +1305,12 @@
    "name": "Bellingham Training & Tennis Club"
   },
   {
-   "id": 1067872,
-   "name": "Spare Time Sports Clubs - Laguna Creek Sports Club"
-  },
-  {
    "id": 1491920,
    "name": "Gem State Tennis Academy"
+  },
+  {
+   "id": 1067872,
+   "name": "Spare Time Sports Clubs - Laguna Creek Sports Club"
   },
   {
    "id": null,
@@ -2008,11 +1987,34 @@
    "saw_divisions": true,
    "tabs_read": [
     "Overview",
-    "Matches",
-    "Players"
+    "Draws",
+    "Events",
+    "Factsheet"
    ],
    "regEnd": "2026-12-23",
    "opens": "2026-11-16",
+   "u12": [
+    {
+     "name": "Boys 10 & Under Singles (GBS)",
+     "entries": 20,
+     "ball": "yellow"
+    },
+    {
+     "name": "Girls 10 & Under Singles (GBS)",
+     "entries": 19,
+     "ball": "yellow"
+    },
+    {
+     "name": "Boys 12 & Under Singles",
+     "entries": 30,
+     "ball": "yellow"
+    },
+    {
+     "name": "Girls 12 & Under Singles",
+     "entries": 12,
+     "ball": "yellow"
+    }
+   ],
    "divisionCount": 14,
    "ages": [
     10,
@@ -2524,8 +2526,6 @@
    "where": "Pakenham",
    "saw_divisions": false,
    "tabs_read": [
-    "Overview",
-    "Matches",
     "Players"
    ],
    "regEnd": "2027-01-13",
