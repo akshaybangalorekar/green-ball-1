@@ -1,9 +1,11 @@
 {
- "generated": "2026-12-24T11:43:30Z",
- "count": 152,
+ "generated": "2026-12-24T18:45:09Z",
+ "count": 153,
  "dropped": 15,
  "run": {
-  "added": [],
+  "added": [
+   "Ferntree Gully UTR Summer hardcourt championship"
+  ],
   "gone": [],
   "tagged": [
    {
@@ -70,10 +72,6 @@
  },
  "rejected": [
   {
-   "name": "Lance Vodicka Paid Hit",
-   "reason": "outside Victoria"
-  },
-  {
    "name": "Matchplay at TTC Hosted by Kareem",
    "reason": "outside Victoria"
   },
@@ -82,19 +80,7 @@
    "reason": "outside Victoria"
   },
   {
-   "name": "UTR INDIA ADVANTAGE CHAMPIONSHIP EDITION 03",
-   "reason": "outside Victoria"
-  },
-  {
-   "name": "U14 & U16 boys",
-   "reason": "outside Victoria"
-  },
-  {
    "name": "UTR ONE DAY 25/12",
-   "reason": "outside Victoria"
-  },
-  {
-   "name": "Men Open Single Tournament",
    "reason": "outside Victoria"
   },
   {
@@ -110,7 +96,7 @@
    "reason": "outside Victoria"
   },
   {
-   "name": "6-9 pm Friday Night Doubles Social",
+   "name": "Strand Tennis 12/25 Friday Night UTR Junior Singles",
    "reason": "outside Victoria"
   },
   {
@@ -118,19 +104,15 @@
    "reason": "outside Victoria"
   },
   {
+   "name": "6-9 pm Friday Night Doubles Social",
+   "reason": "outside Victoria"
+  },
+  {
    "name": "川网-飞羿(成都)UTR国际系列评分赛 （第三站）",
    "reason": "outside Victoria"
   },
   {
-   "name": "BALI UTR TENNIS FESTIVAL",
-   "reason": "outside Victoria"
-  },
-  {
    "name": "跃利UTR网球星战赛（青少年）1-3",
-   "reason": "outside Victoria"
-  },
-  {
-   "name": "LE TENNIS PAKCHONG TOURNAMENT Doubles Winter Edition #1",
    "reason": "outside Victoria"
   },
   {
@@ -147,10 +129,6 @@
   },
   {
    "name": "【余杭】UTR2.0积分赛",
-   "reason": "outside Victoria"
-  },
-  {
-   "name": "Net Tennis Academy | U12 Boys & U12 Girls | Dec 26, 2026",
    "reason": "outside Victoria"
   },
   {
@@ -190,10 +168,6 @@
    "reason": "outside Victoria"
   },
   {
-   "name": "Holly \"Jiali\" After Christmas Tournament",
-   "reason": "outside Victoria"
-  },
-  {
    "name": "LINCER INTERNATIONAL DOUBLES Prize Money (December 26th)",
    "reason": "outside Victoria"
   },
@@ -203,6 +177,10 @@
   },
   {
    "name": "King Daddy Sports/Racquet Pro $$ Tournament Series (Singles + Doubles)",
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "Holly \"Jiali\" After Christmas Tournament",
    "reason": "outside Victoria"
   },
   {
@@ -218,11 +196,11 @@
    "reason": "outside Victoria"
   },
   {
-   "name": "FLORHAM PARK & CHATHAM:UTR Singles Match Play-All Ages & Levels-SAT, DEC 26",
+   "name": "SPORTIME Capital Region UTR Matchplay",
    "reason": "outside Victoria"
   },
   {
-   "name": "SPORTIME Capital Region UTR Matchplay",
+   "name": "FLORHAM PARK & CHATHAM:UTR Singles Match Play-All Ages & Levels-SAT, DEC 26",
    "reason": "outside Victoria"
   },
   {
@@ -238,11 +216,11 @@
    "reason": "outside Victoria"
   },
   {
-   "name": "(Cancelled) [Mendon] Junior Grand Prix (verified)",
+   "name": "Holiday live-ball Clinic (90 mins) @Woburn 1pm (Advanced/Intermediate)",
    "reason": "outside Victoria"
   },
   {
-   "name": "Mouratoglou Tennis Center -Tiburon Verified Matchplay (2 matches in 2 hours) - $60 per Player Paid via Credit Card Authorization",
+   "name": "(Cancelled) [Mendon] Junior Grand Prix (verified)",
    "reason": "outside Victoria"
   },
   {
@@ -259,10 +237,6 @@
   },
   {
    "name": "Adult Singles 2 in 2",
-   "reason": "outside Victoria"
-  },
-  {
-   "name": "RCW Athletic Club Zenniz Verified Matchplay (2 matches in 2 hours)",
    "reason": "outside Victoria"
   },
   {
@@ -310,6 +284,10 @@
    "reason": "outside Victoria"
   },
   {
+   "name": "Saturday 5-6 pm Return Clinic (biomechanics-based)",
+   "reason": "outside Victoria"
+  },
+  {
    "name": "MRC UTR: Verified Junior (Yellow Ball) Singles 6pm/ 8pm (HS players)",
    "reason": "outside Victoria"
   },
@@ -334,6 +312,10 @@
    "reason": "outside Victoria"
   },
   {
+   "name": "Noah Sports Singles & Doubles UTR Match Play (Dec 2026 - Week 4.3)",
+   "reason": "outside Victoria"
+  },
+  {
    "name": "飞羿-红土UTR（昆明）国际系列评分周末赛",
    "reason": "outside Victoria"
   },
@@ -354,11 +336,11 @@
    "reason": "outside Victoria"
   },
   {
-   "name": "The Sarasota Smackdown (at Palm Aire) $5,000*",
+   "name": "Sunday - jTAGA @ Fair Oaks **Full Sets w/AD Scoring**",
    "reason": "outside Victoria"
   },
   {
-   "name": "Sunday - jTAGA @ Fair Oaks **Full Sets w/AD Scoring**",
+   "name": "HotelPlanner UTR Shootout $20K - Windsor",
    "reason": "outside Victoria"
   },
   {
@@ -366,7 +348,7 @@
    "reason": "outside Victoria"
   },
   {
-   "name": "HotelPlanner UTR Shootout $20K - Windsor",
+   "name": "The Sarasota Smackdown (at Palm Aire) $5,000*",
    "reason": "outside Victoria"
   },
   {
@@ -467,6 +449,22 @@
   },
   {
    "name": "Sunday Singles on Dec 27th. Verified event. Only 16 spots available. 2-6 pm",
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "Forest Lake Verified Matchplay (2 matches in 2 hours) (December 27th)",
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "CourtSense at Tenafly Racquet Club Match Play Dec 27",
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "Life Time Junior Series  1.0 - 5.0",
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "VBTA Junior School holiday UTR match and squad programme Dec 28-31 Week 2",
    "reason": "outside Victoria"
   },
   {
@@ -868,14 +866,23 @@
   {
    "name": "2027 JC Bellarine Masters",
    "reason": "disability or adaptive category"
+  },
+  {
+   "name": "2027 JC Hume Tennis My First Tournament #7",
+   "reason": "disability or adaptive category"
   }
  ],
- "uncertain": [],
- "clubs": [
+ "uncertain": [
   {
-   "id": 616832,
-   "name": "Lance Vodicka Paid Hit"
-  },
+   "name": "Ferntree Gully UTR Summer hardcourt championship",
+   "date": "2026-12-28",
+   "url": "https://app.utrsports.net/events/412205",
+   "src": "utr",
+   "km": 20,
+   "where": "Ferntree Gully"
+  }
+ ],
+ "clubs": [
   {
    "id": 12065,
    "name": "Kareem Gobran - Tennis Newport Beach"
@@ -885,20 +892,8 @@
    "name": "Infinite Management"
   },
   {
-   "id": 1717750,
-   "name": "SSS Tennis Academy"
-  },
-  {
-   "id": 1720665,
-   "name": "Fighters Academy"
-  },
-  {
    "id": 1930543,
    "name": "REFAEL TENNIS CLUB "
-  },
-  {
-   "id": 1671262,
-   "name": "Strategy Sports Club"
   },
   {
    "id": 687372,
@@ -909,6 +904,10 @@
    "name": "Alberta Tennis Performance Lab"
   },
   {
+   "id": 174,
+   "name": "Strand Tennis"
+  },
+  {
    "id": 1782496,
    "name": "Beijing Vigor Tennis Club"
   },
@@ -917,16 +916,8 @@
    "name": "Feiyi (飞羿) International Tennis Club"
   },
   {
-   "id": 11084,
-   "name": "Tennisindonesia.com"
-  },
-  {
    "id": 1944030,
    "name": "Shanghai Yueli Tennis Club"
-  },
-  {
-   "id": 829971,
-   "name": "The Agency College Recruit"
   },
   {
    "id": 1730995,
@@ -943,10 +934,6 @@
   {
    "id": 1966548,
    "name": "Tide Tennis club"
-  },
-  {
-   "id": 1946124,
-   "name": "Net Tennis Academy"
   },
   {
    "id": 8174,
@@ -981,10 +968,6 @@
    "name": "Giammalva Circuit"
   },
   {
-   "id": 10648,
-   "name": "Lost Forest Tennis Club"
-  },
-  {
    "id": 773,
    "name": "Magic Lincer Tennis Academy"
   },
@@ -997,6 +980,10 @@
    "name": "King Daddy Sports"
   },
   {
+   "id": 10648,
+   "name": "Lost Forest Tennis Club"
+  },
+  {
    "id": 658,
    "name": "Argyle High School - Mixed"
   },
@@ -1005,12 +992,12 @@
    "name": "Hill Tennis Academy"
   },
   {
-   "id": 80,
-   "name": "Centercourt Club & Sports"
-  },
-  {
    "id": 3127,
    "name": "SPORTIME Capital Region"
+  },
+  {
+   "id": 80,
+   "name": "Centercourt Club & Sports"
   },
   {
    "id": 9495,
@@ -1025,12 +1012,12 @@
    "name": "Life Time Tennis — Lakeville (LAK)"
   },
   {
-   "id": 1667118,
-   "name": "Mendon Racquet Club"
+   "id": 1615052,
+   "name": "Boston Tennis"
   },
   {
-   "id": 1430418,
-   "name": "Mouratoglou Tennis Center - Tiburón"
+   "id": 1667118,
+   "name": "Mendon Racquet Club"
   },
   {
    "id": 3387,
@@ -1047,10 +1034,6 @@
   {
    "id": 9101,
    "name": "Empire Tennis Academy"
-  },
-  {
-   "id": 1525298,
-   "name": "RCW Athletic Club"
   },
   {
    "id": 1035629,
@@ -1089,10 +1072,6 @@
    "name": "Tri-City Fitness"
   },
   {
-   "id": 174,
-   "name": "Strand Tennis"
-  },
-  {
    "id": 7016,
    "name": "Sportime Randall's Island / John McEnroe Tennis Academy"
   },
@@ -1109,24 +1088,28 @@
    "name": "Shanghai ZhiSheng Tennis Club"
   },
   {
-   "id": 1919737,
-   "name": "TD Tennis Club"
+   "id": 1951245,
+   "name": "Noah Sports Centre"
   },
   {
-   "id": 634,
-   "name": "Next Generation Tennis Academy"
+   "id": 1919737,
+   "name": "TD Tennis Club"
   },
   {
    "id": 3383,
    "name": "jTAGA - Junior Tennis Association of Georgia"
   },
   {
+   "id": 17029,
+   "name": "HotelPlanner UTR Tennis Tour (USA)"
+  },
+  {
    "id": 10619,
    "name": "Las Colinas Country Club"
   },
   {
-   "id": 17029,
-   "name": "HotelPlanner UTR Tennis Tour (USA)"
+   "id": 634,
+   "name": "Next Generation Tennis Academy"
   },
   {
    "id": 1769759,
@@ -1185,12 +1168,24 @@
    "name": "Wessen Indoor Tennis Club"
   },
   {
+   "id": 1525298,
+   "name": "RCW Athletic Club"
+  },
+  {
    "id": 13943,
    "name": "Elite Tennis Program"
   },
   {
    "id": 9266,
    "name": "Salt Lake Tennis and Health Club"
+  },
+  {
+   "id": 786044,
+   "name": "Prestige Tennis Academy"
+  },
+  {
+   "id": 9251,
+   "name": "Life Time Tennis - Westchester (NYHR)"
   },
   {
    "id": 1098149,
@@ -1317,7 +1312,7 @@
    "name": "Futures Tennis"
   }
  ],
- "utr": 32,
+ "utr": 33,
  "ta": 120,
  "events": [
   {
@@ -1957,6 +1952,27 @@
     16
    ],
    "ball": "green"
+  },
+  {
+   "ages": [],
+   "ball": "?",
+   "name": "Ferntree Gully UTR Summer hardcourt championship",
+   "info": {
+    "format": "Each event is knock-out, with first round losers moving into the optional consolation draw.",
+    "time": "s: Matches will be scheduled from 8am on",
+    "verified": true
+   },
+   "date": "2026-12-28",
+   "url": "https://app.utrsports.net/events/412205",
+   "src": "utr",
+   "km": 20,
+   "where": "Ferntree Gully",
+   "utrMin": null,
+   "utrMax": null,
+   "regEnd": "2026-12-26",
+   "saw_divisions": false,
+   "tabs_read": [],
+   "note": "divisions not shown on the event pages — check before entering"
   },
   {
    "name": "2027 J125 & GBS250 FCTC New Year Tournament",
