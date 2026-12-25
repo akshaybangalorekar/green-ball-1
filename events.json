@@ -1,11 +1,9 @@
 {
- "generated": "2026-12-24T18:45:09Z",
+ "generated": "2026-12-25T11:53:37Z",
  "count": 153,
  "dropped": 15,
  "run": {
-  "added": [
-   "Ferntree Gully UTR Summer hardcourt championship"
-  ],
+  "added": [],
   "gone": [],
   "tagged": [
    {
@@ -72,31 +70,11 @@
  },
  "rejected": [
   {
-   "name": "Matchplay at TTC Hosted by Kareem",
-   "reason": "outside Victoria"
-  },
-  {
-   "name": "JTT S13 x Infinite UTR",
-   "reason": "outside Victoria"
-  },
-  {
-   "name": "UTR ONE DAY 25/12",
-   "reason": "outside Victoria"
-  },
-  {
    "name": "CHRISTMAS DAY Matchplay at TTC Hosted by Kareem",
    "reason": "outside Victoria"
   },
   {
-   "name": "Forest Lake Verified Matchplay (2 matches in 2 hours) (December 25th)",
-   "reason": "outside Victoria"
-  },
-  {
    "name": "Friday 5-6 pm Serve Clinic (biomechanics-based)",
-   "reason": "outside Victoria"
-  },
-  {
-   "name": "Strand Tennis 12/25 Friday Night UTR Junior Singles",
    "reason": "outside Victoria"
   },
   {
@@ -105,14 +83,6 @@
   },
   {
    "name": "6-9 pm Friday Night Doubles Social",
-   "reason": "outside Victoria"
-  },
-  {
-   "name": "川网-飞羿(成都)UTR国际系列评分赛 （第三站）",
-   "reason": "outside Victoria"
-  },
-  {
-   "name": "跃利UTR网球星战赛（青少年）1-3",
    "reason": "outside Victoria"
   },
   {
@@ -132,15 +102,7 @@
    "reason": "outside Victoria"
   },
   {
-   "name": "RBTA UTR Open (Yellow Ball) Tennis Tournament - December 2026 II",
-   "reason": "outside Victoria"
-  },
-  {
    "name": "Willetton UTR Sat Boxing Afternoon Verified Singles Event, Co-Ed 26th December",
-   "reason": "outside Victoria"
-  },
-  {
-   "name": "Shanghai Moore Tennis UTR 2-4 Tournament",
    "reason": "outside Victoria"
   },
   {
@@ -152,11 +114,11 @@
    "reason": "outside Victoria"
   },
   {
-   "name": "UTR Sports College Circuit at Sportime Roslyn",
+   "name": "O$RC Prize Money $600 12/26-12/27",
    "reason": "outside Victoria"
   },
   {
-   "name": "O$RC Prize Money $600 12/26-12/27",
+   "name": "UTR Sports College Circuit at Sportime Roslyn",
    "reason": "outside Victoria"
   },
   {
@@ -172,31 +134,11 @@
    "reason": "outside Victoria"
   },
   {
-   "name": "ATA Holiday Singles Tournament",
-   "reason": "outside Victoria"
-  },
-  {
-   "name": "King Daddy Sports/Racquet Pro $$ Tournament Series (Singles + Doubles)",
-   "reason": "outside Victoria"
-  },
-  {
    "name": "Holly \"Jiali\" After Christmas Tournament",
    "reason": "outside Victoria"
   },
   {
-   "name": "King Daddy Sports/Racquet Pro (Prize $$ division & UTR 1-5 division)",
-   "reason": "outside Victoria"
-  },
-  {
-   "name": "🎄🎄☃️☃️🏅🏅 Topgun UTR Christmas Tournament Series Singles Championships",
-   "reason": "outside Victoria"
-  },
-  {
    "name": "Hill Tennis Academy Verified Matchplay (3 matches in 3 hours)",
-   "reason": "outside Victoria"
-  },
-  {
-   "name": "SPORTIME Capital Region UTR Matchplay",
    "reason": "outside Victoria"
   },
   {
@@ -205,10 +147,6 @@
   },
   {
    "name": "NEWPORT BEACH $25,000 WILD CARD TOURNAMENT + $2000 PRIZE MONEY (Dec 26-28)",
-   "reason": "outside Victoria"
-  },
-  {
-   "name": "Battle at the Lake $1,400 Holiday Prize Money Open III",
    "reason": "outside Victoria"
   },
   {
@@ -224,11 +162,11 @@
    "reason": "outside Victoria"
   },
   {
-   "name": "GARDEN STATE MATCH PLAY: December 26th",
+   "name": "The Beasts Tennis Academy UTR",
    "reason": "outside Victoria"
   },
   {
-   "name": "The Beasts Tennis Academy UTR",
+   "name": "GARDEN STATE MATCH PLAY: December 26th",
    "reason": "outside Victoria"
   },
   {
@@ -236,15 +174,11 @@
    "reason": "outside Victoria"
   },
   {
-   "name": "Adult Singles 2 in 2",
-   "reason": "outside Victoria"
-  },
-  {
-   "name": "PRC Verified  Saturday Junior Matchplay",
-   "reason": "outside Victoria"
-  },
-  {
    "name": "Boxing Day at the Mall Singles Saturday Matchplay at Club Liveball!🎉",
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "Riverview verified Match Play Sunday 27th December",
    "reason": "outside Victoria"
   },
   {
@@ -256,15 +190,7 @@
    "reason": "outside Victoria"
   },
   {
-   "name": "Riverview verified Match Play Sunday 27th December",
-   "reason": "outside Victoria"
-  },
-  {
    "name": "Barclay Academy UTR Junior Match Play UTR 5.5+ and UTR 1-5 on hard & clay courts - Sunday Dec 27, 2026 (Senko Cup Series)",
-   "reason": "outside Victoria"
-  },
-  {
-   "name": "Van Nuys Singles Adult Verified Matchplay (2 matches)",
    "reason": "outside Victoria"
   },
   {
@@ -272,11 +198,11 @@
    "reason": "outside Victoria"
   },
   {
-   "name": "Tri-City Match Play",
+   "name": "Van Nuys Singles Adult Verified Matchplay (2 matches)",
    "reason": "outside Victoria"
   },
   {
-   "name": "Strand Tennis 12/26 Saturday Night UTR Junior Singles",
+   "name": "Tri-City Match Play",
    "reason": "outside Victoria"
   },
   {
@@ -289,6 +215,10 @@
   },
   {
    "name": "MRC UTR: Verified Junior (Yellow Ball) Singles 6pm/ 8pm (HS players)",
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "Strand Tennis 12/26 Saturday Night UTR Junior Singles",
    "reason": "outside Victoria"
   },
   {
@@ -336,15 +266,11 @@
    "reason": "outside Victoria"
   },
   {
-   "name": "Sunday - jTAGA @ Fair Oaks **Full Sets w/AD Scoring**",
-   "reason": "outside Victoria"
-  },
-  {
    "name": "HotelPlanner UTR Shootout $20K - Windsor",
    "reason": "outside Victoria"
   },
   {
-   "name": "🥇🏆Singles Tournament - December 27 - Las Colinas CC🥇🏆",
+   "name": "Sunday - jTAGA @ Fair Oaks **Full Sets w/AD Scoring**",
    "reason": "outside Victoria"
   },
   {
@@ -352,7 +278,7 @@
    "reason": "outside Victoria"
   },
   {
-   "name": "Junior Verified 2 in 2",
+   "name": "🥇🏆Singles Tournament - December 27 - Las Colinas CC🥇🏆",
    "reason": "outside Victoria"
   },
   {
@@ -388,11 +314,11 @@
    "reason": "outside Victoria"
   },
   {
-   "name": "LNRC Verified Matchplay (2 matches in 2 hours)",
+   "name": "Santa monica TC Dec 27 Verified Match Play(SUNDAY)",
    "reason": "outside Victoria"
   },
   {
-   "name": "ACTON RACQUET CLUB - DECEMBER 27 OPEN LEVEL BASED MATCH PLAY (2 matches)",
+   "name": "LNRC Verified Matchplay (2 matches in 2 hours)",
    "reason": "outside Victoria"
   },
   {
@@ -408,11 +334,11 @@
    "reason": "outside Victoria"
   },
   {
-   "name": "Lakeville Life Time Boys and Girls Verified Singles UTR 3.0-5.5",
+   "name": "[Mendon] Christmas Camp 27th-30th, plus 1/2 - 1:30-4pm",
    "reason": "outside Victoria"
   },
   {
-   "name": "[Mendon] Christmas Camp 27th-30th, plus 1/2 - 1:30-4pm",
+   "name": "Lakeville Life Time Boys and Girls Verified Singles UTR 3.0-5.5",
    "reason": "outside Victoria"
   },
   {
@@ -420,27 +346,11 @@
    "reason": "outside Victoria"
   },
   {
-   "name": "Dominion 8 game Pro Set Junior Singles Matches",
-   "reason": "outside Victoria"
-  },
-  {
    "name": "PRC Verified Sunday Junior Matchplay",
    "reason": "outside Victoria"
   },
   {
-   "name": "Adult Game N Play",
-   "reason": "outside Victoria"
-  },
-  {
-   "name": "First Top Seed UTR Tournament",
-   "reason": "outside Victoria"
-  },
-  {
    "name": "Top Flight UTR Match Play **SUNDAY 12/27**",
-   "reason": "outside Victoria"
-  },
-  {
-   "name": "RCW Athletic Club Zenniz Verified Matchplay (2 matches in 2 hours)",
    "reason": "outside Victoria"
   },
   {
@@ -465,6 +375,94 @@
   },
   {
    "name": "VBTA Junior School holiday UTR match and squad programme Dec 28-31 Week 2",
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "Sunday Evening Singles Match Play",
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "Sunday Night Singles and/or Doubles UTR Match Play. 27/12 6:30pm",
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "UTR Academy Cup 2",
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "Winter Tennis at The Hill Day 1",
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "Checkmate Weekday Matchplay (WOMEN 5-8  MEN 8-10  CO-ED <5) New Year’s Week",
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "Winter MINI-CAMP",
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "Week 2 - UTR HP WINTER TRAINING CAMP December 28,29,30,31",
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "TCR December Break Jr. Verified Matchplay (2 matches in 2 hours)",
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "AATA Singles Matchplay",
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "Foreside FIT: Academy Clinic and Verified Matchplay with Coach Review",
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "Fast 4 Monday. Dec 27 10:30-2pm. Verified event. Only 10 spots available.",
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "Triad Tennis Holiday UTR Camp December 28-29th",
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "Junior Game N Play",
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "Orange Ball Match Play",
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "Green Ball Match Play",
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "SPECIAL HOLIDAY MATCHES :UTR Singles Match Play-All Ages/Levels-Mon, Dec 28",
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "TCR December Break Jr. Verified Matchplay (2 matches in 2 hours)",
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "UTR Verified DOUBLES Matchplay (3 matches in 3hours)",
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "Green Ball Tournament",
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "ATA Holiday Doubles Tournament",
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "Matchplay at TTC Hosted by Kareem",
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "Live-ball Clinic (90 mins) @Woburn 9pm (Age 14+ Advanced/Intermediate)",
    "reason": "outside Victoria"
   },
   {
@@ -577,14 +575,6 @@
   },
   {
    "name": "Hot Shots Match-Play",
-   "reason": "outside Victoria"
-  },
-  {
-   "name": "Green Ball Match Play",
-   "reason": "outside Victoria"
-  },
-  {
-   "name": "Green Ball Tournament",
    "reason": "outside Victoria"
   },
   {
@@ -870,6 +860,14 @@
   {
    "name": "2027 JC Hume Tennis My First Tournament #7",
    "reason": "disability or adaptive category"
+  },
+  {
+   "name": "2027 O3k J125 GBS125 Hume #6",
+   "reason": "disability or adaptive category"
+  },
+  {
+   "name": "2027 JC Fawkner Tennis Club Classic #3",
+   "reason": "disability or adaptive category"
   }
  ],
  "uncertain": [
@@ -888,36 +886,12 @@
    "name": "Kareem Gobran - Tennis Newport Beach"
   },
   {
-   "id": 10740,
-   "name": "Infinite Management"
-  },
-  {
-   "id": 1930543,
-   "name": "REFAEL TENNIS CLUB "
-  },
-  {
-   "id": 687372,
-   "name": "Forest Lake Tennis Club"
-  },
-  {
    "id": 1711890,
    "name": "Alberta Tennis Performance Lab"
   },
   {
-   "id": 174,
-   "name": "Strand Tennis"
-  },
-  {
    "id": 1782496,
    "name": "Beijing Vigor Tennis Club"
-  },
-  {
-   "id": 1742368,
-   "name": "Feiyi (飞羿) International Tennis Club"
-  },
-  {
-   "id": 1944030,
-   "name": "Shanghai Yueli Tennis Club"
   },
   {
    "id": 1730995,
@@ -936,28 +910,20 @@
    "name": "Tide Tennis club"
   },
   {
-   "id": 8174,
-   "name": "Rohan Bopanna Tennis Academy"
-  },
-  {
    "id": 1159726,
    "name": "Willetton UTR"
-  },
-  {
-   "id": 1731194,
-   "name": "Shanghai Moore Tennis Academy"
   },
   {
    "id": 1458671,
    "name": "Tennis Knights Calpe"
   },
   {
-   "id": 7670,
-   "name": "SPORTIME Roslyn"
-  },
-  {
    "id": 1888227,
    "name": "Old Saybrook Racquet Club"
+  },
+  {
+   "id": 7670,
+   "name": "SPORTIME Roslyn"
   },
   {
    "id": 9,
@@ -972,28 +938,12 @@
    "name": "Magic Lincer Tennis Academy"
   },
   {
-   "id": 10939,
-   "name": "Anderson Tennis Academy"
-  },
-  {
-   "id": 440,
-   "name": "King Daddy Sports"
-  },
-  {
    "id": 10648,
    "name": "Lost Forest Tennis Club"
   },
   {
-   "id": 658,
-   "name": "Argyle High School - Mixed"
-  },
-  {
    "id": 11463,
    "name": "Hill Tennis Academy"
-  },
-  {
-   "id": 3127,
-   "name": "SPORTIME Capital Region"
   },
   {
    "id": 80,
@@ -1002,10 +952,6 @@
   {
    "id": 9495,
    "name": "The Tennis & Pickleball Club at Newport Beach"
-  },
-  {
-   "id": 11455,
-   "name": "Lake Las Vegas Sports Club"
   },
   {
    "id": 11081,
@@ -1020,28 +966,24 @@
    "name": "Mendon Racquet Club"
   },
   {
-   "id": 3387,
-   "name": "Garden State Tennis Academy"
-  },
-  {
    "id": 1922652,
    "name": "The Beasts Tennis Squad"
+  },
+  {
+   "id": 3387,
+   "name": "Garden State Tennis Academy"
   },
   {
    "id": 616286,
    "name": "Pine Lake Country Club"
   },
   {
-   "id": 9101,
-   "name": "Empire Tennis Academy"
-  },
-  {
-   "id": 1035629,
-   "name": "Parker Racquet Club"
-  },
-  {
    "id": 784795,
    "name": "Sports Mall"
+  },
+  {
+   "id": 8720,
+   "name": "Saint Ignatius' College Riverview"
   },
   {
    "id": 751256,
@@ -1052,20 +994,16 @@
    "name": "Heffron Park Tennis Centre"
   },
   {
-   "id": 8720,
-   "name": "Saint Ignatius' College Riverview"
-  },
-  {
    "id": 10831,
    "name": "Vince Barclay Tennis"
   },
   {
-   "id": 1337409,
-   "name": "Mika's Tennis Academy"
-  },
-  {
    "id": 1520781,
    "name": "Racket Pro Events"
+  },
+  {
+   "id": 1337409,
+   "name": "Mika's Tennis Academy"
   },
   {
    "id": 574,
@@ -1080,8 +1018,16 @@
    "name": "Maywood Racquets Club"
   },
   {
+   "id": 174,
+   "name": "Strand Tennis"
+  },
+  {
    "id": 567251,
    "name": " Ian's UTR match play at Northampton Tennis and Fitness Center "
+  },
+  {
+   "id": 1944030,
+   "name": "Shanghai Yueli Tennis Club"
   },
   {
    "id": 11445,
@@ -1092,24 +1038,28 @@
    "name": "Noah Sports Centre"
   },
   {
-   "id": 1919737,
-   "name": "TD Tennis Club"
+   "id": 1742368,
+   "name": "Feiyi (飞羿) International Tennis Club"
   },
   {
-   "id": 3383,
-   "name": "jTAGA - Junior Tennis Association of Georgia"
+   "id": 1919737,
+   "name": "TD Tennis Club"
   },
   {
    "id": 17029,
    "name": "HotelPlanner UTR Tennis Tour (USA)"
   },
   {
-   "id": 10619,
-   "name": "Las Colinas Country Club"
+   "id": 3383,
+   "name": "jTAGA - Junior Tennis Association of Georgia"
   },
   {
    "id": 634,
    "name": "Next Generation Tennis Academy"
+  },
+  {
+   "id": 10619,
+   "name": "Las Colinas Country Club"
   },
   {
    "id": 1769759,
@@ -1136,12 +1086,12 @@
    "name": "The Atlantic Club"
   },
   {
-   "id": 9841,
-   "name": "Lake Norman Racquet and Social Club"
+   "id": 6490,
+   "name": "Santa Monica Tennis Collective"
   },
   {
-   "id": 916798,
-   "name": "Montoya Tennis Training"
+   "id": 9841,
+   "name": "Lake Norman Racquet and Social Club"
   },
   {
    "id": 1733475,
@@ -1156,20 +1106,12 @@
    "name": "Princess Anne Country Club"
   },
   {
-   "id": 11483,
-   "name": "The Dominion Country Club"
-  },
-  {
-   "id": 1885981,
-   "name": "Top Seed Tennis Academy - Calabasas Tennis Center"
+   "id": 1035629,
+   "name": "Parker Racquet Club"
   },
   {
    "id": 457,
    "name": "Wessen Indoor Tennis Club"
-  },
-  {
-   "id": 1525298,
-   "name": "RCW Athletic Club"
   },
   {
    "id": 13943,
@@ -1180,12 +1122,68 @@
    "name": "Salt Lake Tennis and Health Club"
   },
   {
+   "id": 687372,
+   "name": "Forest Lake Tennis Club"
+  },
+  {
    "id": 786044,
    "name": "Prestige Tennis Academy"
   },
   {
    "id": 9251,
    "name": "Life Time Tennis - Westchester (NYHR)"
+  },
+  {
+   "id": 365,
+   "name": "Apex Racket & Fitness"
+  },
+  {
+   "id": 1958336,
+   "name": "Play The Pro"
+  },
+  {
+   "id": 7660,
+   "name": "Windy Hill Athletic Club"
+  },
+  {
+   "id": 1811904,
+   "name": "Checkmate Tennis"
+  },
+  {
+   "id": 12100,
+   "name": "Simeon Tennis"
+  },
+  {
+   "id": 1182801,
+   "name": "Tennis Club of Rochester"
+  },
+  {
+   "id": 13749,
+   "name": "Ace Athletics Tennis Academy"
+  },
+  {
+   "id": 12126,
+   "name": "Maine Tennis Association"
+  },
+  {
+   "id": 1636905,
+   "name": "Triad Tennis"
+  },
+  {
+   "id": 9101,
+   "name": "Empire Tennis Academy"
+  },
+  {
+   "id": 7657,
+   "name": "Midtown Athletic Club Rochester"
+  },
+  {
+   "id": 1965243,
+   "name": "Parladé Legacy"
+  },
+  {
+   "id": 10939,
+   "name": "Anderson Tennis Academy"
   },
   {
    "id": 1098149,
@@ -1228,10 +1226,6 @@
    "name": "Highlands Tennis"
   },
   {
-   "id": 7657,
-   "name": "Midtown Athletic Club Rochester"
-  },
-  {
    "id": 75,
    "name": "Life Time Tennis — Minnesota"
   },
@@ -1242,10 +1236,6 @@
   {
    "id": 10705,
    "name": "Scarborough Tennis"
-  },
-  {
-   "id": 1811904,
-   "name": "Checkmate Tennis"
   },
   {
    "id": 702676,
