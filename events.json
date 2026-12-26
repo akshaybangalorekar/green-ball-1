@@ -1,12 +1,10 @@
 {
- "generated": "2026-12-26T11:20:58Z",
+ "generated": "2026-12-26T17:49:48Z",
  "count": 152,
  "dropped": 15,
  "run": {
   "added": [],
-  "gone": [
-   "Ferntree Gully UTR Summer hardcourt championship"
-  ],
+  "gone": [],
   "tagged": [
    {
     "name": "2026 CBC Vida Altona Green Ball Tournament #4",
@@ -72,18 +70,6 @@
  },
  "rejected": [
   {
-   "name": "Holiday live-ball Clinic (90 mins) @Woburn 1pm (Advanced/Intermediate)",
-   "reason": "outside Victoria"
-  },
-  {
-   "name": "The Beasts Tennis Academy UTR",
-   "reason": "outside Victoria"
-  },
-  {
-   "name": "Pine Lake Match Play w Electronic Line Calling SAT PM Dec 26",
-   "reason": "outside Victoria"
-  },
-  {
    "name": "Boxing Day at the Mall Singles Saturday Matchplay at Club Liveball!🎉",
    "reason": "outside Victoria"
   },
@@ -96,19 +82,11 @@
    "reason": "outside Victoria"
   },
   {
-   "name": "MRC UTR: Verified Junior (Yellow Ball) Singles 6pm/ 8pm (HS players)",
-   "reason": "outside Victoria"
-  },
-  {
    "name": "Saturday 5-6 pm Return Clinic (biomechanics-based)",
    "reason": "outside Victoria"
   },
   {
    "name": "Saturday Night Doubles Social",
-   "reason": "outside Victoria"
-  },
-  {
-   "name": "跃利UTR网球星战赛（青少年）1-3",
    "reason": "outside Victoria"
   },
   {
@@ -132,11 +110,11 @@
    "reason": "outside Victoria"
   },
   {
-   "name": "HotelPlanner UTR Shootout $20K - Windsor",
+   "name": "The Sarasota Smackdown (at Palm Aire) $5,000*",
    "reason": "outside Victoria"
   },
   {
-   "name": "The Sarasota Smackdown (at Palm Aire) $5,000*",
+   "name": "HotelPlanner UTR Shootout $20K - Windsor",
    "reason": "outside Victoria"
   },
   {
@@ -152,23 +130,15 @@
    "reason": "outside Victoria"
   },
   {
-   "name": "Genesis Health Clubs Match Play",
-   "reason": "outside Victoria"
-  },
-  {
    "name": "MRC UTR Verified Junior Singles - Sun. Dec 27th 12pm/2pm (Max 2 hours)",
    "reason": "outside Victoria"
   },
   {
-   "name": "Santa monica TC Dec 27 Verified Match Play(SUNDAY)",
+   "name": "Genesis Health Clubs Match Play",
    "reason": "outside Victoria"
   },
   {
    "name": "LNRC Verified Matchplay (2 matches in 2 hours)",
-   "reason": "outside Victoria"
-  },
-  {
-   "name": "Vanguard Tennis Academy Coed U16 3.0-7.0 UTR Tournament",
    "reason": "outside Victoria"
   },
   {
@@ -188,15 +158,19 @@
    "reason": "outside Victoria"
   },
   {
+   "name": "Sunday Singles on Dec 27th. Verified event. Looking for 8 players. 2-6 pm",
+   "reason": "outside Victoria"
+  },
+  {
    "name": "CourtSense at Tenafly Racquet Club Match Play Green Dot Dec 27",
    "reason": "outside Victoria"
   },
   {
-   "name": "Forest Lake Verified Matchplay (2 matches in 2 hours) (December 27th)",
+   "name": "CourtSense at Tenafly Racquet Club Match Play Dec 27",
    "reason": "outside Victoria"
   },
   {
-   "name": "Sunday Singles on Dec 27th. Verified event. Looking for 8 players. 2-6 pm",
+   "name": "Forest Lake Verified Matchplay (2 matches in 2 hours) (December 27th)",
    "reason": "outside Victoria"
   },
   {
@@ -220,15 +194,15 @@
    "reason": "outside Victoria"
   },
   {
+   "name": "3. UHC U21 Prize Money open",
+   "reason": "outside Victoria"
+  },
+  {
    "name": "Winter Tennis at The Hill Day 1",
    "reason": "outside Victoria"
   },
   {
    "name": "Checkmate Weekday Matchplay (WOMEN 5-8  MEN 8-10  CO-ED <5) New Year’s Week",
-   "reason": "outside Victoria"
-  },
-  {
-   "name": "Winter MINI-CAMP",
    "reason": "outside Victoria"
   },
   {
@@ -244,11 +218,11 @@
    "reason": "outside Victoria"
   },
   {
-   "name": "Foreside FIT: Academy Clinic and Verified Matchplay with Coach Review",
+   "name": "Fast 4 Monday. Dec 27 10:30-2pm. Verified event. Only 10 spots available.",
    "reason": "outside Victoria"
   },
   {
-   "name": "Fast 4 Monday. Dec 27 10:30-2pm. Verified event. Only 10 spots available.",
+   "name": "Foreside FIT: Academy Clinic and Verified Matchplay with Coach Review",
    "reason": "outside Victoria"
   },
   {
@@ -264,7 +238,7 @@
    "reason": "outside Victoria"
   },
   {
-   "name": "SPECIAL HOLIDAY MATCHES :UTR Singles Match Play-All Ages/Levels-Mon, Dec 28",
+   "name": "Junior Game N Play",
    "reason": "outside Victoria"
   },
   {
@@ -273,6 +247,10 @@
   },
   {
    "name": "TCR December Break Jr. Verified Matchplay (2 matches in 2 hours)",
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "SPECIAL HOLIDAY MATCHES :UTR Singles Match Play-All Ages/Levels-Mon, Dec 28",
    "reason": "outside Victoria"
   },
   {
@@ -288,11 +266,11 @@
    "reason": "outside Victoria"
   },
   {
-   "name": "Live-ball Clinic (90 mins) @Woburn 9pm (Age 14+ Advanced/Intermediate)",
+   "name": "Monday Night League Season 2 9-11pm week 5",
    "reason": "outside Victoria"
   },
   {
-   "name": "Monday Night League Season 2 9-11pm week 5",
+   "name": "Live-ball Clinic (90 mins) @Woburn 9pm (Age 14+ Advanced/Intermediate)",
    "reason": "outside Victoria"
   },
   {
@@ -469,6 +447,26 @@
   },
   {
    "name": "VBTA King of the Clay - \"New Year\" Money Championship Jan 2 and 3, 2027",
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "VBTA - Senko Cup Series UTR verified Match Plays on Saturday Jan 2, 2027",
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "FLORHAM PARK & CHATHAM:UTR Singles Match Play-All Ages/Levels -FRI, JAN 1",
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "🎾 MTT - Friday Night Lights | Junior Matchplay🎾",
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "New Year, New Me - Horizon UTR Tournament",
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "飞羿-红土UTR（昆明）国际系列评分周末赛",
    "reason": "outside Victoria"
   },
   {
@@ -875,18 +873,6 @@
  "uncertain": [],
  "clubs": [
   {
-   "id": 1615052,
-   "name": "Boston Tennis"
-  },
-  {
-   "id": 1922652,
-   "name": "The Beasts Tennis Squad"
-  },
-  {
-   "id": 616286,
-   "name": "Pine Lake Country Club"
-  },
-  {
    "id": 784795,
    "name": "Sports Mall"
   },
@@ -899,16 +885,8 @@
    "name": "Tri-City Fitness"
   },
   {
-   "id": 614,
-   "name": "Maywood Racquets Club"
-  },
-  {
    "id": 1711890,
    "name": "Alberta Tennis Performance Lab"
-  },
-  {
-   "id": 1944030,
-   "name": "Shanghai Yueli Tennis Club"
   },
   {
    "id": 1725438,
@@ -927,12 +905,12 @@
    "name": "TD Tennis Club"
   },
   {
-   "id": 17029,
-   "name": "HotelPlanner UTR Tennis Tour (USA)"
-  },
-  {
    "id": 634,
    "name": "Next Generation Tennis Academy"
+  },
+  {
+   "id": 17029,
+   "name": "HotelPlanner UTR Tennis Tour (USA)"
   },
   {
    "id": 1246126,
@@ -947,20 +925,16 @@
    "name": "Centercourt Club & Sports"
   },
   {
+   "id": 614,
+   "name": "Maywood Racquets Club"
+  },
+  {
    "id": 138,
    "name": "The Atlantic Club"
   },
   {
-   "id": 6490,
-   "name": "Santa Monica Tennis Collective"
-  },
-  {
    "id": 9841,
    "name": "Lake Norman Racquet and Social Club"
-  },
-  {
-   "id": 1733475,
-   "name": "Vanguard Tennis Academy"
   },
   {
    "id": 841698,
@@ -979,16 +953,16 @@
    "name": "Garden State Tennis Academy"
   },
   {
+   "id": 9266,
+   "name": "Salt Lake Tennis and Health Club"
+  },
+  {
    "id": 13943,
    "name": "Elite Tennis Program"
   },
   {
    "id": 687372,
    "name": "Forest Lake Tennis Club"
-  },
-  {
-   "id": 9266,
-   "name": "Salt Lake Tennis and Health Club"
   },
   {
    "id": 9251,
@@ -1011,16 +985,16 @@
    "name": "Tide Tennis club"
   },
   {
+   "id": 1760753,
+   "name": "Uhlenhorster Hockey-Club"
+  },
+  {
    "id": 7660,
    "name": "Windy Hill Athletic Club"
   },
   {
    "id": 1811904,
    "name": "Checkmate Tennis"
-  },
-  {
-   "id": 12100,
-   "name": "Simeon Tennis"
   },
   {
    "id": 1182801,
@@ -1043,6 +1017,10 @@
    "name": "Midtown Athletic Club Rochester"
   },
   {
+   "id": 9101,
+   "name": "Empire Tennis Academy"
+  },
+  {
    "id": 1965243,
    "name": "Parladé Legacy"
   },
@@ -1057,6 +1035,10 @@
   {
    "id": 12065,
    "name": "Kareem Gobran - Tennis Newport Beach"
+  },
+  {
+   "id": 1615052,
+   "name": "Boston Tennis"
   },
   {
    "id": 1648272,
@@ -1081,10 +1063,6 @@
   {
    "id": 12027,
    "name": "Racquet Club of Columbus"
-  },
-  {
-   "id": 9101,
-   "name": "Empire Tennis Academy"
   },
   {
    "id": 10215,
@@ -1125,6 +1103,18 @@
   {
    "id": 3127,
    "name": "SPORTIME Capital Region"
+  },
+  {
+   "id": 710528,
+   "name": "Match Time Tennis"
+  },
+  {
+   "id": 16674,
+   "name": "Horizon High School - Mixed"
+  },
+  {
+   "id": 1742368,
+   "name": "Feiyi (飞羿) International Tennis Club"
   },
   {
    "id": 1098149,
