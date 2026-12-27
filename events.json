@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-27T11:30:44Z",
+ "generated": "2026-12-27T18:17:54Z",
  "count": 152,
  "dropped": 15,
  "run": {
@@ -70,19 +70,7 @@
  },
  "rejected": [
   {
-   "name": "FLORHAM PARK & CHATHAM:UTR Singles Match Play-All Ages & Levels-SUN, DEC 27",
-   "reason": "outside Victoria"
-  },
-  {
-   "name": "LNRC Verified Matchplay (2 matches in 2 hours)",
-   "reason": "outside Victoria"
-  },
-  {
    "name": "[Mendon] Christmas Camp 27th-30th, plus 1/2 - 1:30-4pm",
-   "reason": "outside Victoria"
-  },
-  {
-   "name": "CourtSense at Tenafly Racquet Club Match Play Green Dot Dec 27",
    "reason": "outside Victoria"
   },
   {
@@ -102,7 +90,7 @@
    "reason": "outside Victoria"
   },
   {
-   "name": "Checkmate Weekday Matchplay (WOMEN 5-8  MEN 8-10  CO-ED <5) New Year’s Week",
+   "name": "Winter Tennis at The Hill Day 1",
    "reason": "outside Victoria"
   },
   {
@@ -111,10 +99,6 @@
   },
   {
    "name": "TCR December Break Jr. Verified Matchplay (2 matches in 2 hours)",
-   "reason": "outside Victoria"
-  },
-  {
-   "name": "Triad Tennis Holiday UTR Camp December 28-29th",
    "reason": "outside Victoria"
   },
   {
@@ -130,11 +114,11 @@
    "reason": "outside Victoria"
   },
   {
-   "name": "SPECIAL HOLIDAY MATCHES :UTR Singles Match Play-All Ages/Levels-Mon, Dec 28",
+   "name": "UTR Verified DOUBLES Matchplay (3 matches in 3hours)",
    "reason": "outside Victoria"
   },
   {
-   "name": "UTR Verified DOUBLES Matchplay (3 matches in 3hours)",
+   "name": "SPECIAL HOLIDAY MATCHES :UTR Singles Match Play-All Ages/Levels-Mon, Dec 28",
    "reason": "outside Victoria"
   },
   {
@@ -178,11 +162,11 @@
    "reason": "outside Victoria"
   },
   {
-   "name": "SPECIAL HOLIDAY MATCHES :UTR Singles Match Play-All Ages/Levels-Tues,Dec 29",
+   "name": "TCR December Break Jr. Verified Matchplay (2 matches in 2 hours)",
    "reason": "outside Victoria"
   },
   {
-   "name": "TCR December Break Jr. Verified Matchplay (2 matches in 2 hours)",
+   "name": "SPECIAL HOLIDAY MATCHES :UTR Singles Match Play-All Ages/Levels-Tues,Dec 29",
    "reason": "outside Victoria"
   },
   {
@@ -226,7 +210,7 @@
    "reason": "outside Victoria"
   },
   {
-   "name": "Fast 4 Thursday Dec 30 10:30-2pm. Verified event. Only 14 spots available.",
+   "name": "Fast 4 Wednesday Dec 30 10:30-2pm. Verified event. Only 14 spots available.",
    "reason": "outside Victoria"
   },
   {
@@ -242,11 +226,11 @@
    "reason": "outside Victoria"
   },
   {
-   "name": "SPECIAL HOLIDAY MATCHES :UTR Singles Match Play-All Ages/Levels-Wed, Dec 30",
+   "name": "Forest Lake Verified Matchplay (2 matches in 2 hours) (December 30th)",
    "reason": "outside Victoria"
   },
   {
-   "name": "Forest Lake Verified Matchplay (2 matches in 2 hours) (December 30th)",
+   "name": "SPECIAL HOLIDAY MATCHES :UTR Singles Match Play-All Ages/Levels-Wed, Dec 30",
    "reason": "outside Victoria"
   },
   {
@@ -286,10 +270,6 @@
    "reason": "outside Victoria"
   },
   {
-   "name": "ES Academy HK Junior Series Life Changing Event powered by Win Sports Event",
-   "reason": "outside Victoria"
-  },
-  {
    "name": "2026灵活联赛年终总决赛暨大湾区锦标赛",
    "reason": "outside Victoria"
   },
@@ -311,6 +291,10 @@
   },
   {
    "name": "Midcoast Rec New Year's Open Tournament",
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "Checkmate Matchplay (GUARANTEED TWO MATCHES)",
    "reason": "outside Victoria"
   },
   {
@@ -382,11 +366,11 @@
    "reason": "outside Victoria"
   },
   {
-   "name": "UTR Academy Cup 3",
+   "name": "Willetton UTR Saturday Afternoon Verified Singles Event, Co-Ed 2nd January",
    "reason": "outside Victoria"
   },
   {
-   "name": "Willetton UTR Saturday Afternoon Verified Singles Event, Co-Ed 2nd January",
+   "name": "UTR Academy Cup 3",
    "reason": "outside Victoria"
   },
   {
@@ -398,19 +382,15 @@
    "reason": "outside Victoria"
   },
   {
-   "name": "Checkmate Matchplay (GUARANTEED TWO MATCHES)",
-   "reason": "outside Victoria"
-  },
-  {
    "name": "UTR Sports College Camp at Harvard (Jan 2-3)",
    "reason": "outside Victoria"
   },
   {
-   "name": "Saturday - jTAGA @ Laurel Park **Full Sets w/AD Scoring**",
+   "name": "Foster Winter Open",
    "reason": "outside Victoria"
   },
   {
-   "name": "Foster Winter Open",
+   "name": "Saturday - jTAGA @ Laurel Park **Full Sets w/AD Scoring**",
    "reason": "outside Victoria"
   },
   {
@@ -434,7 +414,11 @@
    "reason": "outside Victoria"
   },
   {
-   "name": "H-E-B Tennis Center's 2027 New Year's Slam",
+   "name": "King Daddy Sports/Racquet Pro $$ Tournament Series (Singles + Doubles)",
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "Del Valle New Year UTR! (Single and Doubles)",
    "reason": "outside Victoria"
   },
   {
@@ -442,15 +426,11 @@
    "reason": "outside Victoria"
   },
   {
-   "name": "King Daddy Sports/Racquet Pro $$ Tournament Series (Singles + Doubles)",
+   "name": "H-E-B Tennis Center's 2027 New Year's Slam",
    "reason": "outside Victoria"
   },
   {
    "name": "🎉🎉🎾🎾🏅🏅 Topgun New Year's UTR Girls Only/ Boys Only Championships",
-   "reason": "outside Victoria"
-  },
-  {
-   "name": "Del Valle New Year UTR! (Single and Doubles)",
    "reason": "outside Victoria"
   },
   {
@@ -467,6 +447,26 @@
   },
   {
    "name": "MAC Electronic Line Challenge Verified Matchplay (2 matches in 2 hours)",
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "NEWPORT BEACH $25,000 WILD CARD TOURNAMENT + $2000 PRIZE MONEY (Jan 2-4)",
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "FLORHAM PARK & CHATHAM:UTR Singles Match Play-All Ages & Levels-SAT, JAN 2",
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "(Open UTR's) Jr. Matchplay - 2 or 3 Matches Guaranteed",
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "Seahawks Tennis Academy Verified Matchplay (2 matches in 2 hours)",
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "January 2-Life Time White Bear Lake JR. Singles UTR 2-3.5",
    "reason": "outside Victoria"
   },
   {
@@ -873,14 +873,6 @@
  "uncertain": [],
  "clubs": [
   {
-   "id": 80,
-   "name": "Centercourt Club & Sports"
-  },
-  {
-   "id": 9841,
-   "name": "Lake Norman Racquet and Social Club"
-  },
-  {
    "id": 1667118,
    "name": "Mendon Racquet Club"
   },
@@ -901,8 +893,8 @@
    "name": "TennisAsia"
   },
   {
-   "id": 1811904,
-   "name": "Checkmate Tennis"
+   "id": 7660,
+   "name": "Windy Hill Athletic Club"
   },
   {
    "id": 1711890,
@@ -913,16 +905,16 @@
    "name": "Tennis Club of Rochester"
   },
   {
-   "id": 1636905,
-   "name": "Triad Tennis"
-  },
-  {
    "id": 7657,
    "name": "Midtown Athletic Club Rochester"
   },
   {
    "id": 1965243,
    "name": "Parladé Legacy"
+  },
+  {
+   "id": 80,
+   "name": "Centercourt Club & Sports"
   },
   {
    "id": 1885981,
@@ -939,10 +931,6 @@
   {
    "id": 1615052,
    "name": "Boston Tennis"
-  },
-  {
-   "id": 7660,
-   "name": "Windy Hill Athletic Club"
   },
   {
    "id": 1648272,
@@ -1009,10 +997,6 @@
    "name": "Nils Michel Paid Hit Club"
   },
   {
-   "id": 1710984,
-   "name": "The One Academy"
-  },
-  {
    "id": 1204945,
    "name": "Great Bay Area Tennis"
   },
@@ -1031,6 +1015,10 @@
   {
    "id": 12102,
    "name": "MidCoast Recreation Center"
+  },
+  {
+   "id": 1811904,
+   "name": "Checkmate Tennis"
   },
   {
    "id": 12355,
@@ -1077,12 +1065,12 @@
    "name": "Net Tennis Academy"
   },
   {
-   "id": 1958336,
-   "name": "Play The Pro"
-  },
-  {
    "id": 1159726,
    "name": "Willetton UTR"
+  },
+  {
+   "id": 1958336,
+   "name": "Play The Pro"
   },
   {
    "id": 9,
@@ -1093,12 +1081,12 @@
    "name": "Harvard University - W"
   },
   {
-   "id": 3383,
-   "name": "jTAGA - Junior Tennis Association of Georgia"
-  },
-  {
    "id": 596,
    "name": "Foster HS - Mixed"
+  },
+  {
+   "id": 3383,
+   "name": "jTAGA - Junior Tennis Association of Georgia"
   },
   {
    "id": 11378,
@@ -1121,24 +1109,24 @@
    "name": "Cedardale Health and Fitness Club"
   },
   {
-   "id": 12827,
-   "name": "Al Kruse Tennis and Pickleball Center"
+   "id": 440,
+   "name": "King Daddy Sports"
+  },
+  {
+   "id": 9428,
+   "name": "Del Valle High School - Mixed"
   },
   {
    "id": 1254776,
    "name": "Hwy287 Tennis Club"
   },
   {
-   "id": 440,
-   "name": "King Daddy Sports"
+   "id": 12827,
+   "name": "Al Kruse Tennis and Pickleball Center"
   },
   {
    "id": 658,
    "name": "Argyle High School - Mixed"
-  },
-  {
-   "id": 9428,
-   "name": "Del Valle High School - Mixed"
   },
   {
    "id": 1429175,
@@ -1155,6 +1143,18 @@
   {
    "id": 514,
    "name": "MAC Tennis Academy"
+  },
+  {
+   "id": 9495,
+   "name": "The Tennis & Pickleball Club at Newport Beach"
+  },
+  {
+   "id": 586177,
+   "name": "Utah Valley Tennis Club"
+  },
+  {
+   "id": 1861470,
+   "name": "Seahawks Tennis Academy"
   },
   {
    "id": 1098149,
