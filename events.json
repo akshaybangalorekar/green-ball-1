@@ -1,20 +1,11 @@
 {
- "generated": "2027-01-01T12:40:40Z",
- "count": 161,
+ "generated": "2027-01-01T22:35:34Z",
+ "count": 163,
  "dropped": 17,
  "run": {
   "added": [
-   "2027 CBC Vida Altona Green Ball Tournament #3",
-   "2027 GBS125 Caroline Springs",
-   "2027 GBS125 JDS Vida Epping",
-   "2027 GBS125 Parkdale",
-   "2027 J125 Western Melbourne Junior Tournament",
-   "2027 JC Vida Altona Yellow Ball Tournament #3",
-   "2027 JC Vida MCC Glen Iris Yellow Ball Tournament #3",
-   "2027 JDS Vida Junior Development Series #11 Truganina Slam",
-   "2027 JDS Vida Junior Development Series #12 MCC Glen Iris",
-   "2027 O3k Maher's Total Tennis Services September",
-   "SETA AO UTR Series 2027 - Tue 5th Jan"
+   "Jan 7th Toptenn Tennis UTR Open @Ian Mason Tennis Centre",
+   "SETA AO UTR Series 2027 - Thu 7th Jan"
   ],
   "gone": [],
   "tagged": [
@@ -90,31 +81,11 @@
  },
  "rejected": [
   {
-   "name": "SDCTC 第三届双打王中王锦标赛",
-   "reason": "outside Victoria"
-  },
-  {
-   "name": "Friday | UTR Verified (1–7) Junior Singles | Medals |",
-   "reason": "outside Victoria"
-  },
-  {
-   "name": "FLORHAM PARK & CHATHAM:UTR Singles Match Play-All Ages/Levels -FRI, JAN 1",
-   "reason": "outside Victoria"
-  },
-  {
    "name": "国网杯UTR认证赛2027年首站（01月02日）",
    "reason": "outside Victoria"
   },
   {
    "name": "Matchplay at TTC Hosted by Kareem",
-   "reason": "outside Victoria"
-  },
-  {
-   "name": "WHITELINES RESOLUTION RALLY 2027   New Year. New Goals. New Victories",
-   "reason": "outside Victoria"
-  },
-  {
-   "name": "上海智胜“新星杯”青少年UTR系列挑战赛第三十八站",
    "reason": "outside Victoria"
   },
   {
@@ -126,10 +97,6 @@
    "reason": "outside Victoria"
   },
   {
-   "name": "Checkmate Matchplay (GUARANTEED TWO MATCHES)",
-   "reason": "outside Victoria"
-  },
-  {
    "name": "Foster Winter Open",
    "reason": "outside Victoria"
   },
@@ -138,7 +105,7 @@
    "reason": "outside Victoria"
   },
   {
-   "name": "The Southern Open $5000 Men's & Women's Prize Money Tournament (Jan 2-4)",
+   "name": "HWY 287 NEW YEARS TOURNAMENT- GIRLS/BOYS ONLY DIVISIONS",
    "reason": "outside Victoria"
   },
   {
@@ -146,15 +113,7 @@
    "reason": "outside Victoria"
   },
   {
-   "name": "HWY 287 NEW YEARS TOURNAMENT- GIRLS/BOYS ONLY DIVISIONS",
-   "reason": "outside Victoria"
-  },
-  {
    "name": "“Evolution Training Arc 2027”",
-   "reason": "outside Victoria"
-  },
-  {
-   "name": "NEWPORT BEACH $25,000 WILD CARD TOURNAMENT + $2000 PRIZE MONEY (Jan 2-4)",
    "reason": "outside Victoria"
   },
   {
@@ -166,23 +125,11 @@
    "reason": "outside Victoria"
   },
   {
-   "name": "January 2-Life Time White Bear Lake JR. Singles UTR 2-3.5",
-   "reason": "outside Victoria"
-  },
-  {
-   "name": "Forest Ridge Jr UTR Round Robin - Winter 26/27 #3",
-   "reason": "outside Victoria"
-  },
-  {
    "name": "Holiday live-ball Clinic (90 mins) @Woburn 12:30 (Advanced/Intermediate)",
    "reason": "outside Victoria"
   },
   {
    "name": "Huntington Beach Open - $200 in Amazon Gift Cards - Spring Qualifier",
-   "reason": "outside Victoria"
-  },
-  {
-   "name": "UTR 1-7 Verified Matchplay TCOM (Saturday)",
    "reason": "outside Victoria"
   },
   {
@@ -206,10 +153,6 @@
    "reason": "outside Victoria"
   },
   {
-   "name": "NCRC WINTER Match Play 1.0-7.0 UTR **ELECTRONIC LINE CALLING**",
-   "reason": "outside Victoria"
-  },
-  {
    "name": "[Solaris Racquet Cub] Verified Singles Matchplay 1.0-5.0 UTR (2 matches in 3 hours)",
    "reason": "outside Victoria"
   },
@@ -226,7 +169,15 @@
    "reason": "outside Victoria"
   },
   {
+   "name": "Sunday Morning UTR Singles Matchplay",
+   "reason": "outside Victoria"
+  },
+  {
    "name": "Riverview verified Match Play Sunday 3rd January",
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "Jan 2-Life Time Bloomington South JR. Verified Sgls Event-UTR 2.5-4",
    "reason": "outside Victoria"
   },
   {
@@ -234,15 +185,7 @@
    "reason": "outside Victoria"
   },
   {
-   "name": "Sunday Morning UTR Singles Matchplay",
-   "reason": "outside Victoria"
-  },
-  {
    "name": "Adult Singles 1.0 - 6.5  Tournament Mulholland Hills Country Club",
-   "reason": "outside Victoria"
-  },
-  {
-   "name": "Junior Singles 1.0 - 6.5  Tournament Mulholland Hills Country Club",
    "reason": "outside Victoria"
   },
   {
@@ -258,15 +201,7 @@
    "reason": "outside Victoria"
   },
   {
-   "name": "GARDEN STATE MATCH PLAY: January 2nd",
-   "reason": "outside Victoria"
-  },
-  {
    "name": "Riviera Junior Verified UTR Match Play Sat 1.0-7.0,Sun 1.0-7.0,Jan 2,Jan 3",
-   "reason": "outside Victoria"
-  },
-  {
-   "name": "MRC UTR: Verified Junior (Yellow Ball) Singles 6pm/ 8pm (HS players)",
    "reason": "outside Victoria"
   },
   {
@@ -274,7 +209,15 @@
    "reason": "outside Victoria"
   },
   {
+   "name": "MRC UTR: Verified Junior (Yellow Ball) Singles 6pm/ 8pm (HS players)",
+   "reason": "outside Victoria"
+  },
+  {
    "name": "Pass Academy Indoor Singles Match Play, 3.0-5.0 UTR",
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "GARDEN STATE MATCH PLAY: January 2nd",
    "reason": "outside Victoria"
   },
   {
@@ -294,11 +237,11 @@
    "reason": "outside Victoria"
   },
   {
-   "name": "跃利UTR网球星战赛（青少年）1-3",
+   "name": "UTR Tournament December 27th (Sun) 6-10pm",
    "reason": "outside Victoria"
   },
   {
-   "name": "Prize Money | TENNIS ENERGY TOUR CH2 Benidorm",
+   "name": "跃利UTR网球星战赛（青少年）1-3",
    "reason": "outside Victoria"
   },
   {
@@ -306,15 +249,19 @@
    "reason": "outside Victoria"
   },
   {
+   "name": "SRTC New Year Special - Free Unverified UTR Event",
+   "reason": "outside Victoria"
+  },
+  {
    "name": "January Verified Matchplay @ FTC",
    "reason": "outside Victoria"
   },
   {
-   "name": "LIFETIME JUNIOR OPEN MATCH PLAY",
+   "name": "Verified Matchplay (2 matches in 3 hours) in SUGAR LAND!!!",
    "reason": "outside Victoria"
   },
   {
-   "name": "Verified Matchplay (2 matches in 3 hours) in SUGAR LAND!!!",
+   "name": "LIFETIME JUNIOR OPEN MATCH PLAY",
    "reason": "outside Victoria"
   },
   {
@@ -331,10 +278,6 @@
   },
   {
    "name": "MainLine - Verified UTR Matchplay - Sunday Afternoon",
-   "reason": "outside Victoria"
-  },
-  {
-   "name": "SPORTIME Bethpage UTR New Year Challenge",
    "reason": "outside Victoria"
   },
   {
@@ -358,11 +301,11 @@
    "reason": "outside Victoria"
   },
   {
-   "name": "PACC Junior Sunday Match Play",
+   "name": "January 3-Life Time St. Louis Park JR. Verified Singles Event UTR 1.5-3",
    "reason": "outside Victoria"
   },
   {
-   "name": "January 3-Life Time St. Louis Park JR. Verified Singles Event UTR 1.5-3",
+   "name": "PACC Junior Sunday Match Play",
    "reason": "outside Victoria"
   },
   {
@@ -370,15 +313,11 @@
    "reason": "outside Victoria"
   },
   {
-   "name": "[Mendon] Junior Grand Prix (verified) - Sun 2pm - UTR 1-3 & 3-7",
+   "name": "PRC Verified Sunday Junior Matchplay",
    "reason": "outside Victoria"
   },
   {
    "name": "Lehigh Valley Tennis Club New Year's Match Play",
-   "reason": "outside Victoria"
-  },
-  {
-   "name": "PRC Verified Sunday Junior Matchplay",
    "reason": "outside Victoria"
   },
   {
@@ -406,15 +345,15 @@
    "reason": "outside Victoria"
   },
   {
+   "name": "VBTA Junior School holiday UTR match and squad Jan 4-8,2027 Week 3",
+   "reason": "outside Victoria"
+  },
+  {
    "name": "Top Flight UTR Match Play **SUNDAY 1/3**",
    "reason": "outside Victoria"
   },
   {
    "name": "GARDEN STATE MATCH PLAY: January 3rd",
-   "reason": "outside Victoria"
-  },
-  {
-   "name": "VBTA Junior School holiday UTR match and squad Jan 4-8,2027 Week 3",
    "reason": "outside Victoria"
   },
   {
@@ -435,6 +374,10 @@
   },
   {
    "name": "Turneu UTR U16 Hard Pregătitor Naționale",
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "AllONDECK Youth Tennis Challenge",
    "reason": "outside Victoria"
   },
   {
@@ -466,11 +409,11 @@
    "reason": "outside Victoria"
   },
   {
-   "name": "UTR Open Смоленск Россия",
+   "name": "New Winners Junior Tennis Tournament 2027",
    "reason": "outside Victoria"
   },
   {
-   "name": "New Winners Junior Tennis Tournament 2027",
+   "name": "UTR Open Смоленск Россия",
    "reason": "outside Victoria"
   },
   {
@@ -483,6 +426,46 @@
   },
   {
    "name": "[Mendon] Junior Tennis Group Class - Junior",
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "Lance Vodicka Paid Hit",
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "Adult Live Ball Clinic",
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "TIC Beachwalk Co-Ed Doubles Challenge 2 Verified Matchplay (3 matches in 3 hours - Free Pizza for Dinner))",
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "Winter Singles Match Play #2",
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "Matchplay at TTC Hosted by Kareem",
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "Daniel Cohen Paid Hit",
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "UTR High School Flex League (BCA Legacy League) Singles Flex Leagues Jan 6 - Feb 23 (2027 Kick-Off)",
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "Houston High School: Singles Flex Leagues Jan 6 - Feb 23 (2027 Kick-Off)",
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "Lance Vodicka Paid Hit",
+   "reason": "outside Victoria"
+  },
+  {
+   "name": "Foreside FIT Evening Verified Match Play",
    "reason": "outside Victoria"
   },
   {
@@ -888,22 +871,18 @@
   {
    "name": "2027 O3k J125 GBS125 Hume #6",
    "reason": "disability or adaptive category"
+  },
+  {
+   "name": "2027 JC Fawkner Tennis Club Classic #3",
+   "reason": "disability or adaptive category"
+  },
+  {
+   "name": "2027 JDS Hume Tennis #1",
+   "reason": "disability or adaptive category"
   }
  ],
  "uncertain": [],
  "clubs": [
-  {
-   "id": 1737529,
-   "name": "UTR Adult Team Tennis - San Diego Tennis"
-  },
-  {
-   "id": 13900,
-   "name": "Stonebridge Ranch Country Club"
-  },
-  {
-   "id": 80,
-   "name": "Centercourt Club & Sports"
-  },
   {
    "id": 1782496,
    "name": "Beijing Vigor Tennis Club"
@@ -911,14 +890,6 @@
   {
    "id": 12065,
    "name": "Kareem Gobran - Tennis Newport Beach"
-  },
-  {
-   "id": 1725438,
-   "name": "White Lines Tour"
-  },
-  {
-   "id": 11445,
-   "name": "Shanghai ZhiSheng Tennis Club"
   },
   {
    "id": 1159726,
@@ -929,10 +900,6 @@
    "name": "HotelPlanner UTR Tennis Tour (Delray)"
   },
   {
-   "id": 1811904,
-   "name": "Checkmate Tennis"
-  },
-  {
    "id": 596,
    "name": "Foster HS - Mixed"
   },
@@ -941,36 +908,24 @@
    "name": "Embry-Riddle Aeronautical University - W"
   },
   {
-   "id": 193,
-   "name": "Bolles JTCC Tennis"
+   "id": 1254776,
+   "name": "Hwy287 Tennis Club"
   },
   {
    "id": 11378,
    "name": "Hidden Trails Country Club"
   },
   {
-   "id": 1254776,
-   "name": "Hwy287 Tennis Club"
-  },
-  {
    "id": 1348707,
    "name": "TeamBeast"
   },
   {
-   "id": 9495,
-   "name": "The Tennis & Pickleball Club at Newport Beach"
+   "id": 80,
+   "name": "Centercourt Club & Sports"
   },
   {
    "id": 1861470,
    "name": "Seahawks Tennis Academy"
-  },
-  {
-   "id": 75,
-   "name": "Life Time Tennis — Minnesota"
-  },
-  {
-   "id": 1539336,
-   "name": "The Club at Forest Ridge"
   },
   {
    "id": 1615052,
@@ -981,8 +936,8 @@
    "name": "All4Tennis Foundation"
   },
   {
-   "id": 9479,
-   "name": "The Courts of McKinney"
+   "id": 13900,
+   "name": "Stonebridge Ranch Country Club"
   },
   {
    "id": 1810267,
@@ -995,10 +950,6 @@
   {
    "id": 1628349,
    "name": "Topspin Logic"
-  },
-  {
-   "id": 9508,
-   "name": "New Canaan Racquet Club"
   },
   {
    "id": 1102694,
@@ -1017,16 +968,20 @@
    "name": "Santa Monica Tennis Collective"
   },
   {
+   "id": 1950931,
+   "name": "Heffron Park Tennis Centre"
+  },
+  {
    "id": 8720,
    "name": "Saint Ignatius' College Riverview"
   },
   {
-   "id": 10831,
-   "name": "Vince Barclay Tennis"
+   "id": 75,
+   "name": "Life Time Tennis — Minnesota"
   },
   {
-   "id": 1950931,
-   "name": "Heffron Park Tennis Centre"
+   "id": 10831,
+   "name": "Vince Barclay Tennis"
   },
   {
    "id": 1896120,
@@ -1045,24 +1000,28 @@
    "name": "Fernhill Tennis"
   },
   {
-   "id": 3387,
-   "name": "Garden State Tennis Academy"
-  },
-  {
    "id": 8919,
    "name": "The Riviera Tennis Club"
-  },
-  {
-   "id": 614,
-   "name": "Maywood Racquets Club"
   },
   {
    "id": 7016,
    "name": "Sportime Randall's Island / John McEnroe Tennis Academy"
   },
   {
+   "id": 614,
+   "name": "Maywood Racquets Club"
+  },
+  {
    "id": 14061,
    "name": "Pass Academy"
+  },
+  {
+   "id": 3387,
+   "name": "Garden State Tennis Academy"
+  },
+  {
+   "id": 1725438,
+   "name": "White Lines Tour"
   },
   {
    "id": 1742368,
@@ -1073,6 +1032,14 @@
    "name": "Noah Sports Centre"
   },
   {
+   "id": 11445,
+   "name": "Shanghai ZhiSheng Tennis Club"
+  },
+  {
+   "id": 323,
+   "name": "TennisAsia"
+  },
+  {
    "id": 1944030,
    "name": "Shanghai Yueli Tennis Club"
   },
@@ -1081,16 +1048,20 @@
    "name": "Tennis Knights Calpe"
   },
   {
+   "id": 1569029,
+   "name": "SRTC"
+  },
+  {
    "id": 8914,
    "name": "Spruce Creek High School - Boys"
   },
   {
-   "id": 6693,
-   "name": "Life Time Centennial Tennis Academy"
-  },
-  {
    "id": 1246126,
    "name": "Fault Tennis"
+  },
+  {
+   "id": 6693,
+   "name": "Life Time Centennial Tennis Academy"
   },
   {
    "id": 12827,
@@ -1103,10 +1074,6 @@
   {
    "id": 1474725,
    "name": "Upper Main Line YMCA"
-  },
-  {
-   "id": 7664,
-   "name": "SPORTIME Bethpage"
   },
   {
    "id": 1816306,
@@ -1133,16 +1100,12 @@
    "name": "Life Time Tennis — Lakeville (LAK)"
   },
   {
-   "id": 1667118,
-   "name": "Mendon Racquet Club"
+   "id": 1035629,
+   "name": "Parker Racquet Club"
   },
   {
    "id": 8100,
    "name": "Liberty High School - Boys"
-  },
-  {
-   "id": 1035629,
-   "name": "Parker Racquet Club"
   },
   {
    "id": 13943,
@@ -1185,6 +1148,10 @@
    "name": "Young Tennis Development"
   },
   {
+   "id": 1828826,
+   "name": "ALLONDECK HUB "
+  },
+  {
    "id": 14070,
    "name": "Belisario Academy"
   },
@@ -1205,16 +1172,52 @@
    "name": "Eastern Suburbs Tennis Club"
   },
   {
-   "id": 1734374,
-   "name": "Golden Ball Tournament Club Belarus"
-  },
-  {
    "id": 970912,
    "name": "Harare Metropolitan Tennis Board "
   },
   {
+   "id": 1734374,
+   "name": "Golden Ball Tournament Club Belarus"
+  },
+  {
    "id": 642594,
    "name": "Club Britania de Morelia"
+  },
+  {
+   "id": 1667118,
+   "name": "Mendon Racquet Club"
+  },
+  {
+   "id": 616832,
+   "name": "Lance Vodicka Paid Hit"
+  },
+  {
+   "id": 1769759,
+   "name": "The Showdown LLC"
+  },
+  {
+   "id": 1820144,
+   "name": "Garry Robinson (The Inch Coach)"
+  },
+  {
+   "id": 365,
+   "name": "Apex Racket & Fitness"
+  },
+  {
+   "id": 1962307,
+   "name": "Athens Area High School UTR Flex Leagues"
+  },
+  {
+   "id": 1091004,
+   "name": "Toptenn Tennis Academy"
+  },
+  {
+   "id": 1977896,
+   "name": "Houston High School Tennis Flex leagues"
+  },
+  {
+   "id": 12126,
+   "name": "Maine Tennis Association"
   },
   {
    "id": 1098149,
@@ -1263,6 +1266,10 @@
   {
    "id": 10705,
    "name": "Scarborough Tennis"
+  },
+  {
+   "id": 1811904,
+   "name": "Checkmate Tennis"
   },
   {
    "id": 702676,
@@ -1341,7 +1348,7 @@
    "name": "Futures Tennis"
   }
  ],
- "utr": 33,
+ "utr": 35,
  "ta": 128,
  "events": [
   {
@@ -2075,6 +2082,48 @@
     16
    ],
    "ball": "green"
+  },
+  {
+   "ages": [],
+   "ball": "?",
+   "name": "Jan 7th Toptenn Tennis UTR Open @Ian Mason Tennis Centre",
+   "info": {
+    "format": "Pro set to 8 games for all matches. If 7-7 is reached, a regular tiebreaker is played.",
+    "time": "allows.",
+    "verified": true
+   },
+   "date": "2027-01-07",
+   "url": "https://app.utrsports.net/events/413421",
+   "src": "utr",
+   "km": 11,
+   "where": "Kew East",
+   "utrMin": null,
+   "utrMax": null,
+   "regEnd": "2027-01-05",
+   "saw_divisions": false,
+   "tabs_read": [],
+   "note": "divisions not shown on the event pages — check before entering"
+  },
+  {
+   "ages": [],
+   "ball": "?",
+   "name": "SETA AO UTR Series 2027 - Thu 7th Jan",
+   "info": {
+    "time": ", improve their tactical awareness, and",
+    "standard": ", ensuring competitive, meaningful, and enjoyable match experiences.",
+    "verified": true
+   },
+   "date": "2027-01-07",
+   "url": "https://app.utrsports.net/events/410572",
+   "src": "utr",
+   "km": 10,
+   "where": "Beaumaris",
+   "utrMin": null,
+   "utrMax": null,
+   "regEnd": "2027-01-06",
+   "saw_divisions": false,
+   "tabs_read": [],
+   "note": "divisions not shown on the event pages — check before entering"
   },
   {
    "name": "2027 GBS125 GWSH January Tournament",
